@@ -11,8 +11,10 @@ sem login obrigatório e sem depender de ferramenta alheia.
 ## Estado atual
 
 **Simulador v0.2** (`nosso-code-simulador.html`, arquivo único) para validação
-antes de virar PWA. Nesta versão o Monaco vem da internet (CDN); na versão
-PWA ele será embutido e funcionará offline.
+antes de virar PWA, no ar em
+[ederdandan.github.io/nosso-code](https://ederdandan.github.io/nosso-code/).
+Nesta versão o Monaco vem da internet (CDN); na versão PWA ele será embutido
+e funcionará offline.
 
 O que o simulador já faz:
 
