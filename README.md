@@ -9,10 +9,26 @@ guiado e português. Ferramenta pessoal: ter o próprio editor onde estiver,
 sem login obrigatório e sem depender de ferramenta alheia.
 
 **No ar:** [ederdandan.github.io/nosso-code](https://ederdandan.github.io/nosso-code/)
-— instale como app pelo botão **Instalar app** (ou pelo ícone na barra de
-endereço do Chrome/Edge) e use offline depois da primeira visita.
+— instale como app pelo botão **⬇ Instalar app**, sempre visível no topo
+(sem prompt do navegador, ele mostra o caminho), e use offline depois da
+primeira visita. Recarregar volta direto ao código, onde você estava.
 
-## Estado atual — v0.3
+## Estado atual — v0.3.1 (auditoria de UX aplicada)
+
+- **Não perder trabalho**: trocar de modelo, baixar do GitHub ou abrir pasta
+  guarda o projeto anterior como **cópia de segurança** (painel Arquivos 🛟,
+  restaurar com um toque); arquivo excluído vai para a **lixeira do projeto**.
+- **Modo simples** 🌱: esconde Git/Plugins/Problemas para quem está
+  começando, escolha lembrada, editor completo a um toque (menu Mais, tela
+  inicial ou paleta). Textos sem jargão: chave de acesso (token), ramificação
+  (branch), salvar no GitHub (commit), ver diferenças (diff)…
+- **Buscar e substituir** em todos os arquivos, com contagem, confirmação e
+  desfazer. **Erros em português** no painel Problemas e erro da prévia com
+  arquivo:linha clicável.
+- **Celular**: modo teclado maximiza o editor, alvos de toque ≥44px, status
+  em uma linha. **Trilho com rótulos** e **letras da interface** P/M/G.
+- Primeira visita honesta ("Começar com o exemplo"), minimapa só em arquivo
+  longo/tela larga, storage cheio avisa "NÃO salvou" em vez de fingir.
 
 - **PWA instalável**: manifest, ícones próprios (</>), service worker com
   cache do app e do Monaco, favicon na aba, **aviso de nova versão** com
@@ -27,14 +43,17 @@ endereço do Chrome/Edge) e use offline depois da primeira visita.
   atalhos com captura de combinação, detecção de conflito e restaurar
   padrões. A paleta mostra o atalho vigente de cada comando.
 - **Plugins** (🔌): busca no **Open VSX** e instala de verdade **temas,
-  snippets e ícones** (ex.: Dracula, Material Icon Theme), ou importe um
-  arquivo `.vsix`. Plugins com código (Prettier, GitLens…) aguardam o motor
-  de extensões web — próxima etapa, sem fingir.
+  atalhos de código prontos (snippets) e ícones** (ex.: Dracula, Material
+  Icon Theme), ou importe um arquivo de plugin (`.vsix`). Plugins com código
+  (Prettier, GitLens…) aguardam o motor de extensões web — próxima etapa,
+  sem fingir.
 - **Temas**: 8 da família, incluindo **DOS Tela Verde** (fósforo verde sobre
   preto, cursor bloco, efeito CRT opcional), mais temas de plugins.
-- **Git local (GitHub)**: conectar com token fine-grained (só neste aparelho),
-  clonar, diff, commit seletivo + push pela API do GitHub direto do
-  navegador (sem servidor nosso, sem force), branch e pull request.
+- **Git local (GitHub)**: conectar com chave de acesso (token fine-grained,
+  só neste aparelho), baixar o projeto (clonar), ver diferenças, salvar no
+  GitHub (commit seletivo + push pela API, sem servidor nosso, sem force),
+  ramificação (branch) e pedir revisão (pull request). Commit sem mensagem
+  nem libera o botão; chave inválida avisa que foi apagada.
 - Pasta local real no Chrome/Edge do PC, modelos de projeto e meus modelos,
   prévia ao vivo com console, autocomplete completo JS/TS/HTML/CSS/JSON e
   leve de C#/Python.
@@ -45,14 +64,19 @@ está mapeado com alternativas em
 [docs/PARIDADE-VSCODE.md](docs/PARIDADE-VSCODE.md).
 
 Testes (Chromium headless, desktop e celular):
-`tests/run-tests.js`, `tests/run-git-tests.js` e
-`tests/run-pwa-plugins-tests.js`.
+`tests/run-tests.js` (35), `tests/run-git-tests.js` (43),
+`tests/run-pwa-plugins-tests.js` (72), `tests/run-v031-tests.js` (48, as
+correções da auditoria) e `tests/run-audit-v031.js` (os 75 cenários da
+auditoria de UX reexecutados).
 
 ## Roteiro
 
 Ver [docs/ROADMAP.md](docs/ROADMAP.md). Próximas fases: motor de extensões
-web, Roslyn/Pyright em WebAssembly, terminal web, perfil sincronizado com
-login Google opcional e programar junto via P2P.
+web, Roslyn/Pyright em WebAssembly, perfil sincronizado com login Google
+opcional, programar junto via P2P e o **Nosso Code Companion** — programinha
+local opcional para compilar/executar/depurar com o SDK da máquina (ex.:
+.NET), desenhado em [docs/COMPANION.md](docs/COMPANION.md) (não
+implementado: navegador sozinho não executa processo).
 
 ## Licença
 

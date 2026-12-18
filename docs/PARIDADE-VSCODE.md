@@ -19,11 +19,12 @@ Legenda: ✅ já tem · 🆕 v0.3 · 🔜 próxima etapa · ⛔ limite do navega
 | Extensões | 🆕 parcial | Painel Plugins + Open VSX: temas, snippets e ícones instalam de verdade. 🔜 Motor de extensões web (`monaco-vscode-api`) para plugins com código (Prettier, Error Lens, GitLens…) |
 | Marketplace da Microsoft | ⛔ | Termos proíbem para não-oficiais. Alternativa: **Open VSX**, a loja aberta |
 | Extensões desktop/nativas e proprietárias (C# Dev Kit, Pylance) | ⛔ | Não rodam no navegador. Alternativa: motores WASM (Roslyn/Pyright) e equivalentes abertos |
-| Terminal integrado | ⛔ sem servidor | Terminal real (npm, dotnet, git CLI) exige processo no sistema. Alternativas em fases: 🔜 terminal web com comandos do app e execução JS no navegador; 🔜 WebContainers/WASM para Node no navegador; P2P com o PC da pessoa como ponte (a decidir) |
-| Depuração (debugger) | ⛔ nativa | Depurador .NET/nativo não roda na sandbox. 🔜 Depuração de JavaScript no navegador (breakpoints na prévia) é viável; C# segue no PC |
-| Tarefas (tasks.json) | 🔜 | Rodar tarefas do projeto depende do terminal; entra junto com o terminal web |
-| Testes (Test Explorer) | 🔜 | Depende de execução; JS no navegador primeiro |
-| Configurações | 🆕 | Fonte, tamanho, tabulação, quebra, minimapa, números de linha, salvar ao sair, CRT; persistidas |
+| Compilar/executar .NET (SDK da máquina) | 🔜 desenho | Só com o Companion local (fase 1); sem ele, Roslyn WASM limitado no navegador. Ver [COMPANION.md](COMPANION.md) |
+| Terminal integrado | ⛔ no navegador | Terminal real (npm, dotnet, git CLI) exige processo no sistema — navegador sozinho não executa processo. Caminho desenhado: **Nosso Code Companion** (programinha local só em localhost, pareamento com token, pasta autorizada) — ver [COMPANION.md](COMPANION.md). Sem ele: 🔜 execução JS na prévia e WebContainers/WASM para Node |
+| Depuração (debugger) | ⛔ no navegador | Depurador .NET/nativo não roda na sandbox. 🔜 JS na prévia com breakpoints; .NET via Companion + netcoredbg/DAP (fase 3 do [COMPANION.md](COMPANION.md)) |
+| Tarefas (tasks.json) | 🔜 | Depende de execução: Companion fase 1 (build/run/test/watch) e fase 2 (terminal real) |
+| Testes (Test Explorer) | 🔜 | `dotnet test` via Companion fase 1; JS no navegador depois |
+| Configurações | 🆕 | Fonte, tamanho, tabulação, quebra, minimapa, números de linha, salvar ao sair, CRT, letras da interface P/M/G, modo simples; persistidas |
 | Atalhos de teclado | 🆕 | Perfis **VS Code** e **Nosso Code**, editor de atalhos com captura, conflito e restaurar; personalizados persistem |
 | Snippets | ✅🆕 | Próprios (C#) e de plugins instalados do Open VSX |
 | Temas | ✅🆕 | 8 da família (incl. **DOS Tela Verde** com CRT opcional) + temas de plugins |
@@ -56,8 +57,11 @@ Legenda: ✅ já tem · 🆕 v0.3 · 🔜 próxima etapa · ⛔ limite do navega
    instalar/desativar/remover e confirmação por publicador.
 2. **Linguagens completas em WASM**: Roslyn (C#) e Pyright (Python) sob
    demanda, com cache no aparelho.
-3. **Terminal web + execução**: rodar JS na prévia com depuração, depois
-   WebContainers para Node; tarefas e testes em cima disso.
+3. **Companion (SDK da máquina)**: programinha local opcional, só em
+   localhost com pareamento — build/run/test/watch .NET com logs em
+   streaming e erros MSBuild clicáveis, depois terminal real, depuração
+   netcoredbg/DAP e IntelliSense C# via servidor de linguagem local.
+   Desenho completo em [COMPANION.md](COMPANION.md) (não implementado).
 4. **Perfil sincronizado**: login Google opcional (Supabase) levando tema,
    configurações, atalhos personalizados, snippets, modelos e lista de
    plugins entre aparelhos.

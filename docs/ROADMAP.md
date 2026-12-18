@@ -58,6 +58,51 @@ atualização, plugins não encontrados, sem ícone na aba) e do pedido de
   opcional (scanlines, sem flicker, respeita prefers-reduced-motion).
 - Matriz honesta de paridade em `docs/PARIDADE-VSCODE.md`.
 
+## v0.3.1 — auditoria de UX aplicada (18/12/2026)
+
+Auditoria crítica de 75 cenários (notas: iniciante 6,5; profissional 8,0;
+pouca visão 5,5; celular 6,0) aplicada por inteiro a pedido do Eder:
+
+- **Rede de segurança**: modelo/clone/abrir pasta/pull guardam cópia do
+  projeto anterior (nome+data, últimas 3) com Restaurar visível em Arquivos
+  e Desfazer no toast; excluir vai para lixeira persistente do projeto.
+- **Instalar sempre visível** (sem prompt, abre instruções por navegador;
+  instalado mostra estado), **reabrir direto no editor** restaurando
+  arquivo/aba, primeira visita honesta sem "continuar/projeto guardado".
+- **Celular com teclado**: modo teclado via visualViewport esconde
+  topo/abas/breadcrumbs/status e maximiza o editor; alvos ≥44px; status em
+  uma linha. **Trilho com rótulos** e **letras da interface P/M/G**.
+- **Buscar e substituir** em todos os arquivos (contagem, confirmação,
+  desfazer). **Erros em português** (dicionário de diagnósticos do Monaco,
+  original como detalhe), erro da prévia com arquivo:linha clicável, commit
+  sem mensagem desabilita o botão com dica, token apagado após 401 avisa.
+- **Modo simples de verdade** (esconde Git/Plugins/Problemas/Outline/
+  Ajustes do trilho, barra do celular, Mais e home; paleta mantém acesso;
+  escolha lembrada) e glossário aplicado nos textos.
+- Cosméticos: minimapa só em tela larga e arquivo com 50+ linhas, plural
+  correto ("1 alteração"), "Salvo" em um lugar só, placeholder curto.
+- Suspeitas verificadas: storage cheio agora avisa "NÃO salvou" sem fingir
+  (teste com falha forçada); `../`/segmentos vazios/espaços recusados em
+  `validPath`; Ctrl+S com preventDefault confirmado.
+- Defeito novo achado no playtest: salvar ao sair do editor re-renderizava o
+  painel Git e trocava o botão Desconectar no meio do clique (1º clique se
+  perdia) — render "suave" não troca o DOM sob foco/dedo e HTML igual não
+  re-renderiza.
+- Bateria nova `tests/run-v031-tests.js` (48) + auditoria reexecutada
+  (`tests/run-audit-v031.js`, 75 cenários adaptados).
+
+## Companion — SDK da máquina (desenho, não implementado)
+
+Pergunta do Eder: compilar/executar .NET com o SDK da máquina a partir do
+Nosso Code. Navegador sozinho não executa processo; desenho completo em
+[COMPANION.md](COMPANION.md): programinha local (dotnet tool/executável) só
+em localhost, pareamento com código/token, pasta autorizada, confirmação
+antes de executar, build/run/test/watch com logs em streaming, erros MSBuild
+como Problemas clicáveis, parar processo, abrir URL do ASP.NET. Fases:
+1) build/run/test, 2) terminal real, 3) depuração netcoredbg/DAP,
+4) IntelliSense C# completo via servidor de linguagem local. Sem Companion,
+Roslyn WASM limitado no navegador.
+
 ## Próxima — motor de extensões e linguagens completas
 
 - Ligar `monaco-vscode-api` e instalar extensões **web** do **Open VSX**

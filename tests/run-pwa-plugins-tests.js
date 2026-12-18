@@ -80,7 +80,7 @@ fs.writeFileSync('/tmp/so-codigo.vsix', CODE_VSIX);
 fs.writeFileSync('/tmp/invalido.vsix', Buffer.from('isto nao e zip'));
 
 /* ---------- servidor estático + version.json dinâmico ---------- */
-let serverVersion = '0.3.0';
+let serverVersion = '0.3.1';
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.ico': 'image/x-icon', '.md': 'text/markdown' };
 const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split('?')[0]);
@@ -194,7 +194,7 @@ async function interceptServiceWorkerCdn(browser) {
   check('service worker registrado', !!swState, JSON.stringify(swState));
   await page.reload({ waitUntil: 'domcontentloaded' }); await waitMonaco(); await sleep(800);
   check('SW controlando após recarregar', await ev(() => !!navigator.serviceWorker.controller));
-  await page.click('#homeContinue'); await sleep(400);
+  await ev(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(400);
   await page.setOfflineMode(true);
   await page.reload({ waitUntil: 'domcontentloaded' }).catch(() => {});
   await sleep(2500);
@@ -204,7 +204,7 @@ async function interceptServiceWorkerCdn(browser) {
   check('offline: Monaco veio do cache runtime', offlineMonaco);
   await page.setOfflineMode(false);
   await page.reload({ waitUntil: 'domcontentloaded' }); await waitMonaco(); await sleep(500);
-  await page.click('#homeContinue'); await sleep(400);
+  await ev(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(400);
 
   console.log('\n== instalar (mock do prompt) ==');
   await ev(() => {
@@ -234,13 +234,13 @@ async function interceptServiceWorkerCdn(browser) {
   check('banner volta na próxima abertura', await ev(() => document.querySelector('#updateBanner').classList.contains('show')));
   await ev(() => document.querySelector('#homeContinue').click()); await sleep(300);
   await ev(() => { window.__nossoCode.openFile('app.js'); });
-  serverVersion = '0.3.0';
+  serverVersion = '0.3.1';
   const nav = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => null);
   await page.click('#btnUpdateNow');
   await nav; await waitMonaco(); await sleep(900);
   check('"Atualizar agora" recarrega na última e some o banner',
     await ev(() => !document.querySelector('#updateBanner').classList.contains('show')));
-  await page.click('#homeContinue'); await sleep(400);
+  await ev(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(400);
   const latest = await ev(() => window.__nossoCode.checkForUpdates(true));
   check('já na última: conferência diz que não há nova', latest.updated === false, JSON.stringify(latest));
 
@@ -509,7 +509,7 @@ async function interceptServiceWorkerCdn(browser) {
   await page.reload({ waitUntil: 'domcontentloaded' }); await waitMonaco(); await sleep(700);
   check('plugin persiste ao reabrir', await ev(() => window.__nossoCode.plugins.length) === 1);
   check('configuração persiste ao reabrir', await ev(() => window.__nossoCode.settings.fontSize) === 17);
-  await page.click('#homeContinue'); await sleep(400);
+  await ev(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(400);
   await ev(() => window.__nossoCode.showPanel('plugins'));
   await sleep(300);
   await page.evaluate(() => document.querySelector('[data-plug-remove]').click());
@@ -563,7 +563,7 @@ async function interceptServiceWorkerCdn(browser) {
   await page.reload({ waitUntil: 'domcontentloaded' }); await waitMonaco(); await sleep(700);
   check('DOS: tema persiste ao reabrir', await ev(() =>
     document.documentElement.getAttribute('data-theme')) === 'dos-tela-verde');
-  await page.click('#homeContinue'); await sleep(400);
+  await ev(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(400);
 
   console.log('\n== celular 390 ==');
   const mob = await browser.newPage();

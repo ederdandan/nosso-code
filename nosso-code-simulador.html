@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nosso Code — o código é nosso</title>
-<meta name="description" content="Nosso Code: editor de código no navegador, com pasta local, modelos, autocomplete, Git e plugins. v0.3.">
+<meta name="description" content="Nosso Code: editor de código no navegador, com pasta local, modelos, autocomplete, Git e plugins. v0.3.1.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -48,15 +48,16 @@ header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:var(
 .logo small{display:block;color:var(--muted);font-size:11px;font-weight:400}
 .badge{font-size:11px;background:var(--soft);color:var(--accent);border:1px solid var(--border);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .spacer{flex:1}
-.hbtn{min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.hbtn{min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .hbtn:hover{border-color:var(--accent)}
 .hbtn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
 select.hbtn{appearance:none}
 #saveStatus{font-size:12px;color:var(--ok);white-space:nowrap}
 /* ===== layout ===== */
 #main{flex:1;display:flex;min-height:0;position:relative}
-#rail{width:52px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex:none}
-#rail button{width:44px;height:44px;border-radius:11px;font-size:19px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+#rail{width:66px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex:none}
+#rail button{width:58px;min-height:52px;border-radius:11px;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted)}
+#rail button .rail-label{font-size:9.5px;line-height:1.1;font-weight:600}
 #rail button.active{background:var(--soft);color:var(--accent)}
 #rail button:hover{color:var(--text)}
 #sidebar{width:264px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0;flex:none}
@@ -80,7 +81,8 @@ select.hbtn{appearance:none}
 .folder-row{color:var(--muted);font-weight:600}
 .empty-note{padding:14px;color:var(--muted);font-size:13px;line-height:1.5}
 /* busca */
-#searchInput{margin:0 12px 10px;min-height:42px;border-radius:9px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:8px 11px;font-size:14px;width:calc(100% - 24px)}
+#replaceInput{margin:0 12px 8px;min-height:44px;border-radius:9px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:8px 11px;font-size:14px;width:calc(100% - 24px)}
+#searchInput{margin:0 12px 8px;min-height:42px;border-radius:9px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:8px 11px;font-size:14px;width:calc(100% - 24px)}
 #searchResults{overflow:auto;flex:1;padding:0 6px 16px}
 .search-hit{display:block;width:100%;text-align:left;padding:8px;border-radius:8px;font-size:12.5px}
 .search-hit:hover{background:var(--panel2)}
@@ -107,11 +109,11 @@ select.hbtn{appearance:none}
 /* ===== editor ===== */
 #center{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
 #tabs{display:flex;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--border);scrollbar-width:thin;flex:none}
-.tab{display:flex;align-items:center;gap:7px;padding:9px 8px 9px 13px;font-size:13px;color:var(--muted);border-right:1px solid var(--border);white-space:nowrap;min-height:40px}
+.tab{display:flex;align-items:center;gap:7px;padding:4px 4px 4px 13px;font-size:13px;color:var(--muted);border-right:1px solid var(--border);white-space:nowrap;min-height:48px}
 .tab.active{background:var(--bg);color:var(--text);box-shadow:inset 0 2px 0 var(--accent)}
 .tab .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);visibility:hidden}
 .tab.dirty .dot{visibility:visible}
-.tab .close{width:26px;height:26px;border-radius:6px;color:var(--muted);font-size:14px}
+.tab .close{width:44px;height:44px;flex:none;border-radius:6px;color:var(--muted);font-size:14px}
 .tab .close:hover{background:var(--panel2);color:var(--text)}
 #editorWrap{flex:1;min-height:0;position:relative}
 #editor{position:absolute;inset:0}
@@ -131,7 +133,9 @@ select.hbtn{appearance:none}
 #previewPane.open{display:flex}
 #previewFrame{flex:1;border:none;background:#fff;width:100%}
 /* status */
-#statusbar{display:flex;align-items:center;gap:14px;padding:4px 12px;background:var(--panel);border-top:1px solid var(--border);font-size:12px;color:var(--muted);min-height:30px;flex-wrap:wrap}
+#statusbar{display:flex;align-items:center;gap:12px;padding:2px 12px;background:var(--panel);border-top:1px solid var(--border);font-size:12.5px;color:var(--muted);min-height:34px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+#statusbar>span{overflow:hidden;text-overflow:ellipsis}
+#statusSaved{display:none}
 #statusbar .ok{color:var(--ok)}
 /* barra celular */
 #mobileNav{display:none}
@@ -246,13 +250,13 @@ select.hbtn{appearance:none}
 #updateBanner .grow{flex:1;min-width:180px}
 #updateBanner button{min-height:40px;padding:6px 14px;border-radius:9px;font-weight:700;background:#fff;color:#312e81}
 #updateBanner button.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
-#btnInstall{display:none}
-#btnInstall.show{display:inline-flex}
+#btnInstall{display:inline-flex}
+#btnInstall.installed{opacity:.75}
 #breadcrumbs{display:flex;align-items:center;gap:4px;padding:3px 10px;background:var(--panel);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted);min-height:34px;flex:none;overflow-x:auto;white-space:nowrap}
-#breadcrumbs button{color:var(--muted);padding:5px 7px;border-radius:6px;min-height:28px;font-size:12.5px}
+#breadcrumbs button{color:var(--muted);padding:5px 8px;border-radius:6px;min-height:44px;font-size:12.5px}
 #breadcrumbs button:hover{background:var(--panel2);color:var(--text)}
 #breadcrumbs .sep{opacity:.55}
-#breadcrumbs .nav-btn{border:1px solid var(--border);background:var(--panel2);min-width:32px}
+#breadcrumbs .nav-btn{border:1px solid var(--border);background:var(--panel2);min-width:44px;min-height:44px}
 #breadcrumbs .nav-btn:disabled{opacity:.35}
 #editorSplit{display:none;flex:1;min-height:0;flex-direction:row}
 #editorSplit.open{display:flex}
@@ -316,7 +320,7 @@ body.hide-sidebar #sidebar{display:none!important}
 .palette-item.sel{background:var(--soft)}
 .palette-item .kb-key{flex:none}
 .tree-ico{width:17px;height:17px;flex:none}
-#statusProblems{cursor:pointer;background:none;color:inherit;font-size:12px;min-height:26px;padding:2px 4px}
+#statusProblems{cursor:pointer;background:none;color:inherit;font-size:12.5px;min-height:44px;margin-block:-7px;padding:2px 8px;flex:none}
 @media (max-width:760px){
   #btnPluginsTop{display:inline-flex}
   body[data-view="plugins"] #sidebar,body[data-view="problems"] #sidebar,body[data-view="outline"] #sidebar,body[data-view="settings"] #sidebar{display:flex}
@@ -326,6 +330,45 @@ body.hide-sidebar #sidebar{display:none!important}
   #editorSplit{flex-direction:column}
 }
 
+
+/* ===== v0.3.1: auditoria UX ===== */
+body{--ui-scale:1}
+body[data-ui="p"]{--ui-scale:.92}body[data-ui="g"]{--ui-scale:1.18}
+#statusbar{font-size:calc(12.5px*var(--ui-scale))}
+.tab{font-size:calc(13px*var(--ui-scale))}
+.tree-row{font-size:calc(13.5px*var(--ui-scale))}
+.side-head h2{font-size:calc(12px*var(--ui-scale))}
+.tool-btn{font-size:calc(12.5px*var(--ui-scale));min-height:44px}
+.hbtn{font-size:calc(13px*var(--ui-scale))}
+.more-item{font-size:calc(14px*var(--ui-scale))}
+.more-item small{font-size:calc(12px*var(--ui-scale))}
+.plug-card p,.git-card p,.git-note{font-size:calc(12.5px*var(--ui-scale))}
+#wsName{font-size:calc(12.5px*var(--ui-scale))}
+#safetyBox{padding:0 12px 10px;display:flex;flex-direction:column;gap:7px}
+.safety-card{border:1px solid var(--border);background:var(--panel2);border-radius:11px;padding:10px 11px}
+.safety-card h3{font-size:13px;margin-bottom:3px}
+.safety-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.safety-item{display:flex;align-items:center;gap:7px;margin-top:7px}
+.safety-item .grow{flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.safety-item button{min-height:44px;padding:6px 11px;border-radius:9px;border:1px solid var(--border);background:var(--panel);font-size:12.5px;font-weight:600}
+.safety-item button:hover{border-color:var(--accent)}
+.search-tools{display:flex;gap:7px;padding:0 12px 10px;flex-wrap:wrap;align-items:center}
+.search-tools button{min-height:44px;padding:7px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);font-size:13px;font-weight:600}
+.search-tools button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+#replaceCount{font-size:12.5px;color:var(--muted)}
+#consoleLog button.console-link{color:var(--accent);text-decoration:underline;font:inherit;min-height:32px;padding:0 2px}
+body.simple [data-simple-hide]{display:none!important}
+#simpleBadge{display:none}
+body.simple #simpleBadge{display:inline-block}
+@media (max-width:760px){
+  .hbtn{min-height:44px}
+  #breadcrumbs{min-height:48px}
+  body.kb-open header,body.kb-open #tabs,body.kb-open #breadcrumbs,body.kb-open #statusbar{display:none!important}
+  body.kb-open #consolePane{display:none!important}
+  body.kb-open #mobileNav button{min-height:50px}
+  #statusbar{gap:8px}
+  #statusMode{max-width:38vw}
+}
 </style>
 </head>
 <body data-view="editor">
@@ -334,14 +377,15 @@ body.hide-sidebar #sidebar{display:none!important}
     <div class="logo-mark">&lt;/&gt;</div>
     <h1>Nosso Code<small>o código é nosso</small></h1>
   </div>
-  <span class="badge" id="versionBadge">v0.3</span>
+  <span class="badge" id="versionBadge">v0.3.1</span>
+  <span class="badge" id="simpleBadge">modo simples</span>
   <span id="saveStatus" aria-live="polite"></span>
   <div class="spacer"></div>
   <button class="hbtn" id="btnHome" title="Tela inicial">⌂ Início</button>
   <button class="hbtn" id="btnFolderTop">📁 Abrir pasta</button>
   <button class="hbtn primary" id="btnPreviewTop">▶ Prévia</button>
   <select class="hbtn" id="themeSelect" aria-label="Tema"></select>
-  <button class="hbtn" id="btnPluginsTop" title="Plugins (Ctrl+Shift+X)">🔌 Plugins</button>
+  <button class="hbtn" id="btnPluginsTop" data-simple-hide title="Plugins (Ctrl+Shift+X)">🔌 Plugins</button>
   <button class="hbtn primary" id="btnInstall" title="Instalar o Nosso Code neste aparelho">⬇ Instalar app</button>
   <button class="hbtn" id="btnHelpTop" title="Ajuda">? Ajuda</button>
 </header>
@@ -354,18 +398,18 @@ body.hide-sidebar #sidebar{display:none!important}
 
 <div id="main">
   <nav id="rail" aria-label="Seções">
-    <button data-panel="files" class="active" title="Arquivos">🗂</button>
-    <button data-panel="search" title="Buscar em todos os arquivos">🔎</button>
-    <button data-panel="templates" title="Modelos de projeto">🧩</button>
-    <button data-panel="git" title="Git local (GitHub) — Ctrl+Shift+G">🌿</button>
-    <button data-panel="plugins" title="Plugins — Ctrl+Shift+X">🔌</button>
-    <button data-panel="outline" title="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O">🏛</button>
-    <button data-panel="problems" title="Problemas do código">⚠</button>
-    <button data-panel="settings" title="Configurações e atalhos — Ctrl+,">⚙</button>
-    <button id="railPreview" title="Prévia ao vivo">▶</button>
-    <button id="railConsole" title="Console da prévia">⌨</button>
+    <button data-panel="files" title="Arquivos" aria-label="Arquivos"><span aria-hidden="true">🗂</span><span class="rail-label">Arquivos</span></button>
+    <button data-panel="search" title="Buscar em todos os arquivos" aria-label="Buscar em todos os arquivos"><span aria-hidden="true">🔎</span><span class="rail-label">Buscar</span></button>
+    <button data-panel="templates" title="Modelos de projeto" aria-label="Modelos de projeto"><span aria-hidden="true">🧩</span><span class="rail-label">Modelos</span></button>
+    <button data-panel="git" data-simple-hide title="Git local (GitHub) — Ctrl+Shift+G" aria-label="Git local (GitHub) — Ctrl+Shift+G"><span aria-hidden="true">🌿</span><span class="rail-label">Git</span></button>
+    <button data-panel="plugins" data-simple-hide title="Plugins — Ctrl+Shift+X" aria-label="Plugins — Ctrl+Shift+X"><span aria-hidden="true">🔌</span><span class="rail-label">Plugins</span></button>
+    <button data-panel="outline" data-simple-hide title="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O" aria-label="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O"><span aria-hidden="true">🏛</span><span class="rail-label">Classes</span></button>
+    <button data-panel="problems" data-simple-hide title="Problemas do código" aria-label="Problemas do código"><span aria-hidden="true">⚠</span><span class="rail-label">Erros</span></button>
+    <button data-panel="settings" data-simple-hide title="Configurações e atalhos — Ctrl+," aria-label="Configurações e atalhos — Ctrl+,"><span aria-hidden="true">⚙</span><span class="rail-label">Ajustes</span></button>
+    <button id="railPreview" title="Prévia ao vivo" aria-label="Prévia ao vivo"><span aria-hidden="true">▶</span><span class="rail-label">Prévia</span></button>
+    <button id="railConsole" title="Mensagens do código (console da prévia)" aria-label="Mensagens do código"><span aria-hidden="true">⌨</span><span class="rail-label">Mensagens</span></button>
     <div class="spacer"></div>
-    <button id="railHelp" title="Como faço para…?">?</button>
+    <button id="railHelp" title="Como faço para…?" aria-label="Ajuda"><span aria-hidden="true">?</span><span class="rail-label">Ajuda</span></button>
   </nav>
 
   <aside id="sidebar">
@@ -378,13 +422,19 @@ body.hide-sidebar #sidebar{display:none!important}
         <button class="tool-btn" id="btnDelete">🗑 Excluir</button>
         <button class="tool-btn" id="btnOpenFolder2">📁 Abrir pasta do PC</button>
       </div>
+      <div id="safetyBox"></div>
       <div id="tree" role="tree"></div>
     </section>
 
     <section class="side-panel" id="panel-search">
       <div class="side-head"><h2>Buscar nos arquivos</h2></div>
       <input id="searchInput" type="search" placeholder="Texto para procurar…" aria-label="Texto para procurar">
-      <div id="searchResults"><p class="empty-note">Digite e aperte Enter. Toque num resultado para abrir o arquivo na linha certa.</p></div>
+      <input id="replaceInput" type="text" placeholder="Substituir por…" aria-label="Texto de substituição">
+      <div class="search-tools">
+        <button id="btnReplaceAll" class="primary">Substituir em todos</button>
+        <span id="replaceCount" aria-live="polite"></span>
+      </div>
+      <div id="searchResults"><p class="empty-note">Digite e aperte Enter. Toque num resultado para abrir o arquivo na linha certa. Para trocar um texto no projeto inteiro, preencha “Substituir por” e toque em <b>Substituir em todos</b>.</p></div>
     </section>
 
     <section class="side-panel" id="panel-templates">
@@ -421,16 +471,17 @@ body.hide-sidebar #sidebar{display:none!important}
       <div class="side-head"><h2>Mais</h2></div>
       <div class="more-list">
         <button class="more-item" id="moreFolder"><span>📁</span><span class="grow">Abrir pasta do PC<small id="folderHint"></small></span></button>
-        <button class="more-item" id="moreGit"><span>🌿</span><span class="grow">Git local (GitHub)<small>Clonar, commitar e enviar sem sair do editor</small></span></button>
-        <button class="more-item" id="morePlugins"><span>🔌</span><span class="grow">Plugins<small>Temas, snippets e ícones do Open VSX</small></span></button>
-        <button class="more-item" id="moreOutline"><span>🏛</span><span class="grow">Estrutura do arquivo<small>Classes, métodos e funções — toque para saltar</small></span></button>
-        <button class="more-item" id="moreProblems"><span>⚠</span><span class="grow">Problemas<small>Erros e avisos do código</small></span></button>
-        <button class="more-item" id="moreSettings"><span>⚙</span><span class="grow">Configurações e atalhos<small>Fonte, tabulação, perfil de atalhos VS Code/Nosso</small></span></button>
+        <button class="more-item" id="moreGit" data-simple-hide><span>🌿</span><span class="grow">Git local (GitHub)<small>Baixar o projeto do GitHub, editar e enviar sem sair do editor</small></span></button>
+        <button class="more-item" id="morePlugins" data-simple-hide><span>🔌</span><span class="grow">Plugins<small>Temas, atalhos de código e ícones da loja aberta Open VSX</small></span></button>
+        <button class="more-item" id="moreOutline" data-simple-hide><span>🏛</span><span class="grow">Estrutura do arquivo<small>Classes, métodos e funções — toque para saltar</small></span></button>
+        <button class="more-item" id="moreProblems" data-simple-hide><span>⚠</span><span class="grow">Problemas<small>Erros e avisos do código</small></span></button>
+        <button class="more-item" id="moreSettings" data-simple-hide><span>⚙</span><span class="grow">Configurações e atalhos<small>Fonte, tabulação, perfil de atalhos VS Code/Nosso</small></span></button>
         <button class="more-item" id="moreInstall"><span>⬇</span><span class="grow">Instalar app<small id="installHint">Usar como programa, com ícone próprio</small></span></button>
-        <button class="more-item" id="moreUpdate"><span>✨</span><span class="grow">Buscar atualização<small id="updateHint">Versão atual v0.3</small></span></button>
+        <button class="more-item" id="moreUpdate"><span>✨</span><span class="grow">Buscar atualização<small id="updateHint">Versão atual v0.3.1</small></span></button>
         <button class="more-item" id="moreSearch"><span>🔎</span><span class="grow">Buscar nos arquivos<small>Procurar texto em todo o projeto</small></span></button>
         <button class="more-item" id="moreConsole"><span>⌨</span><span class="grow">Console da prévia<small>Ver console.log e erros</small></span></button>
         <button class="more-item" id="moreSaveTpl"><span>⭐</span><span class="grow">Salvar como meu modelo<small>Guardar o projeto atual para reusar</small></span></button>
+        <button class="more-item" id="moreSimple"><span>🌱</span><span class="grow">Modo simples<small id="simpleHint">Esconde Git, Plugins e Problemas para quem está começando</small></span></button>
         <button class="more-item" id="moreHelp"><span>?</span><span class="grow">Como faço para…?<small>Ajuda rápida, atalhos e limites</small></span></button>
         <button class="more-item" id="moreHome"><span>⌂</span><span class="grow">Tela inicial<small>Voltar para “O que você quer fazer?”</small></span></button>
       </div>
@@ -458,7 +509,7 @@ body.hide-sidebar #sidebar{display:none!important}
     </div>
     </div>
     <div id="consolePane">
-      <div class="pane-head"><span>Console da prévia</span><span class="grow"></span>
+      <div class="pane-head"><span>Mensagens do código (console da prévia)</span><span class="grow"></span>
         <button class="tool-btn" id="btnClearConsole">Limpar</button>
         <button class="tool-btn" id="btnCloseConsole">Fechar</button>
       </div>
@@ -479,7 +530,7 @@ body.hide-sidebar #sidebar{display:none!important}
       <div class="home-hero">
         <div class="logo-mark">&lt;/&gt;</div>
         <h2>Nosso Code</h2>
-        <p>o código é nosso · v0.3</p>
+        <p>o código é nosso · v0.3.1</p>
         <p class="q">O que você quer fazer?</p>
       </div>
       <div class="home-cards">
@@ -489,29 +540,30 @@ body.hide-sidebar #sidebar{display:none!important}
         </button>
         <button class="home-card" id="homeTemplates">
           <span class="ico">🧩</span><h3>Começar de um modelo</h3>
-          <p>Site, PWA, jogo no canvas ou console C# prontos para você mexer.</p>
+          <p>Site, app instalável, jogo na tela ou programa C# prontos para você mexer.</p>
         </button>
-        <button class="home-card" id="homeGit">
+        <button class="home-card" id="homeGit" data-simple-hide>
           <span class="ico">🌿</span><h3>Abrir do GitHub</h3>
-          <p>Conectar sua conta, clonar um repositório, editar e enviar commit sem sair daqui.</p>
+          <p>Conectar sua conta, baixar um projeto do GitHub (clonar), editar e enviar sem sair daqui.</p>
         </button>
-        <button class="home-card" id="homePlugins">
+        <button class="home-card" id="homePlugins" data-simple-hide>
           <span class="ico">🔌</span><h3>Plugins</h3>
-          <p>Instalar temas, snippets e ícones do Open VSX, como no VS Code.</p>
+          <p>Instalar temas, atalhos de código prontos e ícones da loja aberta Open VSX, como no VS Code.</p>
         </button>
         <button class="home-card" id="homeContinue">
           <span class="ico">▶</span><h3 id="homeContinueTitle">Continuar de onde parei</h3>
           <p id="homeContinueHint">Seu projeto guardado neste aparelho, do jeitinho que você deixou.</p>
         </button>
       </div>
-      <p class="home-note">O motor do editor é o Monaco, o mesmo do VS Code. Instale o app pelo botão <b>Instalar app</b> para usar como programa e abrir offline depois da primeira visita. Nada sai do seu aparelho sem você mandar.<br>
+      <p class="home-note">O motor do editor é o Monaco, o mesmo do VS Code. O botão <b>⬇ Instalar app</b> fica sempre no topo: toque nele para usar como programa e abrir offline depois da primeira visita — se o navegador não oferecer a instalação direta, ele mostra o caminho. Nada sai do seu aparelho sem você mandar.<br>
+      <button id="homeSimple">🌱 Modo simples: esconder o avançado</button> ·
       <button id="homeHelp">Como funciona? Atalhos e limites</button></p>
     </div>
   </div>
 </div>
 
 <div id="statusbar">
-  <span id="statusMode">📱 Workspace neste aparelho</span>
+  <span id="statusMode">📱 Projeto neste aparelho</span>
   <span id="statusFile"></span>
   <span id="statusLang"></span>
   <span id="statusPos"></span>
@@ -525,7 +577,7 @@ body.hide-sidebar #sidebar{display:none!important}
   <button data-view="editor" class="active"><span class="ico">✏️</span>Editor</button>
   <button data-view="preview"><span class="ico">▶</span>Prévia</button>
   <button data-view="templates"><span class="ico">🧩</span>Modelos</button>
-  <button data-view="git"><span class="ico">🌿</span>Git</button>
+  <button data-view="git" data-simple-hide><span class="ico">🌿</span>Git</button>
   <button data-view="more"><span class="ico">☰</span>Mais</button>
 </nav>
 
@@ -562,12 +614,20 @@ body.hide-sidebar #sidebar{display:none!important}
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
 <script>
 "use strict";
-/* ================= Nosso Code v0.3 =================
+/* ================= Nosso Code v0.3.1 =================
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
+const LS_UI="nosso-code-ui-v1", LS_BACKUP="nosso-code-backup-v1", LS_TRASH="nosso-code-trash-v1";
+let uiState=Object.assign({started:false,edited:false},lsGetSafe(LS_UI)||{});
+function lsGetSafe(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function saveUiState(){try{localStorage.setItem(LS_UI,JSON.stringify(uiState));}catch(e){}}
+function markStarted(){if(!uiState.started){uiState.started=true;saveUiState();}}
+function markEdited(){if(!uiState.edited){uiState.edited=true;uiState.started=true;saveUiState();}}
+function plural(n,singular,pluralForm){return n+" "+(n===1?singular:pluralForm);}
+function alteracoes(n){return plural(n,"alteração","alterações");}
 const SS_GIT_TOKEN="nosso-code-git-token-session", LS_GIT_TOKEN="nosso-code-git-token-remember";
 function folderSupported(){return typeof window.showDirectoryPicker==="function";}
 
@@ -687,11 +747,11 @@ function exampleFiles(){return [
   "        return true;",
   "    }",
   "}"].join("\n")},
- {path:"dados.json",content:JSON.stringify({nome:"Nosso Code",versao:"0.3",simulador:false,linguagens:["JavaScript","HTML","CSS","C#","Python"],salvaNoAparelho:true},null,2)},
+ {path:"dados.json",content:JSON.stringify({nome:"Nosso Code",versao:"0.3.1",simulador:false,linguagens:["JavaScript","HTML","CSS","C#","Python"],salvaNoAparelho:true},null,2)},
  {path:"README.md",content:[
   "# Nosso Code — o código é nosso",
   "",
-  "v0.3: editor de código no navegador, instalável como app,",
+  "v0.3.1: editor de código no navegador, instalável como app,",
   "com o motor do VS Code (Monaco) e a casca da família Nosso PDF / Nossa Arte.",
   "",
   "## Experimente",
@@ -714,14 +774,14 @@ const TEMPLATES=[
    {path:"index.html",content:["<!DOCTYPE html>",'<html lang="pt-BR">',"<head>",'  <meta charset="UTF-8">','  <meta name="viewport" content="width=device-width, initial-scale=1">',"  <title>Meu site</title>",'  <link rel="stylesheet" href="style.css">',"</head>","<body>","  <h1>Meu site</h1>","  <p>Comece por aqui.</p>",'  <script src="app.js"><\/script>',"</body>","</html>"].join("\n")},
    {path:"style.css",content:"body{font-family:system-ui,sans-serif;margin:40px;line-height:1.6}\nh1{color:#4f46e5}"},
    {path:"app.js",content:'console.log("site no ar ✓");'}]},
- {id:"pwa",name:"📱 PWA instalável",desc:"App web instalável e offline: manifesto + service worker.",files:()=>[
+ {id:"pwa",name:"📱 App instalável (PWA)",desc:"App web que instala no aparelho e abre offline.",files:()=>[
    {path:"index.html",content:["<!DOCTYPE html>",'<html lang="pt-BR">',"<head>",'  <meta charset="UTF-8">','  <meta name="viewport" content="width=device-width, initial-scale=1">',"  <title>Meu PWA</title>",'  <link rel="manifest" href="manifest.json">','  <link rel="stylesheet" href="style.css">',"</head>","<body>","  <h1>Meu PWA 📱</h1>","  <p>Instale pelo menu do navegador e use offline.</p>",'  <script src="app.js"><\/script>',"</body>","</html>"].join("\n")},
    {path:"style.css",content:"body{font-family:system-ui,sans-serif;margin:40px;text-align:center}"},
    {path:"app.js",content:['if ("serviceWorker" in navigator) {','  navigator.serviceWorker.register("sw.js");',"  console.log(\"service worker registrado ✓\");","}"].join("\n")},
    {path:"manifest.json",content:JSON.stringify({name:"Meu PWA",short_name:"MeuPWA",start_url:".",display:"standalone",background_color:"#0b0f19",theme_color:"#6366f1",icons:[]},null,2)},
    {path:"sw.js",content:['const CACHE = "meu-pwa-v1";','const ARQUIVOS = ["./", "index.html", "style.css", "app.js"];','self.addEventListener("install", e => {','  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)));',"});",'self.addEventListener("fetch", e => {','  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));',"});"].join("\n")},
    {path:"README.md",content:"# Meu PWA\n\nPublique a pasta (ex.: GitHub Pages) e instale pelo navegador do celular."}]},
- {id:"jogo",name:"🎮 Jogo no canvas",desc:"Joguinho de pegar o alvo com o toque/clique, para mexer e aprender.",files:()=>[
+ {id:"jogo",name:"🎮 Jogo na tela",desc:"Joguinho de pegar o alvo com o toque/clique, para mexer e aprender.",files:()=>[
    {path:"index.html",content:["<!DOCTYPE html>",'<html lang="pt-BR">',"<head>",'  <meta charset="UTF-8">','  <meta name="viewport" content="width=device-width, initial-scale=1">',"  <title>Pega o alvo</title>",'  <link rel="stylesheet" href="style.css">',"</head>","<body>","  <h1>🎯 Pega o alvo</h1>",'  <p>Pontos: <b id="pontos">0</b></p>','  <canvas id="jogo" width="360" height="360"></canvas>', '  <script src="jogo.js"><\/script>',"</body>","</html>"].join("\n")},
    {path:"style.css",content:"body{font-family:system-ui,sans-serif;text-align:center;background:#0b0f19;color:#f1f5f9}\ncanvas{background:#131926;border:2px solid #263147;border-radius:14px;touch-action:manipulation}"},
    {path:"jogo.js",content:[
@@ -749,7 +809,7 @@ const TEMPLATES=[
      "  }",
      "});",
      "desenhar();"].join("\n")}]},
- {id:"csharp",name:"🟣 Console C#",desc:"Programa C# de console com classe e lista, para estudar.",files:()=>[
+ {id:"csharp",name:"🟣 Programa C#",desc:"Programa C# de texto (console) com classe e lista, para estudar.",files:()=>[
    {path:"Program.cs",content:[
      "using System;",
      "using System.Collections.Generic;",
@@ -815,13 +875,14 @@ function toast(msg,actionLabel,actionFn){
   const span=document.createElement("span");span.textContent=msg;t.appendChild(span);
   if(actionLabel){const b=document.createElement("button");b.textContent=actionLabel;
     b.addEventListener("click",()=>{hideToast();actionFn&&actionFn();});t.appendChild(b);}
-  t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,6000);
+  t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,actionLabel?12000:6000);
 }
 function hideToast(){$("#toast").classList.remove("show");}
 </script>
 <script>
 /* ---------- salvar sempre ---------- */
 function markDirty(path){
+  markEdited();
   dirty.add(path);renderTabs();renderTreeDots();
   $("#saveStatus").textContent="● salvando…";$("#saveStatus").style.color="var(--muted)";
   clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist(path),550);
@@ -840,22 +901,22 @@ async function persist(changedPath){
   }else if(mode==="git"){
     const ok=lsSet(LS_WS,{files,openTabs,activePath,mode:"git",savedAt:Date.now()});
     persistGitState();
-    dirty.clear();
     const n=computeGitChanges().length;
-    $("#saveStatus").textContent=ok?("Salvo neste aparelho ✓ "+t+(n?" · "+n+" alteração(ões) para enviar":"")):"⚠ aparelho sem espaço para salvar";
-    renderGitPanel();
+    if(ok){dirty.clear();$("#saveStatus").textContent="Salvo neste aparelho ✓ "+t+(n?" · "+alteracoes(n)+" para enviar":"");}
+    else{$("#saveStatus").textContent="⚠ NÃO salvou: aparelho sem espaço";toast("⚠ Não consegui salvar: o aparelho está sem espaço. Libere espaço ou copie seu código — ele continua aberto aqui, mas não guardado.");}
+    renderGitPanel(true);
   }else{
     const ok=lsSet(LS_WS,{files,openTabs,activePath,savedAt:Date.now()});
-    dirty.clear();
-    $("#saveStatus").textContent=ok?("Salvo ✓ "+t):"⚠ aparelho sem espaço para salvar";
+    if(ok){dirty.clear();$("#saveStatus").textContent="Salvo ✓ "+t;}
+    else{$("#saveStatus").textContent="⚠ NÃO salvou: aparelho sem espaço";toast("⚠ Não consegui salvar: o aparelho está sem espaço. Libere espaço ou copie seu código — ele continua aberto aqui, mas não guardado.");}
   }
-  $("#saveStatus").style.color="var(--ok)";
-  $("#statusSaved").textContent=$("#saveStatus").textContent;
+  $("#saveStatus").style.color=$("#saveStatus").textContent.startsWith("⚠")?"var(--danger)":"var(--ok)";
   renderTabs();renderTreeDots();
 }
 function saveWorkspaceMeta(){
-  if(mode==="device")lsSet(LS_WS,{files,openTabs,activePath,savedAt:Date.now()});
-  else if(mode==="git"){lsSet(LS_WS,{files,openTabs,activePath,mode:"git",savedAt:Date.now()});persistGitState();}
+  if(mode==="device")return lsSet(LS_WS,{files,openTabs,activePath,savedAt:Date.now()});
+  if(mode==="git"){const ok=lsSet(LS_WS,{files,openTabs,activePath,mode:"git",savedAt:Date.now()});persistGitState();return ok;}
+  return true;
 }
 
 /* ---------- árvore e abas ---------- */
@@ -914,7 +975,7 @@ function renderTabs(){
   $("#statusLang").textContent=activePath?langLabel(activePath):"";
   $("#statusMode").textContent=mode==="folder"?("📁 Pasta: "+folderName)
     :mode==="git"&&gitState.repo?("🌿 Git: "+gitState.repo.full_name+" @ "+gitState.branch)
-    :"📱 Workspace neste aparelho";
+    :"📱 Projeto neste aparelho";
 }
 function updateFileTools(){
   const folder=mode==="folder";
@@ -957,9 +1018,11 @@ function openFile(path,line){
   }
   if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
   if(typeof renderOutline==="function"&&$("#panel-outline").classList.contains("active"))renderOutline();
+  if(typeof refreshMinimap==="function")refreshMinimap();
 }
 function setWorkspace(newFiles,newMode){
-  // descarta modelos antigos
+  // desanexa o editor antes de descartar modelos (evita erro "Canceled" do Monaco)
+  if(editor){try{editor.setModel(null);}catch(e){}}
   for(const m of models.values()){try{m.dispose();}catch(e){}}
   models.clear();dirty.clear();
   files=newFiles;mode=newMode||"device";
@@ -972,10 +1035,88 @@ function setWorkspace(newFiles,newMode){
   if(mode==="device"||mode==="git"){saveWorkspaceMeta();$("#saveStatus").textContent="Salvo ✓ "+nowTime();}
 }
 
+/* ---------- rede de segurança: backup do projeto + lixeira (auditoria UX) ---------- */
+function projectBackups(){return lsGet(LS_BACKUP)||[];}
+function trashItems(){return lsGet(LS_TRASH)||[];}
+function backupProject(reason){
+  if(!files.length)return null;
+  const entry={name:reason,createdAt:new Date().toLocaleString("pt-BR"),
+    files:JSON.parse(JSON.stringify(files)),openTabs:openTabs.slice(),activePath,
+    mode:mode==="git"?"git":"device",git:mode==="git"?lsGet(LS_GIT):null};
+  const arr=projectBackups();
+  arr.unshift(entry);
+  const ok=lsSet(LS_BACKUP,arr.slice(0,3));
+  renderSafetyBox();
+  return ok?entry:null;
+}
+async function restoreBackup(index){
+  const arr=projectBackups();const b=arr[index];if(!b)return;
+  const ok=await showModal({title:"Restaurar projeto anterior?",
+    body:"Voltar para <b>"+esc(b.name)+"</b> ("+esc(b.createdAt)+", "+b.files.length+" arquivo(s))?<br><br>O projeto aberto agora também fica guardado como cópia de segurança, então dá para voltar de novo.",
+    okText:"Restaurar"});
+  if(!ok)return;
+  backupProject("Antes de restaurar ("+nowTime()+")");
+  if(b.mode==="git"&&b.git){lsSet(LS_GIT,b.git);restoreGitState();}
+  folderName="";folderDirHandle=null;fileHandles.clear();
+  setWorkspace(JSON.parse(JSON.stringify(b.files)),b.mode==="git"?"git":"device");
+  if(b.openTabs&&b.openTabs.length){openTabs=b.openTabs.filter(p=>fileByPath(p));if(b.activePath&&fileByPath(b.activePath))openFile(b.activePath);}
+  markEdited();hideHome();setMobileView("editor");
+  toast("Projeto anterior restaurado ✓");
+  renderSafetyBox();
+}
+function renderSafetyBox(){
+  const box=$("#safetyBox");if(!box)return;
+  const backups=projectBackups(),trash=trashItems();
+  let h="";
+  if(backups.length){
+    h+='<div class="safety-card"><h3>🛟 Cópia de segurança</h3><p>Guardada antes de trocar de projeto. Restaurar não apaga o atual: ele vira cópia também.</p>';
+    backups.forEach((b,i)=>{
+      h+='<div class="safety-item"><span class="grow" title="'+esc(b.name)+'">'+esc(b.name)+'<br><small>'+esc(b.createdAt)+' · '+b.files.length+' arquivo(s)</small></span>'
+        +'<button data-restore-backup="'+i+'">Restaurar</button></div>';
+    });
+    h+="</div>";
+  }
+  if(trash.length){
+    h+='<div class="safety-card"><h3>🗑 Lixeira do projeto</h3><p>Arquivos excluídos ficam aqui até você restaurar ou limpar.</p>';
+    trash.forEach((t,i)=>{
+      h+='<div class="safety-item"><span class="grow" title="'+esc(t.path)+'">'+esc(t.path)+'<br><small>excluído em '+esc(t.deletedAt||"")+'</small></span>'
+        +'<button data-restore-trash="'+i+'">Restaurar</button></div>';
+    });
+    h+='<div class="safety-item"><span class="grow"></span><button data-clear-trash="1">Limpar lixeira</button></div></div>';
+  }
+  box.innerHTML=h;
+  box.querySelectorAll("[data-restore-backup]").forEach(b=>b.addEventListener("click",()=>restoreBackup(parseInt(b.dataset.restoreBackup,10))));
+  box.querySelectorAll("[data-restore-trash]").forEach(b=>b.addEventListener("click",()=>restoreTrash(parseInt(b.dataset.restoreTrash,10))));
+  const clear=box.querySelector("[data-clear-trash]");
+  if(clear)clear.addEventListener("click",async()=>{
+    const ok=await showModal({title:"Limpar a lixeira?",body:"Os arquivos da lixeira somem de vez deste aparelho.",okText:"Limpar",danger:true});
+    if(!ok)return;
+    lsSet(LS_TRASH,[]);renderSafetyBox();toast("Lixeira limpa.");
+  });
+}
+function restoreTrash(index){
+  const arr=trashItems();const t=arr[index];if(!t)return;
+  let path=t.path;
+  if(fileByPath(path)){
+    const dot=path.lastIndexOf(".");
+    path=dot>0?path.slice(0,dot)+" (restaurado)"+path.slice(dot):path+" (restaurado)";
+  }
+  files.push({path,content:t.content});
+  arr.splice(index,1);lsSet(LS_TRASH,arr);
+  renderTree();openFile(path);markDirty(path);renderSafetyBox();
+  if(mode==="git")refreshGitAfterFileOp();
+  toast("Restaurado da lixeira: "+path);
+}
+
 /* ---------- operações de arquivo ---------- */
 function validPath(p){
-  if(!p)return "Digite um nome.";
-  if(p.startsWith("/")||p.includes("..")||p.includes("\\"))return "Use um nome simples, ex.: pagina.html ou pasta/arquivo.js";
+  if(!p||!String(p).trim())return "Digite um nome.";
+  if(p.startsWith("/")||p.includes("\\")||/[\u0000-\u001f]/.test(p))return "Use um nome simples, ex.: pagina.html ou pasta/arquivo.js";
+  const parts=p.split("/");
+  for(const part of parts){
+    if(!part.trim()||part==="."||part===".."||part!==part.trim()||part.endsWith("."))
+      return "Nome inválido: evite espaços nas pontas, pastas vazias e “..”. Ex.: pasta/arquivo.js";
+  }
   if(fileByPath(p))return "Já existe um arquivo com esse nome.";
   return null;
 }
@@ -1016,12 +1157,16 @@ function deleteFile(){
   openTabs=openTabs.filter(x=>x!==p);
   const m=models.get(p);if(m){models.delete(p);try{m.dispose();}catch(e){}}
   activePath=openTabs[openTabs.length-1]||(files[0]&&files[0].path)||null;
-  renderTree();renderTabs();
+  const trash=trashItems();
+  trash.unshift({path:p,content:f.content,deletedAt:new Date().toLocaleString("pt-BR")});
+  lsSet(LS_TRASH,trash.slice(0,20));
+  renderTree();renderTabs();renderSafetyBox();
   if(activePath)openFile(activePath);saveWorkspaceMeta();
   if(mode==="git")refreshGitAfterFileOp();
-  toast("Excluído: "+p,"Desfazer",()=>{
+  toast("Excluído: "+p+" (foi para a lixeira do projeto)","Desfazer",()=>{
     files.splice(Math.min(idx,files.length),0,f);
-    renderTree();openFile(p);saveWorkspaceMeta();
+    lsSet(LS_TRASH,trashItems().filter(t=>!(t.path===p&&t.content===f.content)));
+    renderTree();openFile(p);saveWorkspaceMeta();renderSafetyBox();
     if(mode==="git")refreshGitAfterFileOp();
   });
 }
@@ -1045,12 +1190,12 @@ function renderTemplates(){
   const mine=myTemplates();
   if(!mine.length){
     const p=document.createElement("p");p.className="empty-note";p.style.padding="4px 2px";
-    p.textContent="Nenhum ainda. Monte um projeto e toque em “Salvar como meu modelo” no menu Mais.";
+    p.textContent="Nenhum ainda. Monte um projeto e toque em “Salvar projeto atual como meu modelo”, aqui embaixo.";
     list.appendChild(p);
   }
   mine.forEach((t,i)=>{
     const d=document.createElement("div");d.className="my-tpl";
-    d.innerHTML="<div class='info'><h3>"+esc(t.name)+"</h3><p>"+t.files.length+" arquivo(s) · "+esc(t.createdAt||"")+"</p></div>";
+    d.innerHTML="<div class='info'><h3>"+esc(t.name)+"</h3><p>"+plural(t.files.length,"arquivo","arquivos")+" · "+esc(t.createdAt||"")+"</p></div>";
     const use=document.createElement("button");use.className="icon-btn";use.textContent="Usar";
     use.addEventListener("click",()=>useTemplate(t.name,JSON.parse(JSON.stringify(t.files))));
     const del=document.createElement("button");del.className="icon-btn";del.textContent="🗑";del.title="Excluir modelo";
@@ -1070,13 +1215,15 @@ async function useTemplate(name,tplFiles){
   const ok=await showModal({
     title:"Começar do modelo?",
     body:"Isso <b>substitui o projeto aberto</b> pelos arquivos do modelo <b>"+esc(name)+"</b>."+
-      (mode==="folder"?"<br><br>Você está numa pasta real: o modelo abre como projeto neste aparelho, <b>sem tocar nos arquivos da pasta</b>.":"<br><br>Se quiser guardar o projeto atual, cancele e salve como meu modelo antes."),
+      (mode==="folder"?"<br><br>Você está numa pasta real: o modelo abre como projeto neste aparelho, <b>sem tocar nos arquivos da pasta</b>.":"<br><br>Não se preocupe: o projeto atual fica guardado como <b>cópia de segurança</b> em Arquivos, para restaurar quando quiser."),
     okText:"Substituir e começar"});
   if(!ok)return;
+  backupProject("Antes do modelo "+name+" ("+nowTime()+")");
   folderName="";folderDirHandle=null;fileHandles.clear();
   setWorkspace(JSON.parse(JSON.stringify(tplFiles)),"device");
+  markEdited();
   showPanel("files");setMobileView("editor");
-  toast("Modelo aberto: "+name);
+  toast("Modelo aberto: "+name+" · projeto anterior guardado em Arquivos 🛟","Desfazer troca",()=>restoreBackup(0));
 }
 async function saveAsMyTemplate(){
   const name=await showModal({title:"Salvar como meu modelo",body:"Nome do modelo (ex.: <b>Site da paróquia</b>, <b>Meu jogo base</b>):",input:"Meu modelo",okText:"Salvar modelo"});
@@ -1106,16 +1253,80 @@ function runSearch(){
     });
   }
   if(!count)box.innerHTML='<p class="empty-note">Nada encontrado para “'+esc(q)+'”.</p>';
-  else{const p=document.createElement("p");p.className="empty-note";p.textContent=count+" resultado(s)";box.prepend(p);}
+  else{const p=document.createElement("p");p.className="empty-note";p.textContent=plural(count,"resultado","resultados");box.prepend(p);} updateReplaceCount();
 }
 $("#searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch();});
-$("#searchInput").addEventListener("input",()=>{if($("#searchInput").value.trim().length>=2)runSearch();});
+$("#searchInput").addEventListener("input",()=>{updateReplaceCount();if($("#searchInput").value.trim().length>=2)runSearch();});
+function countOccurrences(q){
+  if(!q)return {total:0,files:0};
+  const needle=q.toLowerCase();let total=0,fileCount=0;
+  for(const f of files){
+    const hay=f.content.toLowerCase();let i=0,c=0;
+    while((i=hay.indexOf(needle,i))>=0){c++;i+=needle.length;}
+    if(c){total+=c;fileCount++;}
+  }
+  return {total,files:fileCount};
+}
+function updateReplaceCount(){
+  const q=$("#searchInput").value.trim();
+  const el=$("#replaceCount");if(!el)return;
+  if(!q){el.textContent="";return;}
+  const c=countOccurrences(q);
+  el.textContent=c.total?plural(c.total,"ocorrência","ocorrências")+" em "+plural(c.files,"arquivo","arquivos"):"nenhuma ocorrência";
+}
+let lastReplaceBackup=null;
+async function replaceAllInFiles(){
+  const q=$("#searchInput").value.trim();
+  const replacement=$("#replaceInput").value;
+  if(!q){toast("Digite primeiro o texto para procurar.");$("#searchInput").focus();return;}
+  const c=countOccurrences(q);
+  if(!c.total){toast("Nada encontrado para “"+q+"”.");return;}
+  const ok=await showModal({title:"Substituir em todos os arquivos?",
+    body:"Trocar <b>"+esc(q)+"</b> por <b>"+esc(replacement||"(vazio)")+"</b> em <b>"+plural(c.total,"ocorrência","ocorrências")+"</b> de <b>"+plural(c.files,"arquivo","arquivos")+"</b>?<br><br>Dá para desfazer logo depois, e o projeto anterior fica como cópia de segurança.",
+    okText:"Substituir todos"});
+  if(!ok)return;
+  backupProject("Antes de substituir “"+q+"” ("+nowTime()+")");
+  lastReplaceBackup=JSON.parse(JSON.stringify(files));
+  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+  let changed=0;
+  for(const f of files){
+    if(re.test(f.content)){
+      re.lastIndex=0;
+      f.content=f.content.replace(re,replacement);
+      changed++;
+      const m=models.get(f.path);if(m&&m.getValue()!==f.content)m.setValue(f.content);
+      markDirty(f.path);
+    }
+    re.lastIndex=0;
+  }
+  runSearch();updateReplaceCount();renderTree();
+  toast("Substituído em "+plural(changed,"arquivo","arquivos")+" ✓","Desfazer",()=>{
+    if(!lastReplaceBackup)return;
+    files=lastReplaceBackup;lastReplaceBackup=null;
+    for(const f of files){const m=models.get(f.path);if(m&&m.getValue()!==f.content)m.setValue(f.content);markDirty(f.path);}
+    renderTree();runSearch();updateReplaceCount();
+    if(mode==="git")refreshGitAfterFileOp();
+    toast("Substituição desfeita ✓");
+  });
+}
+$("#btnReplaceAll").addEventListener("click",replaceAllInFiles);
+$("#replaceInput").addEventListener("keydown",e=>{if(e.key==="Enter")replaceAllInFiles();});
 
 /* ---------- prévia + console ---------- */
+let previewJsFile="app.js",previewLineOffset=0;
 function consoleLine(kind,text){
   const log=$("#consoleLog");
   if(log.querySelector(".info")&&log.children.length===1)log.innerHTML="";
-  const d=document.createElement("div");d.className=kind;d.textContent=text;
+  const d=document.createElement("div");d.className=kind;
+  const m=String(text).match(/\b(app\.js|jogo\.js):(\d+)\b/);
+  if(m&&fileByPath(m[1])){
+    const before=String(text).slice(0,m.index),after=String(text).slice(m.index+m[0].length);
+    d.appendChild(document.createTextNode(before));
+    const b=document.createElement("button");b.className="console-link";b.textContent=m[0];
+    b.title="Ir para a linha do erro";
+    b.addEventListener("click",()=>jumpTo(m[1],parseInt(m[2],10)));
+    d.appendChild(b);d.appendChild(document.createTextNode(after+"  ← toque para ir à linha"));
+  }else d.textContent=text;
   log.appendChild(d);log.scrollTop=log.scrollHeight;
 }
 window.addEventListener("message",e=>{
@@ -1128,7 +1339,7 @@ function buildPreview(){
   let doc=html.content;
   const css=fileByPath("style.css");
   const js=fileByPath("app.js")||fileByPath("jogo.js");
-  const capture="<script>(function(){function send(k,a){try{parent.postMessage({__nossoCodeConsole:true,kind:k,text:[].map.call(a,function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ')},'*');}catch(e){}}['log','warn','error','info'].forEach(function(k){var o=console[k];console[k]=function(){send(k==='info'?'log':k,arguments);o.apply(console,arguments);};});window.addEventListener('error',function(e){send('error',['Erro: '+e.message]);});})();<\/script>";
+  const capture="<script>(function(){function send(k,a){try{parent.postMessage({__nossoCodeConsole:true,kind:k,text:[].map.call(a,function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ')},'*');}catch(e){}}['log','warn','error','info'].forEach(function(k){var o=console[k];console[k]=function(){send(k==='info'?'log':k,arguments);o.apply(console,arguments);};});window.addEventListener('error',function(e){send('error',['Erro: '+e.message+(e.lineno?' ('+window.__ncJsFile+':'+Math.max(1,e.lineno-window.__ncLineOffset)+')':'')]);});})();<\/script>";
   if(doc.includes("</head>"))doc=doc.replace("</head>",capture+"</head>");
   else doc=capture+doc;
   if(css){
@@ -1138,11 +1349,15 @@ function buildPreview(){
     else doc=styleTag+doc;
   }
   if(js){
+    previewJsFile=js.path;
     const scriptTag="<script>\n"+js.content.replace(/<\/script/gi,"<\\/script")+"\n<\/script>";
     if(/<script[^>]*src=["'](app|jogo)\.js["'][^>]*>\s*<\/script>/i.test(doc))
       doc=doc.replace(/<script[^>]*src=["'](app|jogo)\.js["'][^>]*>\s*<\/script>/i,scriptTag);
     else if(doc.includes("</body>"))doc=doc.replace("</body>",scriptTag+"</body>");
     else doc+=scriptTag;
+    const idx=doc.indexOf(scriptTag);
+    previewLineOffset=idx>=0?doc.slice(0,idx).split("\n").length:0;
+    doc=doc.replace("</head>","<script>window.__ncJsFile='"+previewJsFile+"';window.__ncLineOffset="+previewLineOffset+";<\/script></head>");
   }
   return doc;
 }
@@ -1213,9 +1428,11 @@ async function openFolder(){
   try{await walkFolder(dir,"",found,0);}
   catch(e){toast("Não consegui ler essa pasta.");return;}
   if(!found.length){toast("Nenhum arquivo de texto encontrado nessa pasta.");return;}
+  backupProject("Antes de abrir a pasta "+dir.name+" ("+nowTime()+")");
   folderDirHandle=dir;folderName=dir.name;fileHandles.clear();
   for(const f of found)fileHandles.set(f.path,f.handle);
   setWorkspace(found.map(f=>({path:f.path,content:f.content})),"folder");
+  markEdited();
   $("#saveStatus").textContent="Pasta aberta ✓ "+nowTime();
   showPanel("files");setMobileView("editor");
   toast("Pasta aberta: "+dir.name+" ("+found.length+" arquivos). Salvar grava direto nela.");
@@ -1269,15 +1486,18 @@ $("#homeHelp").addEventListener("click",showHelp);
 function showHome(){updateHome();$("#home").classList.remove("hidden");}
 function hideHome(){$("#home").classList.add("hidden");if(editor)setTimeout(()=>editor.layout(),60);}
 $("#homeTemplates").addEventListener("click",()=>{hideHome();showPanel("templates");setMobileView("templates");});
-$("#homeContinue").addEventListener("click",()=>{hideHome();setMobileView("editor");});
+$("#homeContinue").addEventListener("click",()=>{markStarted();hideHome();setMobileView("editor");});
 function updateHome(){
   const saved=lsGet(LS_WS);
-  if(saved&&saved.files&&saved.files.length){
+  if(uiState.edited&&saved&&saved.files&&saved.files.length){
     $("#homeContinueTitle").textContent="Continuar de onde parei";
-    $("#homeContinueHint").textContent="Projeto com "+saved.files.length+" arquivo(s) guardado neste aparelho.";
-  }else{
-    $("#homeContinueTitle").textContent="Ver o projeto de exemplo";
+    $("#homeContinueHint").textContent="Projeto com "+plural(saved.files.length,"arquivo","arquivos")+" guardado neste aparelho, do jeitinho que você deixou.";
+  }else if(uiState.started){
+    $("#homeContinueTitle").textContent="Continuar no projeto de exemplo";
     $("#homeContinueHint").textContent="Site + C# + JSON para experimentar o autocomplete e a prévia.";
+  }else{
+    $("#homeContinueTitle").textContent="Começar com o exemplo";
+    $("#homeContinueHint").textContent="Primeira vez? Abra o projeto de exemplo (site + C# + JSON) e mexa sem medo: nada sai do seu aparelho.";
   }
   if(!folderSupported()){
     $("#homeFolderHint").textContent="No Chrome/Edge do PC. Neste aparelho, o projeto fica guardado aqui mesmo.";
@@ -1293,13 +1513,18 @@ function showHelp(){
     .map(c=>"<li><b>"+esc(comboLabel(effectiveCombo(c)))+"</b> — "+esc(c.title)+"</li>").join(""):"";
   showModal({title:"Como faço para…?",okText:"Entendi",cancelText:"Fechar",body:[
    "<ul>",
-   "<li><b>Instalar como programa:</b> botão <b>⬇ Instalar app</b> no topo, ou no Chrome/Edge o ícone de instalar na barra de endereço / menu ⋮. Instalado, abre com ícone próprio e offline depois da primeira visita. Quando houver <b>nova versão</b>, um aviso aparece no topo: <b>Atualizar agora</b> salva seu trabalho e vai direto à última.</li>",
+   "<li><b>Instalar como programa:</b> o botão <b>⬇ Instalar app</b> fica sempre no topo. Se o navegador oferecer, ele instala na hora; senão, mostra o caminho (Chrome/Edge: ícone na barra de endereço ou menu ⋮; Safari: Compartilhar → Adicionar à Tela de Início). Instalado, abre com ícone próprio e offline depois da primeira visita. Quando houver <b>nova versão</b>, um aviso aparece no topo: <b>Atualizar agora</b> salva seu trabalho e vai direto à última.</li>",
+   "<li><b>Modo simples:</b> 🌱 esconde Git, Plugins e Problemas para quem está começando — ficam Arquivos, Editor, Prévia, Modelos e Ajuda. Ligue/desligue no menu <b>Mais</b>, na tela inicial ou em Configurações; a escolha fica lembrada e o editor completo volta com um toque.</li>",
+   "<li><b>Não perder trabalho:</b> ao trocar de modelo, baixar do GitHub ou abrir pasta, o projeto anterior fica como <b>cópia de segurança</b> no painel Arquivos 🛟. Arquivo excluído vai para a <b>lixeira do projeto</b>, no mesmo painel, até você restaurar ou limpar.</li>",
+   "<li><b>Buscar e substituir:</b> 🔎 digite o texto, preencha <b>Substituir por</b> e toque em <b>Substituir em todos</b> — ele mostra quantas ocorrências são, pede confirmação e dá para desfazer.</li>",
+   "<li><b>Letras maiores:</b> Configurações ⚙ → <b>Letras da interface</b> (pequenas, médias ou grandes) e <b>Tamanho da fonte</b> do código.</li>",
+   "<li><b>Palavras do Git, sem jargão:</b> <b>chave de acesso (token)</b> é a senha só deste projeto; <b>ramificação (branch)</b> é uma cópia para testar sem mexer na principal; <b>salvar no GitHub (commit)</b> registra suas mudanças lá; <b>ver diferenças (diff)</b> mostra linha a linha o que mudou; <b>baixar o projeto (clonar)</b> traz os arquivos para cá; <b>pedir revisão (pull request)</b> propõe juntar sua ramificação na principal.</li>",
    "<li><b>Navegar entre classes:</b> <b>Ctrl+Shift+O</b> lista classes e métodos do arquivo; <b>Ctrl+P</b> e digite <b>#Conta</b> para achar a classe no projeto inteiro; <b>F12</b> (ou Ctrl+clique) vai à definição; a trilha acima do editor mostra <b>arquivo › classe › método</b> e as setas <b>Alt+←/→</b> voltam e avançam. Painel 🏛 mostra a estrutura.</li>",
-   "<li><b>Plugins:</b> 🔌 busca no <b>Open VSX</b> e instala <b>temas, snippets e ícones</b> de verdade (ex.: Dracula, Material Icon Theme), ou importe um arquivo <b>.vsix</b>. Plugins com código (Prettier, GitLens…) aguardam o motor de extensões — próxima etapa, sem fingir.</li>",
-   "<li><b>Ver o site funcionando:</b> toque em <b>▶ Prévia</b>. Ela monta index.html + style.css + app.js e mostra o console embaixo.</li>",
+   "<li><b>Plugins:</b> 🔌 busca no <b>Open VSX</b> (loja aberta) e instala <b>temas, atalhos de código prontos (snippets) e ícones</b> de verdade (ex.: Dracula, Material Icon Theme), ou importe um <b>arquivo de plugin (.vsix)</b>. Plugins com código (Prettier, GitLens…) aguardam o motor de extensões — próxima etapa, sem fingir.</li>",
+   "<li><b>Ver o site funcionando:</b> toque em <b>▶ Prévia</b>. Ela monta index.html + style.css + app.js e mostra as <b>mensagens do código</b> (console) embaixo; erro com arquivo:linha é clicável e leva à linha.</li>",
    "<li><b>Autocomplete:</b> JavaScript/HTML/CSS/JSON é o IntelliSense de verdade do motor do VS Code. <b>C# e Python são leves</b>: palavras-chave, atalhos (cw, prop, foreach…), APIs comuns e os nomes do seu código.</li>",
    "<li><b>Trabalhar na pasta do PC:</b> <b>Abrir pasta</b> no Chrome/Edge. Salvar grava direto nos arquivos reais; o Nosso Code <b>nunca apaga</b> nada da sua pasta.</li>",
-   "<li><b>Git local (GitHub):</b> 🌿 conecte com um token seu, clone, edite, veja diferenças e envie o commit. Tudo roda no navegador, direto com o GitHub. Token só neste aparelho, nunca exportado. Crie em <b>Settings → Developer settings → Fine-grained tokens</b> (Contents leitura/escrita, Metadata leitura, Pull requests para PR).</li>",
+   "<li><b>Git local (GitHub):</b> 🌿 conecte com sua chave de acesso (token), baixe o projeto (clonar), edite, veja as diferenças e salve no GitHub (commit). Tudo roda no navegador, direto com o GitHub. A chave fica só neste aparelho, nunca exportada. Crie em <b>Settings → Developer settings → Fine-grained tokens</b> (Contents leitura/escrita, Metadata leitura, Pull requests para pedir revisão).</li>",
    "<li><b>Tema DOS Tela Verde:</b> tela verde de monitor antigo, fósforo sobre preto, cursor bloco. O efeito CRT (scanlines) desliga em <b>Configurações ⚙</b>.</li>",
    "<li><b>Atalhos:</b> perfil <b>VS Code</b> ou <b>Nosso Code</b> em Configurações ⚙, onde cada atalho pode ser alterado clicando em <b>Alterar</b> e teclando a combinação. Atalhos vigentes agora:</li>",
    "</ul><ul>"+kb+"</ul>",
@@ -1505,7 +1730,7 @@ function b64DecodeUtf8(b64){
 }
 function gitErrorMessage(status,data,headers){
   const msg=(data&&data.message)||"";
-  if(status===401)return "Token inválido ou expirado. Confira se copiou o token inteiro e se ele ainda está válido no GitHub, depois conecte de novo.";
+  if(status===401)return "Chave de acesso (token) inválida ou expirada. Confira se copiou o token inteiro e se ele ainda está válido no GitHub, depois conecte de novo.";
   if((status===403||status===429)&&(headers.get("x-ratelimit-remaining")==="0"||/rate limit/i.test(msg)))
     return "Limite de requisições do GitHub atingido por agora. Aguarde alguns minutos e tente de novo — nada foi perdido.";
   if(status===403||status===404)
@@ -1594,7 +1819,7 @@ async function connectGit(fromStored){
   const input=gitEl("gitToken");
   if(!fromStored){
     const token=input?input.value.trim():"";
-    if(token.length<10){gitState.error="Cole o token do GitHub no campo acima. Ele fica só neste aparelho.";renderGitPanel();return;}
+    if(token.length<10){gitState.error="Cole a chave de acesso (token) do GitHub no campo acima. Ela fica só neste aparelho.";renderGitPanel();return;}
     gitState.token=token;
     gitState.remember=!!(gitEl("gitRemember")&&gitEl("gitRemember").checked);
   }
@@ -1607,7 +1832,10 @@ async function connectGit(fromStored){
     gitState.notice="Conectado como "+user.login+" ✓";
   }catch(e){
     gitState.user=null;
-    if(e&&e.status===401)clearGitToken();
+    if(e&&e.status===401){
+      clearGitToken();
+      e=new Error(e.message+" Por segurança, apagamos a chave (token) que você colou — cole de novo para tentar outra vez.");
+    }
     gitFail(e);return;
   }
   gitState.busy=false;renderGitPanel();
@@ -1622,9 +1850,9 @@ async function loadGitRepos(){
 function disconnectGit(){
   clearGitToken();
   gitState.user=null;gitState.repos=[];gitState.selectedRepo=null;gitState.branches=[];
-  gitState.error="";gitState.notice="Desconectado. O token foi apagado deste aparelho; seus arquivos continuam aqui.";
+  gitState.error="";gitState.notice="Desconectado. A chave de acesso foi apagada deste aparelho; seus arquivos continuam aqui.";
   renderGitPanel();
-  toast("GitHub desconectado e token apagado.");
+  toast("GitHub desconectado e chave apagada.");
 }
 async function selectGitRepo(fullName){
   const repo=gitState.repos.find(r=>r.full_name===fullName);
@@ -1692,20 +1920,22 @@ async function cloneGitRepo(){
   if(!repo){gitState.error="Escolha um repositório da lista primeiro.";renderGitPanel();return;}
   const pending=mode==="git"?computeGitChanges().length:0;
   const ok=await showModal({
-    title:"Clonar "+repo.full_name+"?",
-    body:"Isso <b>substitui o projeto aberto</b> pelos arquivos da branch <b>"+esc(branch)+"</b>."+
-      (pending?"<br><br>⚠ Você tem <b>"+pending+" alteração(ões) ainda não enviadas</b> no projeto atual — elas serão perdidas se continuar.":"")+
+    title:"Baixar o projeto "+repo.full_name+"?",
+    body:"Isso <b>substitui o projeto aberto</b> pelos arquivos da ramificação (branch) <b>"+esc(branch)+"</b>."+
+      (pending?"<br><br>⚠ Você tem <b>"+alteracoes(pending)+" ainda não enviada(s)</b> no projeto atual. O projeto atual fica guardado como cópia de segurança em Arquivos 🛟.":"<br><br>O projeto atual fica guardado como cópia de segurança em Arquivos 🛟.")+
       "<br><br>Arquivos binários ou maiores que 512 KB não vêm para edição, mas ficam intactos no repositório.",
-    okText:"Clonar e substituir",danger:pending>0});
+    okText:"Baixar e substituir",danger:pending>0});
   if(!ok)return;
-  gitState.error="";gitState.notice="Clonando "+repo.full_name+"…";gitState.busy=true;renderGitPanel();
+  gitState.error="";gitState.notice="Baixando (clonando) "+repo.full_name+"…";gitState.busy=true;renderGitPanel();
   try{
     const snap=await fetchGitSnapshot(repo,branch);
+    backupProject("Antes de clonar "+repo.full_name+" ("+nowTime()+")");
     applyGitSnapshot(repo,branch,snap);
-    gitState.notice="Clone pronto ✓ "+snap.files.length+" arquivo(s) editáveis"+
-      (snap.skipped.length?(" · "+snap.skipped.length+" não editável(is) ficaram no repositório"):"")+
+    markEdited();
+    gitState.notice="Projeto baixado (clone pronto) ✓ "+plural(snap.files.length,"arquivo editável","arquivos editáveis")+
+      (snap.skipped.length?(" · "+plural(snap.skipped.length,"não editável ficou","não editáveis ficaram")+" no repositório"):"")+
       (snap.truncated?" · ⚠ repositório muito grande, a lista veio truncada pelo GitHub":"")+".";
-    toast("Repositório clonado: "+repo.full_name);
+    toast("Projeto baixado do GitHub: "+repo.full_name);
   }catch(e){gitFail(e);return;}
   gitState.busy=false;renderGitPanel();renderTree();renderTabs();
 }
@@ -1725,6 +1955,7 @@ async function pullGit(){
       return;
     }else{
       const snap=await fetchGitSnapshot(gitState.repo,gitState.branch);
+      backupProject("Antes de atualizar do GitHub ("+nowTime()+")");
       applyGitSnapshot(gitState.repo,gitState.branch,snap);
       gitState.notice="Atualizado ✓ Agora você está no commit "+snap.sha.slice(0,7)+".";
       toast("Projeto atualizado do GitHub ✓");
@@ -1736,10 +1967,10 @@ async function pullGit(){
 <script>
 /* ---------- Git local: commit, branch, PR, diff e painel ---------- */
 function refreshGitAfterFileOp(){
-  persistGitState();renderGitPanel();
+  persistGitState();renderGitPanel(true);
   const n=computeGitChanges().length;
-  $("#saveStatus").textContent="Salvo neste aparelho ✓ "+nowTime()+(n?" · "+n+" alteração(ões) para enviar":"");
-  $("#statusSaved").textContent=$("#saveStatus").textContent;
+  $("#saveStatus").textContent="Salvo neste aparelho ✓ "+nowTime()+(n?" · "+alteracoes(n)+" para enviar":"");
+  
 }
 function selectedGitChanges(){
   const all=computeGitChanges();
@@ -1751,17 +1982,17 @@ async function commitGit(){
   const changes=selectedGitChanges();
   const message=(gitState.commitMessage||"").trim();
   if(!changes.length){gitState.error="Nenhuma alteração selecionada para enviar. Marque pelo menos um arquivo.";renderGitPanel();return;}
-  if(!message){gitState.error="Escreva a mensagem do commit — ela conta o que você mudou.";renderGitPanel();
+  if(!message){gitState.error="Escreva a mensagem do que você mudou — ela fica registrada no GitHub.";renderGitPanel();
     const i=gitEl("gitCommitMsg");if(i)i.focus();return;}
   const ok=await showModal({
-    title:"Enviar commit para o GitHub?",
-    body:"<b>Repositório:</b> "+esc(gitState.repo.full_name)+"<br><b>Branch:</b> "+esc(gitState.branch)+
+    title:"Salvar no GitHub (commit)?",
+    body:"<b>Repositório:</b> "+esc(gitState.repo.full_name)+"<br><b>Ramificação (branch):</b> "+esc(gitState.branch)+
       "<br><b>Mensagem:</b> "+esc(message)+"<br><br><b>Arquivos ("+changes.length+"):</b><ul>"+
       changes.map(c=>"<li>"+c.status+" · "+esc(c.path)+"</li>").join("")+"</ul>"+
       "Isso cria o commit e faz o push direto do seu navegador. Sem force: se o remoto tiver avançado, o envio é bloqueado.",
-    okText:"Enviar commit"});
+    okText:"Salvar no GitHub"});
   if(!ok)return;
-  gitState.error="";gitState.notice="Enviando commit…";gitState.busy=true;renderGitPanel();
+  gitState.error="";gitState.notice="Salvando no GitHub…";gitState.busy=true;renderGitPanel();
   try{
     const repo=gitState.repo;
     const ref=await gh(repoPath(repo)+"/git/ref/heads/"+gitState.branch.split("/").map(encodeURIComponent).join("/"));
@@ -1799,8 +2030,8 @@ async function commitGit(){
     gitState.selectedChanges=null;gitState.commitMessage="";
     gitState.lastCommit={sha:commit.sha,url:commit.html_url||(repo.html_url+"/commit/"+commit.sha)};
     persistGitState();saveWorkspaceMeta();
-    gitState.notice="Commit enviado ✓ "+commit.sha.slice(0,7);
-    toast("Commit enviado para "+repo.full_name+" ✓");
+    gitState.notice="Salvo no GitHub (commit) ✓ "+commit.sha.slice(0,7);
+    toast("Salvo no GitHub: "+repo.full_name+" ✓");
   }catch(e){gitFail(e);return;}
   gitState.busy=false;renderGitPanel();renderTree();renderTabs();
 }
@@ -1819,8 +2050,8 @@ async function createGitBranch(){
     gitState.selectedBranch=name;
     if(!gitState.prTitle)gitState.prTitle="Atualizações do Nosso Code";
     persistGitState();saveWorkspaceMeta();
-    gitState.notice="Branch criada ✓ Agora você está em "+name+". Envie o commit e depois abra o pull request.";
-    toast("Branch criada: "+name);
+    gitState.notice="Ramificação criada ✓ Agora você está em "+name+". Salve no GitHub e depois peça a revisão (pull request).";
+    toast("Ramificação criada: "+name);
   }catch(e){gitFail(e);return;}
   gitState.busy=false;renderGitPanel();renderTree();renderTabs();
 }
@@ -1831,9 +2062,9 @@ async function createGitPR(){
   try{
     const pr=await gh(repoPath(gitState.repo)+"/pulls",{method:"POST",body:{
       title,body:gitState.prBody||"",head:gitState.branch,base:gitState.repo.default_branch}});
-    gitState.notice="Pull request aberto ✓ #"+pr.number+" — "+(pr.html_url||"");
+    gitState.notice="Pedido de revisão aberto (pull request) ✓ #"+pr.number+" — "+(pr.html_url||"");
     gitState.lastCommit={sha:"PR #"+pr.number,url:pr.html_url||gitState.repo.html_url};
-    toast("Pull request aberto ✓");
+    toast("Pedido de revisão aberto ✓");
   }catch(e){gitFail(e);return;}
   gitState.busy=false;renderGitPanel();
 }
@@ -1891,8 +2122,12 @@ function gitReposHtml(){
     '" data-repo="'+esc(r.full_name)+'"><span class="grow">'+esc(r.full_name)+'</span>'+
     '<span class="repo-badge">'+(r.private?"🔒 privado":"🌐 público")+"</span></button>").join("");
 }
-function renderGitPanel(){
+let lastGitHtml=null;
+function renderGitPanel(soft){
   const body=gitEl("gitBody");if(!body)return;
+  /* render "suave" (salvar automático): nunca trocar o DOM debaixo do dedo/foco
+     da pessoa — era isso que fazia o 1º clique em Desconectar se perder */
+  if(soft&&document.activeElement&&body.contains(document.activeElement))return;
   const busy=gitState.busy;
   let h="",reposCard="";
   if(gitState.error)h+='<div class="git-error show" id="gitError" role="alert">'+esc(gitState.error)+"</div>";
@@ -1904,30 +2139,30 @@ function renderGitPanel(){
   }
   if(!gitState.user){
     h+='<div class="git-card"><h3>Conectar ao GitHub</h3>'+
-      '<p>Clone, edite, veja as diferenças e envie commit <b>sem sair do Nosso Code</b>. '+
-      'Tudo roda no seu navegador, direto com o GitHub — sem servidor nosso e sem o token passar por terceiros.</p>'+
-      '<p style="margin-top:8px">1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crie um token fine-grained no GitHub ↗</a><br>'+
+      '<p>Baixe o projeto (clonar), edite, veja as diferenças e salve no GitHub (commit) <b>sem sair do Nosso Code</b>. '+
+      'Tudo roda no seu navegador, direto com o GitHub — sem servidor nosso e sem a sua chave passar por terceiros.</p>'+
+      '<p style="margin-top:8px">1. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crie uma chave de acesso (token fine-grained) no GitHub ↗</a><br>'+
       '2. Escolha só os repositórios que vai usar<br>'+
       '3. Permissões: <b>Contents</b> leitura e escrita · <b>Metadata</b> leitura · <b>Pull requests</b> leitura e escrita (para PR)<br>'+
-      '4. Cole o token aqui embaixo. Nunca mande o token para ninguém.</p>'+
-      '<input class="git-input" id="gitToken" type="password" autocomplete="off" placeholder="Cole seu token do GitHub" aria-label="Token do GitHub">'+
+      '4. Cole a chave aqui embaixo. Nunca mande essa chave para ninguém — ela é como uma senha só deste projeto.</p>'+
+      '<input class="git-input" id="gitToken" type="password" autocomplete="off" placeholder="Cole sua chave de acesso (token) do GitHub" aria-label="Chave de acesso do GitHub">'+
       '<label class="git-check"><input type="checkbox" id="gitRemember"'+(gitState.remember?" checked":"")+'>'+
-      '<span><b>Lembrar neste aparelho</b><br>Sem marcar, o token vale só nesta sessão e some ao fechar. Marque só em aparelho seu.</span></label>'+
+      '<span><b>Lembrar neste aparelho</b><br>Sem marcar, a chave vale só nesta sessão e some ao fechar. Marque só em aparelho seu.</span></label>'+
       '<button class="git-btn primary" id="btnGitConnect"'+(busy?" disabled":"")+">"+(busy?"Conectando…":"Conectar conta")+"</button></div>";
   }else{
     h+='<div class="git-card"><div class="git-user">'+
       (gitState.user.avatar_url?'<img src="'+esc(gitState.user.avatar_url)+'" alt="">':"")+
-      '<div class="info"><b>'+esc(gitState.user.login)+'</b><small>GitHub conectado · token só neste aparelho</small></div></div>'+
-      '<button class="git-btn" id="btnGitDisconnect">Desconectar e apagar token</button></div>';
+      '<div class="info"><b>'+esc(gitState.user.login)+'</b><small>GitHub conectado · chave guardada só neste aparelho</small></div></div>'+
+      '<button class="git-btn" id="btnGitDisconnect">Desconectar e apagar a chave</button></div>';
     reposCard='<div class="git-card"><h3>'+(gitState.repo&&mode==="git"?"Clonar outro repositório":"Seus repositórios")+'</h3>'+
       '<input class="git-input" id="gitRepoSearch" type="search" placeholder="Buscar repositório…" aria-label="Buscar repositório" value="'+esc(gitState.repoQuery||"")+'">'+
       '<div class="repo-list" id="gitRepoList">'+gitReposHtml()+"</div>";
     if(gitState.selectedRepo){
-      reposCard+='<label class="git-note" for="gitBranchSelect">Branch para clonar</label>'+
+      reposCard+='<label class="git-note" for="gitBranchSelect">Ramificação (branch) para baixar — uma cópia do projeto para testar sem mexer na principal</label>'+
         '<select class="git-select" id="gitBranchSelect">'+
         gitState.branches.map(b=>'<option value="'+esc(b)+'"'+(b===gitState.selectedBranch?" selected":"")+">"+esc(b)+"</option>").join("")+
         "</select>"+
-        '<button class="git-btn primary" id="btnGitClone"'+(busy?" disabled":"")+">"+(busy?"Trabalhando…":"⬇ Clonar "+esc(gitState.selectedRepo.full_name))+"</button>";
+        '<button class="git-btn primary" id="btnGitClone"'+(busy?" disabled":"")+">"+(busy?"Trabalhando…":"⬇ Baixar projeto (clonar) "+esc(gitState.selectedRepo.full_name))+"</button>";
     }
     reposCard+="</div>";
   }
@@ -1935,44 +2170,48 @@ function renderGitPanel(){
     const changes=computeGitChanges();
     const selected=selectedGitChanges();
     h+='<div class="git-card"><h3>🌿 '+esc(gitState.repo.full_name)+'</h3>'+
-      '<p>Branch <b>'+esc(gitState.branch)+'</b> · base <b>'+esc((gitState.baseSha||"").slice(0,7))+'</b> · '+
-      files.length+" arquivo(s) editáveis"+
-      (gitState.skipped.length?("<br>"+gitState.skipped.length+" arquivo(s) não editáveis ficaram no repositório (binário/grande)."):"")+
-      '</p><div class="git-row"><button class="git-btn" id="btnGitPull"'+(busy?" disabled":"")+">↻ Atualizar (pull)</button></div></div>";
+      '<p>Ramificação (branch) <b>'+esc(gitState.branch)+'</b> · base <b>'+esc((gitState.baseSha||"").slice(0,7))+'</b> · '+
+      plural(files.length,"arquivo editável","arquivos editáveis")+
+      (gitState.skipped.length?("<br>"+plural(gitState.skipped.length,"arquivo não editável ficou","arquivos não editáveis ficaram")+" no repositório (binário/grande)."):"")+
+      '</p><div class="git-row"><button class="git-btn" id="btnGitPull"'+(busy?" disabled":"")+">↻ Atualizar do GitHub (pull)</button></div></div>";
     h+='<div class="git-card"><h3>Alterações ('+changes.length+")</h3>";
     if(!changes.length){
       h+='<p>Nenhuma alteração. Edite um arquivo e ele aparece aqui para enviar.</p>';
     }else{
-      h+='<p>Marque o que entra no commit. Toque em <b>Diff</b> para ver o que mudou.</p><div class="change-list" id="gitChanges">';
+      h+='<p>Marque o que entra ao salvar no GitHub (commit). Toque em <b>Ver diferenças</b> para ver o que mudou.</p><div class="change-list" id="gitChanges">';
       for(const c of changes){
         const checked=!gitState.selectedChanges||gitState.selectedChanges.has(c.path);
         h+='<div class="change-item"><input type="checkbox" data-change="'+esc(c.path)+'"'+(checked?" checked":"")+
           ' aria-label="Incluir '+esc(c.path)+' no commit"><span class="st '+c.status+'">'+c.status+'</span>'+
           '<button class="path" data-open-change="'+esc(c.path)+'" title="'+esc(c.path)+" ("+c.label+')">'+esc(c.path)+"</button>"+
-          '<button class="diff-btn" data-diff="'+esc(c.path)+'">Diff</button></div>';
+          '<button class="diff-btn" data-diff="'+esc(c.path)+'">Ver diferenças</button></div>';
       }
       h+="</div>";
-      h+='<input class="git-input" id="gitCommitMsg" type="text" placeholder="Mensagem do commit (ex.: corrige o título)" aria-label="Mensagem do commit" value="'+esc(gitState.commitMessage||"")+'">'+
-        '<button class="git-btn primary" id="btnGitCommit"'+(busy||!selected.length?" disabled":"")+">"+
-        (busy?"Enviando…":"⬆ Enviar commit ("+selected.length+" arquivo(s))")+"</button>";
+      const semMensagem=!(gitState.commitMessage||"").trim();
+      h+='<input class="git-input" id="gitCommitMsg" type="text" placeholder="Mensagem: o que você mudou?" aria-label="Mensagem do que você mudou" value="'+esc(gitState.commitMessage||"")+'">'
+        +'<p class="git-note" id="gitCommitHint">'+(semMensagem?"✍️ Escreva uma mensagem curta contando o que mudou para liberar o envio.":"Pronto para enviar ✓")+'</p>'
+        +'<button class="git-btn primary" id="btnGitCommit"'+(busy||!selected.length||semMensagem?" disabled":"")+">"+
+        (busy?"Enviando…":"⬆ Salvar no GitHub (commit) · "+plural(selected.length,"arquivo","arquivos"))+"</button>";
     }
     h+="</div>";
-    h+='<div class="git-card"><h3>Nova branch</h3>'+
-      '<p>Para enviar sem mexer direto na branch principal, ou quando o remoto avançou.</p>'+
-      '<input class="git-input" id="gitNewBranch" type="text" placeholder="nome-da-branch" aria-label="Nome da nova branch" value="'+esc(gitState.newBranch||"")+'">'+
-      '<button class="git-btn" id="btnGitCreateBranch"'+(busy||!gitState.user?" disabled":"")+">Criar branch e mudar para ela</button></div>";
+    h+='<div class="git-card"><h3>Nova ramificação (branch)</h3>'+
+      '<p>Uma cópia do projeto para testar sem mexer na principal, ou para enviar quando o GitHub avançou.</p>'+
+      '<input class="git-input" id="gitNewBranch" type="text" placeholder="nome-da-ramificacao" aria-label="Nome da nova ramificação" value="'+esc(gitState.newBranch||"")+'">'+
+      '<button class="git-btn" id="btnGitCreateBranch"'+(busy||!gitState.user?" disabled":"")+">Criar ramificação e mudar para ela</button></div>";
     if(gitState.branch!==gitState.repo.default_branch){
-      h+='<div class="git-card"><h3>Pull request</h3>'+
-        '<p>Da branch <b>'+esc(gitState.branch)+'</b> para <b>'+esc(gitState.repo.default_branch)+'</b>. Envie o commit antes de abrir.</p>'+
-        '<input class="git-input" id="gitPrTitle" type="text" placeholder="Título do pull request" aria-label="Título do pull request" value="'+esc(gitState.prTitle||"")+'">'+
-        '<textarea class="git-textarea" id="gitPrBody" placeholder="Descreva o que mudou (opcional)" aria-label="Descrição do pull request">'+esc(gitState.prBody||"")+"</textarea>"+
-        '<button class="git-btn primary" id="btnGitCreatePR"'+(busy||!gitState.user?" disabled":"")+">Abrir pull request</button></div>";
+      h+='<div class="git-card"><h3>Pedir revisão (pull request)</h3>'+
+        '<p>Da ramificação <b>'+esc(gitState.branch)+'</b> para <b>'+esc(gitState.repo.default_branch)+'</b>. Salve no GitHub antes de pedir.</p>'+
+        '<input class="git-input" id="gitPrTitle" type="text" placeholder="Título do pedido de revisão" aria-label="Título do pedido de revisão" value="'+esc(gitState.prTitle||"")+'">'+
+        '<textarea class="git-textarea" id="gitPrBody" placeholder="Descreva o que mudou (opcional)" aria-label="Descrição do pedido de revisão">'+esc(gitState.prBody||"")+"</textarea>"+
+        '<button class="git-btn primary" id="btnGitCreatePR"'+(busy||!gitState.user?" disabled":"")+">Pedir revisão (pull request)</button></div>";
     }
   }
   h+=reposCard;
   if(gitState.user&&!(gitState.repo&&mode==="git")){
-    h+='<p class="git-note">Escolha um repositório acima e toque em <b>Clonar</b>. Depois de editar, as alterações, o diff e o botão de enviar aparecem aqui.</p>';
+    h+='<p class="git-note">Escolha um projeto acima e toque em <b>Baixar projeto (clonar)</b>. Depois de editar, as alterações, as diferenças e o botão de salvar no GitHub aparecem aqui.</p>';
   }
+  if(h===lastGitHtml)return;
+  lastGitHtml=h;
   body.innerHTML=h;
   bindGitPanel();
 }
@@ -1990,7 +2229,13 @@ function bindGitPanel(){
   on("btnGitClone","click",cloneGitRepo);
   on("btnGitPull","click",pullGit);
   on("btnGitCommit","click",commitGit);
-  on("gitCommitMsg","input",e=>{gitState.commitMessage=e.target.value;});
+  on("gitCommitMsg","input",e=>{
+    gitState.commitMessage=e.target.value;
+    const btn=gitEl("btnGitCommit"),hint=gitEl("gitCommitHint");
+    const ok=e.target.value.trim().length>0;
+    if(btn)btn.disabled=!ok||gitState.busy;
+    if(hint)hint.textContent=ok?"Pronto para enviar ✓":"✍️ Escreva uma mensagem curta contando o que mudou para liberar o envio.";
+  });
   on("gitCommitMsg","keydown",e=>{if(e.key==="Enter")commitGit();});
   on("gitNewBranch","input",e=>{gitState.newBranch=e.target.value;});
   on("btnGitCreateBranch","click",createGitBranch);
@@ -2020,19 +2265,36 @@ function initGit(){
 }
 </script>
 <script>
-/* ================= v0.3: PWA, atualização, plugins, profissional ================= */
-const APP_VERSION="0.3.0";
+/* ================= v0.3.1: PWA, atualização, plugins, profissional + auditoria UX ================= */
+const APP_VERSION="0.3.1";
 function currentThemeId(){return document.documentElement.getAttribute("data-plugin-theme")||document.documentElement.getAttribute("data-theme")||"dark-studio";}
 const LS_PLUGINS="nosso-code-plugins-v1", LS_SETTINGS="nosso-code-settings-v1", LS_KEYBINDS="nosso-code-keybinds-v1";
 
 /* ---------- configurações do editor ---------- */
-const DEFAULT_SETTINGS={fontSize:14,fontFamily:"Consolas, 'Courier New', monospace",tabSize:2,wordWrap:"off",minimap:true,lineNumbers:"on",saveOnBlur:true,crt:true};
+const DEFAULT_SETTINGS={fontSize:14,fontFamily:"Consolas, 'Courier New', monospace",tabSize:2,wordWrap:"off",minimap:true,lineNumbers:"on",saveOnBlur:true,crt:true,uiScale:"m",simpleMode:false};
 function loadSettings(){return Object.assign({},DEFAULT_SETTINGS,lsGet(LS_SETTINGS)||{});}
 let ncSettings=loadSettings();
 function saveSettings(){lsSet(LS_SETTINGS,ncSettings);applyEditorSettings();}
+function minimapShouldShow(){
+  if(!ncSettings.minimap||window.innerWidth<=900)return false;
+  const f=fileByPath(activePath);
+  return !!f&&f.content.split("\n").length>=50;
+}
+let lastMinimapState=null;
+function refreshMinimap(){
+  if(!editor)return;
+  const show=minimapShouldShow();
+  if(show===lastMinimapState)return;
+  lastMinimapState=show;
+  editor.updateOptions({minimap:{enabled:show,size:"proportional",showSlider:"mouseover"}});
+}
 function applyEditorSettings(){
+  document.body.dataset.ui=ncSettings.uiScale||"m";
+  document.body.classList.toggle("simple",!!ncSettings.simpleMode);
+  const sh=$("#simpleHint");if(sh)sh.textContent=ncSettings.simpleMode?"Ligado: Git, Plugins e Problemas escondidos. Toque para mostrar tudo.":"Esconde Git, Plugins e Problemas para quem está começando";
+  const hs=$("#homeSimple");if(hs)hs.textContent=ncSettings.simpleMode?"🌱 Modo simples ligado — mostrar tudo":"🌱 Modo simples: esconder o avançado";
   const opts={fontSize:ncSettings.fontSize,fontFamily:ncSettings.fontFamily,tabSize:ncSettings.tabSize,
-    wordWrap:ncSettings.wordWrap,minimap:{enabled:!!ncSettings.minimap},lineNumbers:ncSettings.lineNumbers};
+    wordWrap:ncSettings.wordWrap,minimap:{enabled:minimapShouldShow(),size:"proportional",showSlider:"mouseover"},lineNumbers:ncSettings.lineNumbers};
   if(editor)editor.updateOptions(opts);
   if(splitEditor)splitEditor.updateOptions(opts);
   document.body.classList.toggle("crt-on",!!ncSettings.crt&&document.documentElement.getAttribute("data-theme")==="dos-tela-verde");
@@ -2043,9 +2305,16 @@ let deferredInstallPrompt=null;
 function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
 function refreshInstallUI(){
   const btn=$("#btnInstall");
-  if(isStandalone()){btn.classList.remove("show");$("#installHint").textContent="Já instalado neste aparelho ✓";return;}
-  btn.classList.toggle("show",!!deferredInstallPrompt);
-  $("#installHint").textContent=deferredInstallPrompt?"Toque para instalar com ícone próprio":"Usar como programa, com ícone próprio";
+  btn.classList.add("show");
+  if(isStandalone()){
+    btn.textContent="✓ App instalado";btn.classList.add("installed");btn.disabled=true;
+    $("#installHint").textContent="Já instalado neste aparelho ✓";
+    const si=$("#setInstall");if(si){si.textContent="✓ App instalado";si.disabled=true;}
+    return;
+  }
+  btn.disabled=false;btn.classList.remove("installed");
+  btn.textContent="⬇ Instalar app";
+  $("#installHint").textContent=deferredInstallPrompt?"Toque para instalar com ícone próprio":"Toque para ver como instalar neste navegador";
 }
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;refreshInstallUI();});
 window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;refreshInstallUI();toast("Nosso Code instalado ✓ Procure o ícone </> no aparelho.");});
@@ -2064,7 +2333,7 @@ async function installApp(){
     "<li><b>Chrome no celular:</b> menu <b>⋮ → Adicionar à tela inicial / Instalar app</b>.</li>",
     "<li><b>Safari (iPhone/iPad):</b> botão <b>Compartilhar → Adicionar à Tela de Início</b>.</li>",
     "</ul>",
-    "Instalado, o Nosso Code abre como programa, com o ícone <b>&lt;/&gt;</b> próprio, e funciona offline depois da primeira visita. Se o botão <b>Instalar app</b> aparecer no topo, é só tocar nele."
+    "Instalado, o Nosso Code abre como programa, com o ícone <b>&lt;/&gt;</b> próprio, e funciona offline depois da primeira visita. O botão <b>⬇ Instalar app</b> fica sempre no topo: quando o navegador oferece a instalação direta, ele instala na hora; senão, mostra este caminho."
   ].join("")});
 }
 
@@ -2302,6 +2571,43 @@ function currentProblems(){
       severity:mk.severity,message:mk.message,source:mk.source||""};
   }).sort((a,b)=>b.severity-a.severity||a.path.localeCompare(b.path)||a.line-b.line);
 }
+const PROBLEM_TRANSLATIONS=[
+  [/^Expression expected\.?$/i,"Faltou uma expressão aqui (valor, nome ou conta)."],
+  [/^'([^']+)' expected\.?$/i,"Faltou fechar com “$1” aqui."],
+  [/^Identifier expected\.?$/i,"Faltou um nome aqui (variável, função ou propriedade)."],
+  [/^Property assignment expected\.?$/i,"Faltou uma propriedade aqui (nome: valor)."],
+  [/^Declaration expected\.?$/i,"Faltou uma declaração aqui."],
+  [/^Statement expected\.?$/i,"Faltou um comando aqui."],
+  [/^Unexpected token\.?$/i,"Símbolo inesperado aqui."],
+  [/^Unterminated string literal\.?$/i,"Texto sem fechar as aspas."],
+  [/^Unterminated template literal\.?$/i,"Texto com crases sem fechar."],
+  [/^Unexpected end of file\.?$/i,"O arquivo acabou no meio de algo (faltou fechar chave, parêntese ou aspas)."],
+  [/^Cannot find name '([^']+)'\.?$/i,"Não achei o nome “$1” — confira a escrita ou declare antes."],
+  [/^'([^']+)' is declared but its value is never read\.?$/i,"“$1” foi declarado mas nunca é usado."],
+  [/^'([^']+)' is assigned a value but never used\.?$/i,"“$1” recebe um valor mas nunca é usado."],
+  [/^Expected (\d+) arguments?, but got (\d+)\.?$/i,"Esperava $1 argumento(s), mas vieram $2."],
+  [/^Property '([^']+)' does not exist on type '([^']+)'\.?$/i,"A propriedade “$1” não existe em “$2”."],
+  [/^Type '([^']+)' is not assignable to type '([^']+)'\.?$/i,"O tipo “$1” não cabe onde se espera “$2”."],
+  [/^Duplicate identifier '([^']+)'\.?$/i,"Nome repetido: “$1” já foi declarado."],
+  [/^Missing semicolon\.?$/i,"Faltou ponto e vírgula no fim da linha."],
+  [/^Trailing comma not allowed\.?$/i,"Vírgula sobrando no fim (JSON não aceita)."],
+  [/^End of file expected\.?$/i,"Conteúdo sobrando depois do fim esperado."],
+  [/^Property keys must be doublequoted\.?$/i,"No JSON, as chaves precisam de aspas duplas."],
+  [/^Value expected\.?$/i,"Faltou um valor aqui."],
+  [/^Colon expected\.?$/i,"Faltou dois-pontos aqui."],
+  [/^Comma expected\.?$/i,"Faltou uma vírgula aqui."],
+  [/^Invalid character\.?$/i,"Caractere inválido aqui."],
+  [/^Unknown property\.?$/i,"Propriedade de CSS desconhecida."],
+  [/^Do not use empty rulesets\.?$/i,"Regra de CSS vazia (sem nenhuma propriedade)."],
+  [/^Selector expected\.?$/i,"Faltou o seletor do CSS aqui."]
+];
+function translateProblem(message){
+  const original=String(message||"").trim();
+  for(const [re,pt] of PROBLEM_TRANSLATIONS){
+    if(re.test(original))return {text:original.replace(re,pt),original};
+  }
+  return {text:original,original};
+}
 function renderProblems(){
   const body=$("#problemsBody");const probs=currentProblems();
   const errs=probs.filter(p=>p.severity>=8).length,warns=probs.filter(p=>p.severity===4).length;
@@ -2312,10 +2618,12 @@ function renderProblems(){
     body.innerHTML='<div class="plug-card"><h3>Nenhum problema ✓</h3><p>Erros e avisos de JavaScript, TypeScript, JSON e CSS aparecem aqui automaticamente. Toque num problema para ir à linha.</p></div>';
     return;
   }
-  body.innerHTML=probs.map((p,i)=>{
+  body.innerHTML='<div class="plug-card"><h3>Problemas do código ('+probs.length+')</h3><p>Toque num problema para ir direto à linha. As mensagens comuns já vêm traduzidas.</p></div>'
+    +probs.map((p,i)=>{
     const sev=p.severity>=8?["err","⛔"]:p.severity===4?["warn","⚠"]:["info","ℹ"];
-    return '<button class="problem-row" data-problem="'+i+'"><span class="sev '+sev[0]+'">'+sev[1]+'</span><span>'+esc(p.message)
-      +'<small>'+esc(p.path)+':'+p.line+':'+p.column+(p.source?" · "+esc(p.source):"")+'</small></span></button>';
+    const tr=translateProblem(p.message);
+    return '<button class="problem-row" data-problem="'+i+'"><span class="sev '+sev[0]+'">'+sev[1]+'</span><span>'+esc(tr.text)
+      +'<small>'+esc(p.path)+':'+p.line+':'+p.column+(tr.text!==tr.original?" · original: "+esc(tr.original):"")+'</small></span></button>';
   }).join("");
   body.querySelectorAll("[data-problem]").forEach(b=>b.addEventListener("click",()=>{
     const p=probs[parseInt(b.dataset.problem,10)];
@@ -2375,7 +2683,7 @@ async function renameSymbol(){
       markDirty(f.path);}
   }
   renderOutline();renderBreadcrumbs();
-  toast("Renomeado: "+target+" → "+name+" ("+count+" ocorrência(s))");
+  toast("Renomeado: "+target+" → "+name+" ("+plural(count,"ocorrência","ocorrências")+")");
 }
 function formatDocument(){
   if(!editor){toast("Editor ainda carregando…");return;}
@@ -2462,6 +2770,9 @@ const COMMANDS=[
  {id:"cycleTheme",title:"Trocar tema (próximo)",cat:"Nosso Code",vs:"ctrl+k ctrl+t",nc:"alt+t",run:cycleTheme},
  {id:"themeDos",title:"Tema: DOS Tela Verde",cat:"Temas",vs:"",nc:"",run:()=>applyTheme("dos-tela-verde",true)},
  {id:"keybindProfile",title:"Atalhos: alternar perfil VS Code / Nosso Code",cat:"Configurações",vs:"",nc:"",run:()=>setKeybindProfile(keybindState.profile==="vscode"?"nosso":"vscode",true)},
+ {id:"simpleMode",title:"Modo simples: ligar/desligar",cat:"Nosso Code",vs:"",nc:"alt+shift+s",run:()=>setSimpleMode(!ncSettings.simpleMode,true)},
+ {id:"restoreBackup",title:"Restaurar projeto anterior (cópia de segurança)",cat:"Arquivo",vs:"",nc:"",run:()=>{hideHome();showPanel("files");setMobileView("files");renderSafetyBox();}},
+ {id:"replaceAll",title:"Buscar e substituir em todos os arquivos",cat:"Edição",vs:"ctrl+shift+h",nc:"ctrl+shift+h",run:()=>{hideHome();showPanel("search");setMobileView("search");setTimeout(()=>$("#replaceInput").focus(),60);}},
  {id:"help",title:"Ajuda: como faço para…?",cat:"Nosso Code",vs:"f1",nc:"alt+shift+?",run:showHelp}
 ];
 let keybindState=Object.assign({profile:"vscode",custom:{}},lsGet(LS_KEYBINDS)||{});
@@ -2649,6 +2960,15 @@ function initPalette(){
   $("#paletteBackdrop").addEventListener("click",e=>{if(e.target.id==="paletteBackdrop")closePalette();});
 }
 
+function setSimpleMode(on,announce){
+  ncSettings.simpleMode=!!on;saveSettings();
+  if(on&&["git","plugins","problems","outline","settings"].includes(document.body.dataset.view))setMobileView("editor");
+  if(announce)toast(on?"🌱 Modo simples ligado: só o essencial na tela. O resto continua na paleta de comandos (Ctrl+Shift+P).":"Modo completo: Git, Plugins e Problemas de volta.");
+  renderSettings();
+}
+$("#moreSimple").addEventListener("click",()=>setSimpleMode(!ncSettings.simpleMode,true));
+$("#homeSimple").addEventListener("click",()=>setSimpleMode(!ncSettings.simpleMode,true));
+
 /* ---------- configurações + editor de atalhos ---------- */
 let kbSearch="";
 function renderSettings(){
@@ -2667,7 +2987,10 @@ function renderSettings(){
     +'<div class="set-row"><label for="setLineNumbers">Números de linha</label><select id="setLineNumbers">'
     +'<option value="on"'+(s.lineNumbers==="on"?" selected":"")+'>Mostrar</option><option value="off"'+(s.lineNumbers==="off"?" selected":"")+'>Esconder</option>'
     +'<option value="relative"'+(s.lineNumbers==="relative"?" selected":"")+'>Relativos</option></select></div>'
-    +'<label class="switch-row"><input type="checkbox" id="setMinimap"'+(s.minimap?" checked":"")+'> Minimapa (mapa do código)</label>'
+    +'<div class="set-row"><label for="setUiScale">Letras da interface</label><select id="setUiScale">'
+    +'<option value="p"'+(s.uiScale==="p"?" selected":"")+'>Pequenas</option><option value="m"'+(s.uiScale==="m"?" selected":"")+'>Médias</option><option value="g"'+(s.uiScale==="g"?" selected":"")+'>Grandes</option></select></div>'
+    +'<label class="switch-row"><input type="checkbox" id="setSimple"'+(s.simpleMode?" checked":"")+'> 🌱 Modo simples (esconde Git, Plugins e Problemas)</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setMinimap"'+(s.minimap?" checked":"")+'> Minimapa (mapa do código; só em telas largas)</label>'
     +'<label class="switch-row"><input type="checkbox" id="setSaveBlur"'+(s.saveOnBlur?" checked":"")+'> Salvar ao sair do editor</label>'
     +'<label class="switch-row"><input type="checkbox" id="setCrt"'+(s.crt?" checked":"")+'> Efeito CRT no tema DOS Tela Verde (scanlines suaves)</label>'
     +'</div>';
@@ -2703,6 +3026,8 @@ function renderSettings(){
   bind("#setWrap",e=>{ncSettings.wordWrap=e.target.value;saveSettings();});
   bind("#setLineNumbers",e=>{ncSettings.lineNumbers=e.target.value;saveSettings();});
   bind("#setMinimap",e=>{ncSettings.minimap=e.target.checked;saveSettings();});
+  bind("#setUiScale",e=>{ncSettings.uiScale=e.target.value;saveSettings();toast("Letras da interface: "+({p:"pequenas",m:"médias",g:"grandes"})[ncSettings.uiScale]);});
+  bind("#setSimple",e=>setSimpleMode(e.target.checked,true));
   bind("#setSaveBlur",e=>{ncSettings.saveOnBlur=e.target.checked;saveSettings();});
   bind("#setCrt",e=>{ncSettings.crt=e.target.checked;saveSettings();});
   bind("#kbProfile",e=>setKeybindProfile(e.target.value,true));
@@ -2905,7 +3230,7 @@ function registerPluginSnippets(){
         return {suggestions:items.map(it=>({
           label:it.prefix,kind:monaco.languages.CompletionItemKind.Snippet,
           insertText:it.body,insertTextRules:monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-          detail:it.description||"snippet de plugin",range
+          detail:it.description||"atalho de código de plugin",range
         }))};
       }
     });
@@ -3010,7 +3335,7 @@ async function installVsixBytes(buffer,sourceLabel){
 async function confirmAndInstall(displayName,publisher,extra){
   return showModal({title:"Instalar plugin?",
     body:"<b>"+esc(displayName)+"</b><br>Publicador: <b>"+esc(publisher)+"</b>"+(extra?"<br>"+extra:"")
-      +"<br><br>Nesta etapa o Nosso Code instala <b>temas, snippets e ícones</b> — conteúdo declarativo, sem executar código do plugin. Você pode desativar ou remover em um toque, no painel Plugins.",
+      +"<br><br>Nesta etapa o Nosso Code instala <b>temas, atalhos de código prontos (snippets) e ícones</b> — conteúdo declarativo, sem executar código do plugin. Você pode desativar ou remover em um toque, no painel Plugins.",
     okText:"Instalar",cancelText:"Cancelar"});
 }
 async function installFromOpenVsx(ext){
@@ -3054,17 +3379,17 @@ async function searchOpenVsx(query){
 }
 function extKindBadge(ext){
   const cats=(ext.categories||[]).join(" ").toLowerCase();
-  if(/theme|snippet/.test(cats))return '<span class="plug-badge ok">🎨 tema/snippets · instala agora</span>';
+  if(/theme|snippet/.test(cats))return '<span class="plug-badge ok">🎨 tema/atalhos de código · instala agora</span>';
   if(cats)return '<span class="plug-badge wait">⚙ requer motor de extensões</span>';
   return '<span class="plug-badge">conferir ao instalar</span>';
 }
 function renderPlugins(){
   const body=$("#pluginsBody");if(!body)return;
   let h='<div class="plug-card"><h3>🔌 Plugins</h3>'
-    +'<p>Busque no <b>Open VSX</b> (a loja aberta das extensões do VS Code). Nesta etapa instalam de verdade <b>temas, snippets e ícones</b>; plugins com código (Prettier, GitLens…) aguardam o motor de extensões, próxima etapa. Nada instala escondido.</p>'
-    +'<div class="plug-actions"><input class="plug-input" id="plugSearch" type="search" placeholder="Buscar plugin… ex.: dracula, ícones, snippets" value="'+esc(pluginState.query)+'" aria-label="Buscar plugin" style="flex:2">'
+    +'<p>Busque no <b>Open VSX</b> (a loja aberta das extensões do VS Code). Nesta etapa instalam de verdade <b>temas, atalhos de código prontos (snippets) e ícones</b>; plugins com código (Prettier, GitLens…) aguardam o motor de extensões, próxima etapa. Nada instala escondido.</p>'
+    +'<div class="plug-actions"><input class="plug-input" id="plugSearch" type="search" placeholder="Buscar plugin… ex.: dracula, ícones, atalhos de código" value="'+esc(pluginState.query)+'" aria-label="Buscar plugin" style="flex:2">'
     +'<button class="plug-btn primary" id="btnPlugSearch" style="flex:1">'+(pluginState.searching?"Buscando…":"Buscar")+'</button></div>'
-    +'<div class="plug-actions"><label class="plug-btn" style="text-align:center;cursor:pointer">📦 Importar arquivo .vsix'
+    +'<div class="plug-actions"><label class="plug-btn" style="text-align:center;cursor:pointer">📦 Importar arquivo de plugin (.vsix)'
     +'<input type="file" id="plugFile" accept=".vsix" style="display:none"></label></div></div>';
   if(pluginState.error)h+='<div class="plug-error show" role="alert">'+esc(pluginState.error)+'</div>';
   if(pluginState.results.length){
@@ -3090,8 +3415,8 @@ function renderPlugins(){
     +(pluginState.installed.length?"":'<p>Nenhum ainda. Busque um tema acima ou instale o Dracula da lista de teste.</p>')+'</div>';
   for(const p of pluginState.installed){
     const parts=[];
-    if(p.themes&&p.themes.length)parts.push(p.themes.length+" tema(s)");
-    if(p.snippets&&p.snippets.length)parts.push(p.snippets.reduce((n,s)=>n+s.items.length,0)+" snippet(s)");
+    if(p.themes&&p.themes.length)parts.push(plural(p.themes.length,"tema","temas"));
+    if(p.snippets&&p.snippets.length)parts.push(plural(p.snippets.reduce((n,s)=>n+s.items.length,0),"atalho de código","atalhos de código"));
     if(p.iconTheme)parts.push("ícones");
     h+='<div class="plug-item"><h4>'+esc(p.displayName)+'</h4><p>'+esc(p.description||"")+'</p>'
       +'<div class="plug-meta">'+esc(p.publisher)+' · v'+esc(p.version)+' · '+esc(parts.join(" · "))+(p.hasCode?" · parte com código não executada":"")+'</div>'
@@ -3157,6 +3482,26 @@ function renderPlugins(){
 </script>
 
 <script>
+/* ---------- celular: modo teclado (auditoria UX) ---------- */
+(function initKeyboardMode(){
+  let maxH=window.innerHeight;
+  function check(){
+    const vv=window.visualViewport;
+    const h=vv?vv.height:window.innerHeight;
+    if(h>maxH)maxH=h;
+    const open=window.innerWidth<=760&&h<maxH*0.75;
+    const was=document.body.classList.contains("kb-open");
+    document.body.classList.toggle("kb-open",open);
+    if(open!==was&&editor)setTimeout(()=>editor.layout(),80);
+  }
+  if(window.visualViewport){
+    window.visualViewport.addEventListener("resize",check);
+    window.visualViewport.addEventListener("scroll",check);
+  }
+  window.addEventListener("resize",()=>{if(window.innerWidth>760)maxH=window.innerHeight;check();});
+  window.__ncCheckKeyboard=check;
+})();
+
 /* ---------- Monaco ---------- */
 function defineMonacoThemes(){
   monaco.editor.defineTheme("nc-dos",{
@@ -3257,7 +3602,7 @@ function initMonaco(){
       value:"",language:"plaintext",
       theme:typeof monacoThemeFor==="function"?monacoThemeFor(currentThemeId()):currentTheme().monaco,
       automaticLayout:true,
-      minimap:{enabled:ncSettings.minimap&&!mobile},
+      minimap:{enabled:minimapShouldShow(),size:"proportional",showSlider:"mouseover"},
       fontSize:mobile?Math.min(ncSettings.fontSize,14):ncSettings.fontSize,
       fontFamily:ncSettings.fontFamily,
       lineHeight:mobile?20:21,
@@ -3312,7 +3657,7 @@ function showEditorFallback(){
     files=exampleFiles();
     openTabs=["index.html","app.js","Program.cs"];
     activePath="index.html";
-    saveWorkspaceMeta();
+    /* não salva o exemplo como se fosse projeto da pessoa (primeira visita honesta) */
   }
   if(typeof loadPlugins==="function")loadPlugins();
   renderTree();renderTabs();renderTemplates();updateHome();initGit();
@@ -3321,13 +3666,16 @@ function showEditorFallback(){
   if(typeof initPwa==="function")initPwa();
   if(typeof renderPlugins==="function")renderPlugins();
   if(typeof renderSettings==="function")renderSettings();
+  if(typeof applyEditorSettings==="function")applyEditorSettings();
+  refreshInstallUI();
   if(typeof renderOutline==="function")renderOutline();
   if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
   try{const savedTheme=localStorage.getItem(LS_THEME);if(savedTheme)applyTheme(savedTheme,false);}catch(e){}
-  $("#saveStatus").textContent="Salvo ✓ "+nowTime();
-  $("#statusSaved").textContent=$("#saveStatus").textContent;
+  $("#saveStatus").textContent=(saved&&saved.files&&saved.files.length&&uiState.edited)
+    ?"Salvo ✓ "+nowTime():"Exemplo pronto — mexa sem medo";
   setMobileView("editor");
-  showHome();
+  renderSafetyBox();
+  if(uiState.started||uiState.edited)hideHome();else showHome();
   initMonaco();
 })();
 
@@ -3343,6 +3691,9 @@ window.__nossoCode={
   get settings(){return ncSettings;},get problems(){return currentProblems();},
   get navHistory(){return navHistory;},toggleSplit,toggleZen,
   refreshPluginEffects,renderPlugins,get splitOpen(){return $("#splitWrap").classList.contains("open");},
+  get backups(){return projectBackups();},get trash(){return trashItems();},
+  restoreBackup,restoreTrash,backupProject,replaceAllInFiles,countOccurrences,
+  translateProblem,setSimpleMode,get uiState(){return uiState;},validPath,renderSafetyBox,
   contentOf:p=>{const f=fileByPath(p);return f?f.content:null;},
   get git(){return {connected:!!gitState.user,login:gitState.user?gitState.user.login:null,
     repo:gitState.repo?gitState.repo.full_name:null,branch:gitState.branch,baseSha:gitState.baseSha,

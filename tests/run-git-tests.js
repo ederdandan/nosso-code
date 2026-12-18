@@ -222,7 +222,7 @@ async function interceptServiceWorkerCdn(browser) {
   // token inválido
   await page.type('#gitToken', 'token-errado-qualquer');
   await page.click('#btnGitConnect'); await sleep(900);
-  check('token inválido mostra erro em português', (await gitText()).includes('Token inválido ou expirado'));
+  check('token inválido mostra erro em português', (await gitText()).includes('inválida ou expirada') && (await gitText()).includes('apagamos a chave'));
   check('token inválido não fica guardado', await page.evaluate(() =>
     !sessionStorage.getItem('nosso-code-git-token-session') && !localStorage.getItem('nosso-code-git-token-remember')));
 
@@ -256,7 +256,7 @@ async function interceptServiceWorkerCdn(browser) {
     window.__nossoCode.files.some(f => f.path === 'src/util.js')));
   check('binário não clonado, com aviso honesto', await page.evaluate(() =>
     !window.__nossoCode.files.some(f => f.path === 'foto.png')) &&
-    (await gitText()).includes('não editáveis'));
+    (await gitText()).includes('não editável'));
   check('snapshot base guardado sem token', await page.evaluate(() => {
     const raw = localStorage.getItem('nosso-code-git-v1') || '';
     return raw.includes('commit-base-1') && !raw.includes('token-falso');
@@ -284,7 +284,8 @@ async function interceptServiceWorkerCdn(browser) {
     JSON.stringify(['M app.js', 'D README.md', 'N novo.txt', 'M style.css'].sort((a, b) => a.slice(2).localeCompare(b.slice(2)))),
     JSON.stringify(changes));
   check('contador de alterações atualizado após excluir', await page.evaluate(() =>
-    document.querySelector('#saveStatus').textContent.includes('4 alteração')));
+    document.querySelector('#saveStatus').textContent.includes('4 alterações')),
+    await page.evaluate(() => document.querySelector('#saveStatus').textContent));
   await shot('17-desktop-git-alteracoes');
 
   // diff
@@ -297,7 +298,12 @@ async function interceptServiceWorkerCdn(browser) {
 
   // desmarcar style.css e commitar o resto
   await page.evaluate(() => document.querySelector('[data-change="style.css"]').click()); await sleep(500);
-  await page.type('#gitCommitMsg', 'Edita app, cria novo e remove README');
+  check('commit sem mensagem: botão desativado com dica (v0.3.1)', await page.evaluate(() =>
+    document.querySelector('#btnGitCommit').disabled &&
+    document.querySelector('#gitCommitHint').innerText.includes('mensagem')));
+  await page.type('#gitCommitMsg', 'Edita app, cria novo e remove README'); await sleep(300);
+  check('com mensagem, botão libera', await page.evaluate(() =>
+    !document.querySelector('#btnGitCommit').disabled));
   await page.click('#btnGitCommit'); await sleep(600);
   check('confirmação mostra repo, branch e arquivos', await page.evaluate(() => {
     const t = document.querySelector('#modalBody').innerText;
@@ -315,7 +321,7 @@ async function interceptServiceWorkerCdn(browser) {
     'PATCH /repos/eder-teste/projeto-teste/git/refs/heads/main'].every(c => mock.state.calls.includes(c)),
     mock.state.calls.join(' | '));
   check('sucesso mostra link do commit', await page.evaluate(() =>
-    !!document.querySelector('#gitNotice a') && document.querySelector('#gitNotice').innerText.includes('Commit enviado')));
+    !!document.querySelector('#gitNotice a') && document.querySelector('#gitNotice').innerText.includes('Salvo no GitHub')));
   check('restou só style.css como alteração', JSON.stringify(await page.evaluate(() => window.__nossoCode.git.changes)) === JSON.stringify(['M style.css']));
   await shot('20-desktop-git-commitado');
 
@@ -360,7 +366,7 @@ async function interceptServiceWorkerCdn(browser) {
   await page.type('#gitPrBody', 'Teste do Nosso Code');
   await page.click('#btnGitCreatePR'); await sleep(1200);
   check('pull request aberto', mock.state.prs.length === 1 && mock.state.prs[0].head === 'teste-eder' &&
-    mock.state.prs[0].base === 'main' && (await gitText()).includes('Pull request aberto'));
+    mock.state.prs[0].base === 'main' && (await gitText()).includes('Pedido de revisão aberto'));
   await shot('21-desktop-git-pr');
 
   // recarregar restaura workspace Git
@@ -370,14 +376,18 @@ async function interceptServiceWorkerCdn(browser) {
     return g.repo === 'eder-teste/projeto-teste' && g.branch === 'teste-eder' && g.changes.length === 0;
   }));
   check('reconecta com token da sessão', await page.evaluate(() => window.__nossoCode.git.connected));
-  await page.click('#homeContinue'); await sleep(400);
+  await page.evaluate(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(400);
   await page.evaluate(() => window.__nossoCode.showPanel('git')); await sleep(600);
 
   // desconectar apaga token
   await page.click('#btnGitDisconnect'); await sleep(600);
   check('desconectar apaga token dos dois lugares', await page.evaluate(() =>
     !sessionStorage.getItem('nosso-code-git-token-session') &&
-    !localStorage.getItem('nosso-code-git-token-remember')));
+    !localStorage.getItem('nosso-code-git-token-remember')),
+    await page.evaluate(() => JSON.stringify({connected: window.__nossoCode.git.connected,
+      btn: !!document.querySelector('#btnGitDisconnect'),
+      panel: document.querySelector('#panel-git').className,
+      home: document.querySelector('#home').className})));
   check('token nunca apareceu na tela', !(await page.evaluate(() => document.body.innerText)).includes(TOKEN));
 
   // offline

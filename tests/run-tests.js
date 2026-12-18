@@ -106,7 +106,7 @@ async function interceptServiceWorkerCdn(browser) {
   check('tema trocou a casca', await page.evaluate(() => document.documentElement.dataset.theme) === 'emerald-pro');
   await page.reload({ waitUntil: 'domcontentloaded' }); await waitMonaco(); await sleep(400);
   check('tema persiste após recarregar', await page.evaluate(() => document.documentElement.dataset.theme) === 'emerald-pro');
-  await page.click('#homeContinue'); await sleep(500);
+  await page.evaluate(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(500);
   await page.select('#themeSelect', 'dark-studio'); await sleep(300);
 
   // autocomplete JS de verdade
@@ -201,7 +201,7 @@ async function interceptServiceWorkerCdn(browser) {
   await page.reload({ waitUntil: 'domcontentloaded' }); await waitMonaco(); await sleep(500);
   const after = await page.evaluate(() => window.__nossoCode.files.map(f => f.path));
   check('recarregar restaura workspace sem duplicar', JSON.stringify(before) === JSON.stringify(after), before + ' vs ' + after);
-  await page.click('#homeContinue'); await sleep(500);
+  await page.evaluate(() => { if (!document.querySelector('#home').classList.contains('hidden')) document.querySelector('#homeContinue').click(); }); await sleep(500);
 
   // pasta local com mock de handles
   await page.evaluate(() => {
