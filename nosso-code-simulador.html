@@ -154,6 +154,50 @@ select.hbtn{appearance:none}
 .wiz-code{font-size:28px;font-weight:700;letter-spacing:.12em;text-align:center;margin:8px 0;color:var(--text)}
 .wiz-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
 #statusCompanion{display:none}
+/* Fase 5: Requisições */
+.req-linha{display:flex;gap:6px;margin-bottom:8px}
+.req-linha select{flex:none;width:96px}
+#reqUrl,.np-input,#pkBusca{flex:1;min-width:0;min-height:36px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:6px 10px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+#httpBody details{margin:6px 0}
+#httpBody summary{cursor:pointer;font-size:13px;color:var(--muted)}
+#httpBody textarea{width:100%;margin-top:4px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:6px 8px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;resize:vertical}
+.req-dica{font-size:12px;color:var(--muted);line-height:1.5}
+.req-status{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:10px 0 4px;font-size:13px}
+.req-status b{font-size:15px}
+.req-status.ok b{color:var(--ok)}.req-status.bad b{color:var(--danger)}
+.req-status span{color:var(--muted);font-size:12px}
+.req-erro{margin:10px 0;padding:8px 10px;border:1px solid var(--danger);border-radius:8px;font-size:13px;line-height:1.5}
+.req-corpo,.req-cab pre{margin:4px 0;max-height:340px;overflow:auto;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+.req-hist-head{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
+.req-hist-head h3{font-size:13px;margin:0}
+.req-hist{display:flex;gap:6px;align-items:center;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--border);color:var(--text);padding:7px 2px;cursor:pointer;font-size:12.5px;min-height:36px}
+.req-hist .m{font-weight:700;width:58px;flex:none;font-size:11.5px}
+.req-hist .u{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
+.req-hist .s{flex:none;color:var(--muted);font-size:11.5px}
+/* Fase 6: Testes */
+.tst-resumo{font-size:13.5px;margin:8px 0;font-weight:600}
+.tst-msg{font-size:13px;color:var(--muted);margin:6px 0}.tst-msg.bad{color:var(--danger)}
+.tst-proj{margin:6px 0}
+.tst-proj>summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
+.tst-proj>summary span{font-weight:400;color:var(--muted);font-size:12px}
+.tst-classe{font-size:12px;color:var(--muted);margin:6px 0 2px 6px;font-family:ui-monospace,Consolas,monospace}
+.tst-item{display:flex;align-items:center;gap:6px;padding:2px 0 2px 10px;font-size:12.5px}
+.tst-nome{flex:1;min-width:0;text-align:left;background:none;border:none;color:var(--text);cursor:pointer;padding:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px}
+.tst-nome:hover{text-decoration:underline}
+.tst-ms{flex:none;color:var(--muted);font-size:11.5px}
+.tst-rodar{flex:none;background:none;border:1px solid var(--border);border-radius:6px;color:var(--text);cursor:pointer;min-width:30px;min-height:28px}
+.tst-falha{margin:2px 0 8px 28px}
+.tst-falha pre{margin:0;background:var(--bg);border:1px solid var(--danger);border-radius:8px;padding:6px 8px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:200px;overflow:auto;color:var(--text)}
+.tst-pilha{display:block;background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px;padding:3px 0;text-align:left;font-family:ui-monospace,Consolas,monospace;text-decoration:underline dotted}
+/* Fase 7: terminal dotnet e assistentes */
+#termRow{display:none;gap:8px;padding:6px 12px;border-top:1px solid var(--border);align-items:center}
+#termRow.show{display:flex}
+#termRow .term-prefixo{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted)}
+#termInput{flex:1;min-height:36px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:6px 10px;font-family:ui-monospace,Consolas,monospace}
+.np-opcoes label{display:block;margin:4px 0}
+#pkLista{max-height:230px;overflow:auto;margin:6px 0}
+.pk-item{display:block;border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin:4px 0;cursor:pointer;font-size:12.5px}
+.pk-item small{display:block;color:var(--muted);margin-top:2px}
 /* prévia */
 #previewPane{display:none;width:44%;min-width:300px;border-left:1px solid var(--border);background:var(--panel);flex-direction:column;flex:none}
 #previewPane.open{display:flex}
@@ -260,7 +304,7 @@ select.hbtn{appearance:none}
   #sidebar{display:none;width:100%;border-right:none}
   #center{display:none}
   #previewPane{display:none;width:100%;min-width:0;border-left:none}
-  body[data-view="files"] #sidebar,body[data-view="templates"] #sidebar,body[data-view="more"] #sidebar,body[data-view="search"] #sidebar,body[data-view="git"] #sidebar,body[data-view="dotnet"] #sidebar{display:flex}
+  body[data-view="files"] #sidebar,body[data-view="templates"] #sidebar,body[data-view="more"] #sidebar,body[data-view="search"] #sidebar,body[data-view="git"] #sidebar,body[data-view="dotnet"] #sidebar,body[data-view="http"] #sidebar,body[data-view="tests"] #sidebar{display:flex}
   .git-btn,.repo-item,.change-item{min-height:48px}
   #mobileNav button{font-size:10.5px}
   body[data-view="editor"] #center{display:flex}
@@ -445,6 +489,8 @@ body.simple #simpleBadge{display:inline-block}
     <button data-panel="search" title="Buscar em todos os arquivos" aria-label="Buscar em todos os arquivos"><span aria-hidden="true">🔎</span><span class="rail-label">Buscar</span></button>
     <button data-panel="templates" title="Modelos de projeto" aria-label="Modelos de projeto"><span aria-hidden="true">🧩</span><span class="rail-label">Modelos</span></button>
     <button data-panel="dotnet" title="Rodar C# com o .NET da sua máquina (Companion)" aria-label="Rodar C# com o .NET da sua máquina"><span aria-hidden="true">⚙</span><span class="rail-label">.NET</span></button>
+    <button data-panel="tests" data-simple-hide title="Testes (dotnet test): rodar e ver ✅ ❌ ⏭" aria-label="Testes"><span aria-hidden="true">🧪</span><span class="rail-label">Testes</span></button>
+    <button data-panel="http" data-simple-hide title="Requisições: testar API REST (GET, POST…) e arquivos .http" aria-label="Requisições: testar API"><span aria-hidden="true">🌐</span><span class="rail-label">API</span></button>
     <button data-panel="git" data-simple-hide title="Git local (GitHub) — Ctrl+Shift+G" aria-label="Git local (GitHub) — Ctrl+Shift+G"><span aria-hidden="true">🌿</span><span class="rail-label">Git</span></button>
     <button data-panel="plugins" data-simple-hide title="Plugins — Ctrl+Shift+X" aria-label="Plugins — Ctrl+Shift+X"><span aria-hidden="true">🔌</span><span class="rail-label">Plugins</span></button>
     <button data-panel="outline" data-simple-hide title="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O" aria-label="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O"><span aria-hidden="true">🏛</span><span class="rail-label">Classes</span></button>
@@ -491,6 +537,29 @@ body.simple #simpleBadge{display:inline-block}
       <div class="panel-scroll" id="dotnetBody"></div>
     </section>
 
+    <section class="side-panel" id="panel-tests">
+      <div class="side-head"><h2>Testes · dotnet test</h2></div>
+      <div class="panel-scroll" id="testsBody"></div>
+    </section>
+
+    <section class="side-panel" id="panel-http">
+      <div class="side-head"><h2>Requisições · testar API</h2></div>
+      <div class="panel-scroll" id="httpBody">
+        <div class="req-linha">
+          <select id="reqMetodo" class="hbtn" aria-label="Método"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select>
+          <input id="reqUrl" type="text" autocomplete="off" spellcheck="false" placeholder="{{baseUrl}}/tarefas ou https://…" aria-label="Endereço (URL)">
+        </div>
+        <details id="reqDetCab"><summary>Cabeçalhos</summary><textarea id="reqCabecalhos" rows="3" spellcheck="false" placeholder="Accept: application/json&#10;Authorization: Bearer seu-token"></textarea></details>
+        <details id="reqDetCorpo"><summary>Corpo (JSON)</summary><textarea id="reqCorpo" rows="5" spellcheck="false" placeholder='{ "id": 3, "titulo": "Nova tarefa", "feita": false }'></textarea></details>
+        <details id="reqDetVars"><summary>Variáveis</summary><textarea id="reqVars" rows="3" spellcheck="false" placeholder="@baseUrl = http://localhost:5000&#10;@token = abc123"></textarea>
+          <p class="req-dica">Use <code>{{nome}}</code> na URL, nos cabeçalhos e no corpo. Sem definir, <code>{{baseUrl}}</code> é o endereço da API que você rodou com ▶ Executar.</p></details>
+        <div class="wiz-row"><button class="tool-btn" id="reqEnviar">▶ Enviar</button><span id="reqVia" class="req-dica"></span></div>
+        <div id="reqResposta"></div>
+        <div class="req-hist-head"><h3>Histórico</h3><button class="tool-btn" id="reqLimparHist">Limpar</button></div>
+        <div id="reqHistorico"></div>
+      </div>
+    </section>
+
     <section class="side-panel" id="panel-git">
       <div class="side-head"><h2>Git local · GitHub</h2></div>
       <div id="gitBody"></div>
@@ -532,6 +601,9 @@ body.simple #simpleBadge{display:inline-block}
         <button class="more-item" id="moreSaveTpl"><span>⭐</span><span class="grow">Salvar como meu modelo<small>Guardar o projeto atual para reusar</small></span></button>
         <button class="more-item" id="moreSimple"><span>🌱</span><span class="grow">Modo simples<small id="simpleHint">Esconde Git, Plugins e Problemas para quem está começando</small></span></button>
         <button class="more-item" id="moreCsharp"><span>⚙️</span><span class="grow">Rodar C# com o .NET da sua máquina<small id="moreCsharpHint">Precisa instalar o Companion uma vez (PC com Chrome/Edge) — passo a passo</small></span></button>
+        <button class="more-item" id="moreTests" data-simple-hide><span>🧪</span><span class="grow">Testes (dotnet test)<small>Rodar os testes xUnit, NUnit ou MSTest e ver ✅ ❌ ⏭</small></span></button>
+        <button class="more-item" id="moreHttp" data-simple-hide><span>🌐</span><span class="grow">Requisições: testar API<small>GET, POST… na sua API ou numa API pública, e arquivos .http</small></span></button>
+        <button class="more-item" id="moreNovoProjeto" data-simple-hide><span>🧱</span><span class="grow">Novo projeto .NET<small>Console, biblioteca, API ou testes, já na solução e com referências</small></span></button>
         <button class="more-item" id="moreHelp"><span>?</span><span class="grow">Como faço para…?<small>Ajuda rápida, atalhos e limites</small></span></button>
         <button class="more-item" id="moreHome"><span>⌂</span><span class="grow">Tela inicial<small>Voltar para “O que você quer fazer?”</small></span></button>
       </div>
@@ -568,6 +640,7 @@ body.simple #simpleBadge{display:inline-block}
     <div id="runPane" aria-label="Saída do .NET">
       <div class="pane-head"><span>Saída do .NET</span><span id="runStatus"></span><span class="grow"></span>
         <button class="tool-btn" id="btnRunApi" style="display:none">🌐 Abrir API</button>
+        <button class="tool-btn" id="btnRunReq" style="display:none" title="Abrir o painel Requisições com o endereço da API">🧪 Testar API</button>
         <button class="tool-btn" id="btnRunSwagger" style="display:none">📘 Abrir Swagger</button>
         <button class="tool-btn" id="btnRunConfig" title="Argumentos e variáveis de ambiente">⚙ Configurar</button>
         <button class="tool-btn" id="btnRunAgain">▶ Executar</button>
@@ -577,6 +650,7 @@ body.simple #simpleBadge{display:inline-block}
       </div>
       <pre id="runLog"></pre>
       <div id="runInputRow"><input id="runInput" type="text" autocomplete="off" spellcheck="false" placeholder="Resposta para o programa (Console.ReadLine) e Enter" aria-label="Entrada do programa"><button class="tool-btn" id="btnRunSend">Enviar</button></div>
+      <div id="termRow" class="show"><span class="term-prefixo">dotnet</span><input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="new classlib -n MinhaBiblioteca · sln add … · add … package …" aria-label="Comando dotnet"><button class="tool-btn" id="btnTermRun">Rodar</button></div>
     </div>
   </div>
 
@@ -585,7 +659,7 @@ body.simple #simpleBadge{display:inline-block}
       <button class="tool-btn" id="btnRefreshPreview">↻ Atualizar</button>
       <button class="tool-btn" id="btnClosePreview">Fechar</button>
     </div>
-    <iframe id="previewFrame" title="Prévia do site" sandbox="allow-scripts allow-modals"></iframe>
+    <iframe id="previewFrame" title="Prévia do site" sandbox="allow-scripts allow-modals allow-forms"></iframe>
   </div>
 
   <div id="home">
@@ -691,7 +765,7 @@ body.simple #simpleBadge{display:inline-block}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.4.0";
+const APP_VERSION="0.5.0";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -984,8 +1058,8 @@ async function handleGet(k){if(!idb)return null;try{return (await idbTx("readonl
 async function handleSet(k,v){if(!idb)return false;try{await idbTx("readwrite",st=>idbReq(v?st.put(v,k):st.delete(k)),"handles");return true;}catch(e){return false;}}
 function fileByPath(p){return files.find(f=>f.path===p);}
 function extOf(p){const m=p.toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:"";}
-function langOf(p){return {js:"javascript",mjs:"javascript",ts:"typescript",html:"html",htm:"html",css:"css",scss:"scss",json:"json",cs:"csharp",py:"python",md:"markdown",xml:"xml",sql:"sql",sh:"shell",yml:"yaml",yaml:"yaml",txt:"plaintext"}[extOf(p)]||"plaintext";}
-function langLabel(p){return {javascript:"JavaScript",typescript:"TypeScript",html:"HTML",css:"CSS",scss:"SCSS",json:"JSON",csharp:"C# (leve)",python:"Python (leve)",markdown:"Markdown",xml:"XML",sql:"SQL",shell:"Shell",yaml:"YAML",plaintext:"Texto"}[langOf(p)]||"Texto";}
+function langOf(p){return {js:"javascript",mjs:"javascript",ts:"typescript",html:"html",htm:"html",css:"css",scss:"scss",json:"json",cs:"csharp",py:"python",md:"markdown",xml:"xml",csproj:"xml",slnx:"xml",props:"xml",targets:"xml",http:"http",rest:"http",sql:"sql",sh:"shell",yml:"yaml",yaml:"yaml",txt:"plaintext"}[extOf(p)]||"plaintext";}
+function langLabel(p){return {javascript:"JavaScript",typescript:"TypeScript",html:"HTML",css:"CSS",scss:"SCSS",json:"JSON",csharp:"C# (leve)",python:"Python (leve)",markdown:"Markdown",xml:"XML",http:"HTTP (requisições)",sql:"SQL",shell:"Shell",yaml:"YAML",plaintext:"Texto"}[langOf(p)]||"Texto";}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
 
@@ -1796,8 +1870,8 @@ $("#railConsole").addEventListener("click",()=>{$("#consolePane").classList.togg
 </script>
 <script>
 /* ---------- pasta local real ---------- */
-const TEXT_EXTS=new Set(["html","htm","css","scss","js","mjs","ts","tsx","jsx","json","cs","py","md","txt","xml","sql","sh","yml","yaml","gitignore","env","csproj","sln","razor","cshtml","php","java","go","rs","dart","c","cpp","h","vue"]);
-const SKIP_DIRS=new Set(["node_modules",".git","dist","build",".next","vendor","bin","obj",".vs","__pycache__",".idea",".cache",".venv","venv","coverage"]);
+const TEXT_EXTS=new Set(["html","htm","css","scss","js","mjs","ts","tsx","jsx","json","cs","py","md","txt","xml","sql","sh","yml","yaml","gitignore","env","csproj","sln","slnx","props","targets","http","rest","razor","cshtml","php","java","go","rs","dart","c","cpp","h","vue"]);
+const SKIP_DIRS=new Set(["node_modules",".git","dist","build",".next","vendor","bin","obj","TestResults",".vs","__pycache__",".idea",".cache",".venv","venv","coverage"]);
 const FOLDER_MAX_FILES=400,FOLDER_MAX_BYTES=512*1024;
 /* lê a pasta; devolve também o que ficou de fora, para avisar a pessoa */
 async function walkFolder(dir,prefix,out,depth,skipped){
@@ -1895,12 +1969,14 @@ function showPanel(name){
   if(name==="problems"&&typeof renderProblems==="function")renderProblems();
   if(name==="settings"&&typeof renderSettings==="function")renderSettings();
   if(name==="dotnet"&&typeof renderDotnet==="function")renderDotnet();
+  if(name==="http"&&typeof renderReq==="function")renderReq();
+  if(name==="tests"&&typeof renderTestes==="function")renderTestes();
 }
 $$("#rail button[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
 function setMobileView(view){
   document.body.dataset.view=view;
   $$("#mobileNav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  if(["files","search","templates","more","git","plugins","outline","problems","settings"].includes(view))showPanel(view);
+  if(["files","search","templates","more","git","plugins","outline","problems","settings","http","tests"].includes(view))showPanel(view);
   if(view==="preview"){$("#previewPane").classList.add("open");}
   if(editor)setTimeout(()=>editor.layout(),60);
 }
@@ -3989,7 +4065,7 @@ function renderPlugins(){
    escuta só em 127.0.0.1. Aqui ficam: o passo a passo (painel .NET), o
    pareamento, o ▶ Executar com saída em tempo real, a caixa de entrada do
    Console.ReadLine, o Parar, os erros do compilador em Problemas e o Abrir API. */
-const COMPANION_VERSAO_MIN="0.1.0", COMPANION_PROTOCOLO=1, COMPANION_PORTA_PADRAO=47821;
+const COMPANION_VERSAO_MIN="0.2.0", COMPANION_PROTOCOLO=1, COMPANION_PORTA_PADRAO=47821;
 /* Enquanto o pacote não estiver no nuget.org, o passo 3 ensina a instalar a
    partir do código-fonte (sem fingir que "dotnet tool install" já funciona). */
 const COMPANION_NUGET_PUBLICADO=false;
@@ -4178,9 +4254,9 @@ function compSincronizar(nome,extras){
 }
 
 /* ---------- projeto C# ---------- */
-function projectHasCsharp(){return files.some(f=>/\.(cs|csproj|sln)$/i.test(f.path));}
+function projectHasCsharp(){return files.some(f=>/\.(cs|csproj|sln|slnx)$/i.test(f.path));}
 function csprojs(){return files.filter(f=>/\.csproj$/i.test(f.path));}
-function ehProjetoDeTeste(f){return /Microsoft\.NET\.Test\.Sdk|<IsTestProject>\s*true/i.test(f.content||"");}
+function ehProjetoDeTeste(f){return /Microsoft\.NET\.Test\.Sdk|<IsTestProject>\s*true|Sdk="MSTest\.Sdk/i.test(f.content||"");}
 function projetoChave(){
   if(mode==="folder")return "pasta:"+folderName;
   if(mode==="git"&&typeof gitState!=="undefined"&&gitState.repo)return "git:"+gitState.repo.full_name;
@@ -4244,12 +4320,13 @@ async function criarArquivoNoProjeto(p,content){
   renderTree();markDirty(p);
   return true;
 }
-async function confirmarComando(raiz,texto){
+/* texto = o que fica lembrado; mostrar = o comando completo, quando muda a cada vez (ex.: pasta de resultados dos testes) */
+async function confirmarComando(raiz,texto,mostrar){
   const chave=raiz+"|"+texto;
   if(compCfg.confirmados[chave])return true;
   const ok=await showModal({title:"Executar este comando?",okText:"Executar",body:
     "<p>O Companion vai rodar, no seu computador:</p>"+
-    '<pre style="white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12.5px">'+esc(texto)+"</pre>"+
+    '<pre style="white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12.5px">'+esc(mostrar||texto)+"</pre>"+
     "<p>na pasta <code>"+esc(raiz)+"</code>.</p>"+
     "<p>Isso compila e executa o código deste projeto com o .NET da sua máquina, com as mesmas permissões que você tem. Só confirme se confia nesse código.</p>"+
     '<label class="git-check"><input type="checkbox" id="compLembrarCmd" checked> Não perguntar de novo para este comando neste projeto</label>'});
@@ -4272,7 +4349,7 @@ async function runDotnet(verbo="run"){
   }
   const proj=await escolherProjeto(verbo);
   if(!proj)return null;
-  if(proj.soTestes){toast("Aqui só há projetos de teste. Rodar testes chega no painel Testes; por enquanto use ⚙ Configurar ou dotnet test no terminal.");return null;}
+  if(proj.soTestes){toast("Aqui só há projetos de teste: rode pelo painel 🧪 Testes.","Abrir Testes",()=>abrirTestes());return null;}
   let raiz,gerado=false;
   if(mode==="folder"){
     if(proj.gerar){
@@ -4331,6 +4408,7 @@ function mostrarBotoesApi(){
   const s=comp.apiUrl?swaggerDoProjeto():null;
   sw.style.display=s?"":"none";
   if(s)sw.textContent=s.rotulo;
+  const rq=$("#btnRunReq");if(rq)rq.style.display=comp.apiUrl?"":"none";
 }
 /* "Now listening on: http://[::]:5000" → endereço que o navegador consegue abrir */
 function urlAbrivel(u){return u.replace("://[::]","://localhost").replace("://0.0.0.0","://localhost").replace("://+","://localhost").replace("://*","://localhost").replace(/\/$/,"");}
@@ -4353,7 +4431,8 @@ function analisarLinha(linha){
   }
   const l=linha.match(/Now listening on:\s*(https?:\/\/\S+)/i);
   if(l&&comp.proc&&!comp.apiUrl){
-    comp.apiUrl=urlAbrivel(l[1]);mostrarBotoesApi();
+    comp.apiUrl=urlAbrivel(l[1]);comp.ultimaApi=comp.apiUrl;mostrarBotoesApi();
+    if(typeof renderReqVia==="function")renderReqVia();
     toast("🌐 Sua API está no ar em "+comp.apiUrl,"Abrir API",abrirApi);
   }
 }
@@ -4381,6 +4460,7 @@ async function compExecutar({verbo="run",argumentos=[],argsPrograma=[],ambiente=
   limparMarcasDotnet();
   $("#btnRunStop").style.display="";$("#btnRunAgain").style.display="none";
   $("#runInputRow").classList.toggle("show",verbo==="run");
+  $("#termRow").classList.remove("show");
   setRunStatus("iniciando…");
   runLine("info",(silencioso?"":"\n")+"▶ "+textoComando(verbo,argumentos,argsPrograma)+"   (em "+raiz+")\n");
   let codigo=null,erro=null;
@@ -4421,6 +4501,7 @@ async function compExecutar({verbo="run",argumentos=[],argsPrograma=[],ambiente=
   comp.proc=null;
   $("#btnRunStop").style.display="none";$("#btnRunAgain").style.display="";
   $("#runInputRow").classList.remove("show");
+  $("#termRow").classList.add("show");
   comp.apiUrl=null;mostrarBotoesApi();
   aplicarDiagnosticos(proc.diags);
   const segs=((Date.now()-proc.inicio)/1000).toFixed(1).replace(".",",");
@@ -4605,6 +4686,9 @@ function renderDotnet(){
     (comp.testeMsg?"<p>"+esc(comp.testeMsg)+"</p>":"")+
     '<div class="wiz-row"><button class="tool-btn" id="compTeste"'+(pareado?"":" disabled")+'>▶ Rodar o “Olá, mundo”</button></div>');
 
+  /* Fases 5 a 7: atalhos para montar e testar a solução */
+  if(pareado&&typeof ferramentasDotnetHtml==="function")h+=ferramentasDotnetHtml();
+
   /* diagnóstico */
   if(comp.estado==="desligado"&&comp.ultimaBusca){
     h+='<div class="wiz-step bad" id="compDiagnostico"><h3>Não encontrei o Companion: o que conferir</h3><ul>'+
@@ -4625,6 +4709,7 @@ function renderDotnet(){
   on("compParear",compParear);on("compCancelarPar",cancelarPareamento);on("compDesconectar",compDesconectar);
   on("compConferir",()=>compConferirPasta(false));on("compEscolher",()=>compConferirPasta(true));
   on("compTeste",runOlaMundo);
+  if(typeof ligarFerramentasDotnet==="function")ligarFerramentasDotnet(body);
   const porta=body.querySelector("#compPorta");
   if(porta)porta.addEventListener("change",()=>{if(setCompPorta(porta.value))procurarCompanion();});
 }
@@ -4696,7 +4781,23 @@ TEMPLATES.push(
      "record Tarefa(int Id, string Titulo, bool Feita);"].join("\n")},
    {path:"MinhaApi.csproj",content:['<Project Sdk="Microsoft.NET.Sdk.Web">',"  <PropertyGroup>","    <TargetFramework>"+tfmDaMaquina()+"</TargetFramework>",
      "    <ImplicitUsings>enable</ImplicitUsings>","    <Nullable>enable</Nullable>","    <RollForward>LatestMajor</RollForward>","  </PropertyGroup>","</Project>"].join("\n")},
-   {path:"README.md",content:"# API REST C#\n\n- **▶ Executar** (F5): sobe a API com o .NET da sua máquina, pelo Companion.\n- Quando aparecer `Now listening on: http://localhost:5000`, toque em **🌐 Abrir API**.\n- Rotas: `GET /`, `GET /tarefas`, `GET /tarefas/1`, `POST /tarefas`.\n- Porta diferente? Em **⚙ Configurar**, variável `ASPNETCORE_URLS=http://localhost:5080`.\n- **■ Parar**: Shift+F5.\n"}]}
+   {path:"MinhaApi.http",content:[
+     "# Requisições para testar a API: toque em \"▶ Enviar\" acima de cada uma.",
+     "# {{baseUrl}} é o endereço da API rodando (▶ Executar). Para fixar outro, tire o # da linha abaixo:",
+     "# @baseUrl = http://localhost:5000",
+     "",
+     "### Listar as tarefas",
+     "GET {{baseUrl}}/tarefas",
+     "",
+     "### Buscar uma tarefa",
+     "GET {{baseUrl}}/tarefas/1",
+     "",
+     "### Criar uma tarefa",
+     "POST {{baseUrl}}/tarefas",
+     "Content-Type: application/json",
+     "",
+     '{ "id": 3, "titulo": "Testar pelo .http", "feita": false }',""].join("\n")},
+   {path:"README.md",content:"# API REST C#\n\n- **▶ Executar** (F5): sobe a API com o .NET da sua máquina, pelo Companion.\n- Quando aparecer `Now listening on: http://localhost:5000`, toque em **🌐 Abrir API**.\n- Para testar as rotas: abra **MinhaApi.http** e toque em **▶ Enviar**, ou use o painel **🌐 Requisições**.\n- Rotas: `GET /`, `GET /tarefas`, `GET /tarefas/1`, `POST /tarefas`.\n- Porta diferente? Em **⚙ Configurar**, variável `ASPNETCORE_URLS=http://localhost:5080`.\n- **■ Parar**: Shift+F5.\n"}]}
 );
 
 /* ---------- botões ---------- */
@@ -4714,6 +4815,774 @@ $("#statusCompanion").addEventListener("click",abrirPainelDotnet);
 /* já pareado antes: confere em silêncio se o Companion está ligado (a permissão já foi dada) */
 if(comp.token)setTimeout(()=>compPing(),1500);
 renderCompStatus();
+</script>
+<script>
+/* ================= Fases 5 a 7: Requisições, Testes e montar a solução =================
+   docs/PROXIMOS-PASSOS.md. Tudo que toca o .NET passa pelo Companion (só
+   127.0.0.1, com pareamento e confirmação do comando exato):
+   - Fase 5: painel Requisições + arquivos .http com "▶ Enviar". Para localhost,
+     sempre pelo Companion (POST /http); para APIs da internet, pelo Companion
+     quando pareado, senão fetch direto com aviso de CORS.
+   - Fase 6: painel Testes. "dotnet test --logger trx" e o Companion lê o TRX
+     (POST /testes/resultados); lista ✅/❌/⏭ por projeto e classe.
+   - Fase 7: Novo projeto .NET, Adicionar referência, Adicionar pacote NuGet e
+     terminal só de "dotnet". Depois de new/sln/add, a árvore relê o disco. */
+const LS_REQ="nosso-code-requisicoes-v1";
+const reqState=Object.assign({historico:[],vars:{}},lsGetSafe(LS_REQ)||{});
+function saveReqState(){try{localStorage.setItem(LS_REQ,JSON.stringify(reqState));}catch(e){}}
+
+/* ---------- Companion pronto e pasta onde rodar ---------- */
+async function compGarantir(motivo){
+  if(comp.estado!=="pareado")await compPing();
+  if(comp.estado==="pareado")return true;
+  abrirPainelDotnet();
+  toast(comp.estado==="ligado"?"Falta parear este navegador com o Companion (passo 6).":"O Companion não está ligado. "+(motivo||"Siga o passo a passo."));
+  return false;
+}
+/* a pasta do PC (modo pasta) ou a cópia do projeto na pasta de trabalho do Companion (aparelho/Git) */
+async function compRaizAtual(){
+  if(mode==="folder"){
+    if(!await persist()){toast("⚠ Não consegui salvar tudo na pasta. Resolva antes.");return null;}
+    const raiz=await compRaizDaPasta();
+    if(!raiz){abrirPainelDotnet();toast("Falta mostrar ao Companion onde está a pasta “"+folderName+"” (passo 7).");return null;}
+    return raiz;
+  }
+  await persist();
+  abrirSaida();
+  return compSincronizar(nomeProjetoTrabalho());
+}
+
+/* ---------- reler o disco depois de dotnet new/sln/add ---------- */
+async function recarregarDoDisco(raiz){
+  let lista=[],todos=null,completo=true;
+  if(mode==="folder"&&folderDirHandle){
+    const found=[],skipped={limit:0,big:[],unreadable:[]};
+    try{await walkFolder(folderDirHandle,"",found,0,skipped);}
+    catch(e){toast("Não consegui reler a pasta.");return null;}
+    for(const f of found)fileHandles.set(f.path,f.handle);
+    lista=found.map(f=>({path:f.path,content:f.content,bom:f.bom,encoding:f.encoding,lastModified:f.lastModified}));
+    completo=!skipped.limit;
+    todos=new Set(lista.map(x=>x.path).concat(skipped.big,skipped.unreadable));
+  }else{
+    try{
+      const r=await compFetch("/projetos/ler",{method:"POST",body:{raiz},timeout:60000});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){toast("Não consegui reler o projeto: "+(j.erro||("HTTP "+r.status)));return null;}
+      for(const a of j.arquivos||[]){
+        const bytes=b64ToBytes(a.base64);
+        if(bytes.includes(0))continue; // binário: fica só no disco
+        lista.push(Object.assign({path:a.caminho},decodeBytes(bytes)));
+      }
+      todos=new Set(j.todos||[]);completo=!j.cortado;
+    }catch(e){toast("Não consegui falar com o Companion.");return null;}
+  }
+  return aplicarDoDisco(lista,todos,completo);
+}
+function aplicarDoDisco(lista,todos,completo){
+  const novos=[],mudados=[],removidos=[];
+  for(const d of lista){
+    if(!d.path||d.path.startsWith("/")||/[\\\u0000-\u001f]/.test(d.path)||d.path.split("/").some(x=>!x||x===".."))continue;
+    const f=fileByPath(d.path);
+    if(!f){
+      const o={path:d.path,content:d.content};if(d.bom)o.bom=true;if(d.encoding)o.encoding=d.encoding;
+      files.push(o);novos.push(d.path);
+    }else if(f.content!==d.content){f.content=d.content;setModelContent(d.path,d.content);mudados.push(d.path);}
+    if(mode==="folder"&&d.lastModified)folderMeta.set(d.path,d.lastModified);
+  }
+  if(completo&&todos){
+    for(const f of files.slice()){
+      if(todos.has(f.path)||dirty.has(f.path))continue;
+      files=files.filter(x=>x!==f);disposeModel(f.path);
+      openTabs=openTabs.filter(x=>x!==f.path);
+      removidos.push(f.path);
+    }
+    if(activePath&&!fileByPath(activePath)){activePath=openTabs[openTabs.length-1]||(files[0]&&files[0].path)||null;if(activePath)openFile(activePath);}
+  }
+  const mudou=novos.length+mudados.length+removidos.length>0;
+  if(mudou){
+    if(mode!=="folder"){novos.concat(mudados).forEach(p=>dirty.add(p));persist();}
+    else saveWorkspaceMeta();
+    if(mode==="git"&&typeof refreshGitAfterFileOp==="function")refreshGitAfterFileOp();
+  }
+  renderTree();renderTabs();renderCompStatus();
+  if(typeof renderTestes==="function"&&$("#panel-tests").classList.contains("active"))renderTestes();
+  return {novos,mudados,removidos};
+}
+async function recarregarEMostrar(raiz){
+  const d=await recarregarDoDisco(raiz);
+  if(!d)return null;
+  const partes=[];
+  if(d.novos.length)partes.push(plural(d.novos.length,"arquivo novo","arquivos novos"));
+  if(d.mudados.length)partes.push(plural(d.mudados.length,"alterado","alterados"));
+  if(d.removidos.length)partes.push(plural(d.removidos.length,"removido","removidos"));
+  runLine("info",partes.length?"↻ Árvore de arquivos atualizada: "+partes.join(", ")+(d.novos.length?" ("+d.novos.slice(0,6).join(", ")+(d.novos.length>6?"…":"")+")":"")+".\n":"↻ Nada mudou nos arquivos.\n");
+  return d;
+}
+
+/* ================= Fase 5: Requisições ================= */
+const METODOS_HTTP=["GET","POST","PUT","PATCH","DELETE","HEAD","OPTIONS"];
+let reqVarsDoArquivo={};
+function urlLocal(u){try{return /^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|0\.0\.0\.0|\[::\])$/.test(new URL(u).hostname);}catch(e){return false;}}
+function lerVariaveis(texto){
+  const v={};
+  for(const l of String(texto||"").split("\n")){const m=l.match(/^\s*@([A-Za-z_][\w.-]*)\s*=\s*(.*?)\s*$/);if(m)v[m[1]]=m[2];}
+  return v;
+}
+function varsDoPainel(){return lerVariaveis(reqState.vars[projetoChave()]||"");}
+function novoGuid(){
+  if(crypto.randomUUID)return crypto.randomUUID();
+  const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;
+  const h=[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
+  return h.slice(0,8)+"-"+h.slice(8,12)+"-"+h.slice(12,16)+"-"+h.slice(16,20)+"-"+h.slice(20);
+}
+/* {{nome}} → valor. Sem @baseUrl definido, {{baseUrl}} é a API rodando (▶ Executar). */
+function resolverVars(t,vars){
+  let s=String(t||"");
+  for(let i=0;i<6;i++){
+    const antes=s;
+    s=s.replace(/\{\{\s*(\$?[A-Za-z_][\w.-]*)\s*\}\}/g,(m,n)=>{
+      if(n==="$guid")return novoGuid();
+      if(n==="$timestamp")return String(Math.floor(Date.now()/1000));
+      if(Object.prototype.hasOwnProperty.call(vars,n))return vars[n];
+      if(n==="baseUrl"&&(comp.apiUrl||comp.ultimaApi))return comp.apiUrl||comp.ultimaApi;
+      return m;
+    });
+    if(s===antes)break;
+  }
+  const faltando=[...new Set([...s.matchAll(/\{\{\s*([^}]+?)\s*\}\}/g)].map(m=>m[1]))];
+  return {texto:s,faltando};
+}
+function lerCabecalhos(t){
+  const out=[];
+  for(const l of String(t||"").split("\n")){
+    if(!l.trim()||/^\s*(#|\/\/)/.test(l))continue;
+    const i=l.indexOf(":");if(i>0)out.push([l.slice(0,i).trim(),l.slice(i+1).trim()]);
+  }
+  return out;
+}
+function formatBytes(n){
+  n=n||0;
+  if(n<1024)return n+" B";
+  if(n<1024*1024)return (n/1024).toFixed(1).replace(".",",")+" KB";
+  return (n/1024/1024).toFixed(1).replace(".",",")+" MB";
+}
+/* manda de verdade: pelo Companion quando dá; localhost só pelo Companion */
+async function enviarRequisicao(p){
+  let u;
+  try{u=new URL(p.url);}catch(e){return {erro:"Endereço inválido: “"+p.url+"”. Comece com http:// ou https://."};}
+  if(!/^https?:$/.test(u.protocol))return {erro:"Só dá para chamar endereços http:// ou https://."};
+  if(comp.estado!=="pareado"&&comp.token)await compPing();
+  if(comp.estado==="pareado"){
+    try{
+      const r=await compFetch("/http",{method:"POST",timeout:130000,body:{metodo:p.metodo,url:p.url,cabecalhos:p.cabecalhos,corpo:p.corpo||null}});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)return {erro:j.erro||("O Companion respondeu HTTP "+r.status),via:"Companion"};
+      return Object.assign(j,{via:"Companion"});
+    }catch(e){return {erro:"Não consegui falar com o Companion ("+((e&&e.message)||e)+").",via:"Companion"};}
+  }
+  if(urlLocal(p.url))return {precisaCompanion:true,erro:"Para chamar uma API do seu computador (localhost), o Nosso Code usa o Companion: o navegador não deixa um site publicado chamar localhost direto. Ligue e pareie o Companion no painel ⚙ .NET."};
+  const t0=performance.now();
+  try{
+    const h=new Headers();
+    for(const [n,v] of p.cabecalhos||[])try{h.append(n,v);}catch(e){}
+    const temCorpo=p.corpo&&!["GET","HEAD"].includes(p.metodo);
+    const r=await fetch(p.url,{method:p.metodo,headers:h,body:temCorpo?p.corpo:undefined,cache:"no-store",credentials:"omit",redirect:"follow"});
+    const buf=new Uint8Array(await r.arrayBuffer());
+    const cab=[];r.headers.forEach((v,n)=>cab.push([n,v]));
+    let corpo=null,corpoBase64=null;
+    try{corpo=new TextDecoder("utf-8",{fatal:true}).decode(buf);if(corpo.includes("\0")){corpo=null;corpoBase64=bytesToB64(buf);}}
+    catch(e){corpoBase64=bytesToB64(buf);}
+    return {status:r.status,statusTexto:r.statusText,cabecalhos:cab,corpo,corpoBase64,ms:Math.round(performance.now()-t0),tamanho:buf.length,via:"navegador",parcial:true};
+  }catch(e){
+    return {via:"navegador",erro:"O navegador bloqueou a chamada. Quase sempre é CORS: a API não deixa ser chamada de outros sites (ou está fora do ar). Com o Companion pareado (painel ⚙ .NET), o Nosso Code chama por ele e não tem esse limite."};
+  }
+}
+function lerFormulario(){return {metodo:$("#reqMetodo").value,url:$("#reqUrl").value.trim(),cabecalhos:$("#reqCabecalhos").value,corpo:$("#reqCorpo").value};}
+function preencherFormulario(r){
+  $("#reqMetodo").value=METODOS_HTTP.includes(r.metodo)?r.metodo:"GET";
+  $("#reqUrl").value=r.url||"";
+  $("#reqCabecalhos").value=r.cabecalhos||"";
+  $("#reqCorpo").value=r.corpo||"";
+  if(r.cabecalhos)$("#reqDetCab").open=true;
+  if(r.corpo)$("#reqDetCorpo").open=true;
+}
+async function executarRequisicao({metodo,url,cabecalhos,corpo,vars}){
+  const U=resolverVars(url,vars),C=resolverVars(cabecalhos,vars),B=resolverVars(corpo,vars);
+  const faltando=[...new Set(U.faltando.concat(C.faltando,B.faltando))];
+  let r;
+  if(faltando.length){
+    r={erro:"Variável sem valor: "+faltando.map(n=>"{{"+n+"}}").join(", ")+". Defina em Variáveis (ex.: @"+faltando[0]+" = http://localhost:5000)"+
+      (faltando.includes("baseUrl")?" ou rode a sua API com ▶ Executar: {{baseUrl}} vira o endereço dela.":".")};
+    mostrarResposta(r);return r;
+  }
+  const cab=lerCabecalhos(C.texto);
+  let corpoFinal=B.texto.trim()?B.texto:null;
+  if(corpoFinal&&!cab.some(([n])=>/^content-type$/i.test(n))&&/^\s*[[{]/.test(corpoFinal))cab.push(["Content-Type","application/json"]);
+  $("#reqResposta").innerHTML='<p class="empty-note">Enviando '+esc(metodo)+" "+esc(U.texto)+"…</p>";
+  r=await enviarRequisicao({metodo,url:U.texto,cabecalhos:cab,corpo:corpoFinal});
+  mostrarResposta(r);
+  const h=reqState.historico.filter(x=>!(x.metodo===metodo&&x.url===url&&(x.corpo||"")===(corpo||"")&&(x.cabecalhos||"")===(cabecalhos||"")));
+  h.unshift({metodo,url,cabecalhos:cabecalhos||"",corpo:corpo||"",status:r.status||null,ms:r.ms==null?null:r.ms,erro:!!r.erro,quando:Date.now()});
+  reqState.historico=h.slice(0,30);saveReqState();renderHistorico();
+  return r;
+}
+async function enviarDoPainel(){
+  const f=lerFormulario();
+  if(!f.url){toast("Digite o endereço (URL).");$("#reqUrl").focus();return null;}
+  return executarRequisicao({metodo:f.metodo,url:f.url,cabecalhos:f.cabecalhos,corpo:f.corpo,vars:Object.assign({},reqVarsDoArquivo,varsDoPainel())});
+}
+function mostrarResposta(r){
+  const el=$("#reqResposta");if(!el)return;
+  if(r.erro){
+    el.innerHTML='<div class="req-erro">✗ '+esc(r.erro)+"</div>"+(r.precisaCompanion?'<div class="wiz-row"><button class="tool-btn" id="reqAbrirDotnet">⚙ Abrir o passo a passo</button></div>':"");
+    const b=$("#reqAbrirDotnet");if(b)b.addEventListener("click",abrirPainelDotnet);
+    return;
+  }
+  const cls=r.status>=200&&r.status<300?"ok":r.status>=400?"bad":"";
+  let corpo=r.corpo,json=false;
+  if(corpo!=null&&corpo.trim()){
+    const t=corpo.trim();
+    if(/^[[{"]/.test(t)||/json/i.test((r.cabecalhos||[]).filter(c=>/^content-type$/i.test(c[0])).map(c=>c[1]).join(" ")))
+      try{corpo=JSON.stringify(JSON.parse(t),null,2);json=true;}catch(e){}
+  }
+  let h='<div class="req-status '+cls+'" id="reqStatus"><b>'+r.status+" "+esc(r.statusTexto||"")+"</b><span>"+r.ms+" ms · "+formatBytes(r.tamanho)+" · via "+esc(r.via||"")+"</span></div>";
+  const cab=(r.cabecalhos||[]).map(c=>c[0]+": "+c[1]).join("\n");
+  h+='<details class="req-cab"><summary>Cabeçalhos da resposta ('+(r.cabecalhos||[]).length+")</summary><pre>"+esc(cab||"(nenhum)")+"</pre>"+
+    (r.parcial?'<p class="req-dica">Sem o Companion, o navegador só mostra parte dos cabeçalhos.</p>':"")+"</details>";
+  if(r.corpoBase64)h+='<p class="empty-note">Conteúdo binário ('+formatBytes(r.tamanho)+'), não dá para mostrar como texto.</p>';
+  else if(!corpo)h+='<p class="empty-note">(resposta sem corpo)</p>';
+  else{
+    const grande=corpo.length>200000;
+    h+='<pre class="req-corpo'+(json?" json":"")+'" id="reqCorpoResp">'+esc(grande?corpo.slice(0,200000):corpo)+"</pre>"+
+      (grande?'<p class="req-dica">Mostrei os primeiros 200 mil caracteres.</p>':"")+
+      '<div class="wiz-row"><button class="tool-btn" id="reqCopiar">Copiar o corpo</button></div>';
+  }
+  if(r.cortado)h+='<p class="req-dica">A resposta passou de 10 MB e foi cortada.</p>';
+  el.innerHTML=h;
+  const c=$("#reqCopiar");
+  if(c)c.addEventListener("click",()=>{(navigator.clipboard?navigator.clipboard.writeText(corpo):Promise.reject()).then(()=>toast("Corpo copiado."),()=>toast("Não consegui copiar; selecione e copie à mão."));});
+}
+function renderHistorico(){
+  const el=$("#reqHistorico");if(!el)return;
+  if(!reqState.historico.length){el.innerHTML='<p class="empty-note">As requisições que você enviar aparecem aqui. Toque numa para repetir.</p>';return;}
+  el.innerHTML=reqState.historico.map((x,i)=>'<button class="req-hist" data-i="'+i+'" title="'+esc(x.metodo+" "+x.url)+'"><span class="m">'+esc(x.metodo)+'</span><span class="u">'+esc(x.url)+'</span><span class="s">'+
+    (x.erro?"✗":x.status==null?"":esc(String(x.status)))+(x.ms!=null&&!x.erro?" · "+x.ms+" ms":"")+"</span></button>").join("");
+  el.querySelectorAll(".req-hist").forEach(b=>b.addEventListener("click",()=>{
+    const x=reqState.historico[+b.dataset.i];if(x)preencherFormulario(x);
+    $("#reqUrl").focus();
+  }));
+}
+function renderReqVia(){
+  const v=$("#reqVia");if(!v)return;
+  v.textContent=comp.estado==="pareado"?"Vai pelo Companion ✓ (localhost e qualquer API, sem CORS)"+(comp.apiUrl?" · API rodando em "+comp.apiUrl:""):
+    "Sem o Companion: só APIs da internet que liberam CORS. Para localhost, ligue o Companion (⚙ .NET).";
+}
+function renderReq(){
+  const vars=$("#reqVars");
+  if(vars&&document.activeElement!==vars)vars.value=reqState.vars[projetoChave()]||"";
+  renderReqVia();renderHistorico();
+}
+function abrirRequisicoes(preUrl){
+  hideHome();showPanel("http");setMobileView("http");
+  if(preUrl&&!$("#reqUrl").value.trim())$("#reqUrl").value=preUrl;
+  setTimeout(()=>$("#reqUrl").focus(),60);
+  if(comp.token&&comp.estado!=="pareado")compPing().then(renderReqVia);
+}
+$("#reqEnviar").addEventListener("click",enviarDoPainel);
+$("#reqUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();enviarDoPainel();}});
+$("#reqCorpo").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();enviarDoPainel();}});
+$("#reqVars").addEventListener("input",e=>{reqState.vars[projetoChave()]=e.target.value;saveReqState();});
+$("#reqLimparHist").addEventListener("click",()=>{reqState.historico=[];saveReqState();renderHistorico();});
+$("#btnRunReq").addEventListener("click",()=>abrirRequisicoes("{{baseUrl}}/"));
+$("#moreHttp").addEventListener("click",()=>abrirRequisicoes());
+
+/* ---------- arquivos .http (formato do VS Code / Visual Studio) ---------- */
+function analisarHttp(texto){
+  const linhas=String(texto||"").split(/\r?\n/);
+  const vars={},reqs=[];
+  let atual=null,fase="espera";
+  const fechar=()=>{
+    if(atual){while(atual.corpo.length&&!atual.corpo[atual.corpo.length-1].trim())atual.corpo.pop();atual.corpo=atual.corpo.join("\n");reqs.push(atual);}
+    atual=null;fase="espera";
+  };
+  linhas.forEach((l,i)=>{
+    if(/^###/.test(l)){fechar();return;}
+    if(fase==="espera"){
+      const v=l.match(/^\s*@([A-Za-z_][\w.-]*)\s*=\s*(.*?)\s*$/);
+      if(v){vars[v[1]]=v[2];return;}
+      if(!l.trim()||/^\s*(#|\/\/)/.test(l))return;
+      const t=l.trim();
+      const m=t.match(/^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+(\S+)(?:\s+HTTP\/[\d.]+)?$/i)||t.match(/^()((?:https?:\/\/|\{\{)\S*)(?:\s+HTTP\/[\d.]+)?$/i);
+      if(m){atual={linha:i+1,metodo:(m[1]||"GET").toUpperCase(),url:m[2],cabecalhos:[],corpo:[]};fase="cab";}
+      return;
+    }
+    if(fase==="cab"){
+      if(!l.trim()){fase="corpo";return;}
+      if(/^\s*(#|\/\/)/.test(l))return;
+      if(/^\s+[?&]/.test(l)){atual.url+=l.trim();return;} // URL quebrada em linhas
+      const c=l.match(/^\s*([^:\s]+)\s*:\s*(.*)$/);
+      if(c)atual.cabecalhos.push(c[1]+": "+c[2]);
+      return;
+    }
+    atual.corpo.push(l);
+  });
+  fechar();
+  return {vars,reqs};
+}
+async function enviarHttpDoArquivo(path,idx){
+  const f=fileByPath(path);if(!f)return null;
+  const {vars,reqs}=analisarHttp(f.content);
+  const r=reqs[idx];if(!r){toast("Não achei essa requisição no arquivo.");return null;}
+  hideHome();showPanel("http");setMobileView("http");
+  preencherFormulario({metodo:r.metodo,url:r.url,cabecalhos:r.cabecalhos.join("\n"),corpo:r.corpo});
+  reqVarsDoArquivo=vars;
+  return executarRequisicao({metodo:r.metodo,url:r.url,cabecalhos:r.cabecalhos.join("\n"),corpo:r.corpo,vars:Object.assign({},varsDoPainel(),vars)});
+}
+function pathDoModelo(model){for(const [p,m] of models)if(m===model)return p;return null;}
+function registerHttp(){
+  if(typeof monaco==="undefined")return;
+  monaco.languages.register({id:"http",extensions:[".http",".rest"],aliases:["HTTP","http"]});
+  monaco.languages.setMonarchTokensProvider("http",{tokenizer:{root:[
+    [/###.*$/,"comment.doc"],[/#.*$/,"comment"],[/\/\/.*$/,"comment"],
+    [/@[A-Za-z_][\w.-]*/,"variable"],
+    [/\b(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\b/,"keyword"],
+    [/HTTP\/[\d.]+/,"keyword"],
+    [/\{\{[^}]*\}\}/,"variable"],
+    [/[A-Za-z][\w-]*(?=:\s)/,"attribute.name"],
+    [/"(?:[^"\\]|\\.)*"/,"string"],
+    [/\b\d+(\.\d+)?\b/,"number"]
+  ]}});
+  monaco.languages.setLanguageConfiguration("http",{comments:{lineComment:"#"},brackets:[["{","}"],["[","]"]],
+    autoClosingPairs:[{open:"{",close:"}"},{open:"[",close:"]"},{open:'"',close:'"'}]});
+  const cmd="nossoCode.enviarHttp";
+  try{monaco.editor.registerCommand(cmd,(acc,path,idx)=>enviarHttpDoArquivo(path,idx));}catch(e){}
+  monaco.languages.registerCodeLensProvider("http",{
+    provideCodeLenses(model){
+      const path=pathDoModelo(model);
+      const {reqs}=analisarHttp(model.getValue());
+      return {lenses:path?reqs.map((r,i)=>({range:{startLineNumber:r.linha,startColumn:1,endLineNumber:r.linha,endColumn:1},id:"req"+i,
+        command:{id:cmd,title:"▶ Enviar",tooltip:"Enviar "+r.metodo+" "+r.url,arguments:[path,i]}})):[],dispose(){}};
+    },
+    resolveCodeLens(model,lens){return lens;}
+  });
+}
+
+/* ================= Fase 6: Testes ================= */
+const testes={lista:[],rodando:false,msg:"",chave:null,raiz:null};
+function projetosDeTeste(){return csprojs().filter(ehProjetoDeTeste);}
+function solucaoRaiz(){return files.find(f=>/^[^/]+\.(sln|slnx)$/i.test(f.path))||null;}
+/* a solução da raiz, se ela tiver todos os projetos de teste; senão, cada projeto de teste */
+function alvosDeTeste(){
+  const proj=projetosDeTeste();
+  const s=solucaoRaiz();
+  if(s&&proj.length&&proj.every(f=>(s.content||"").includes(f.path.split("/").pop())))return [s.path];
+  return proj.map(f=>f.path);
+}
+function contarTestes(l){
+  const c={passou:0,falhou:0,pulado:0,ms:0};
+  for(const t of l){c[t.resultado]=(c[t.resultado]||0)+1;c.ms+=t.ms||0;}
+  return c;
+}
+function fmtMs(ms){return ms>=1000?(ms/1000).toFixed(1).replace(".",",")+" s":Math.round(ms)+" ms";}
+async function rodarTestes(modo="todos"){
+  hideHome();
+  if(testes.rodando||comp.proc){toast("Espere terminar o que está rodando (ou toque em ■ Parar).");return null;}
+  const alvos=alvosDeTeste();
+  if(!alvos.length){abrirTestes();toast("Este projeto não tem projeto de teste (xUnit, NUnit ou MSTest).");return null;}
+  let nomes=null,filtro=null;
+  if(modo==="falharam"){
+    nomes=[...new Set(testes.lista.filter(t=>t.resultado==="falhou").map(t=>t.nomeCompleto))];
+    if(!nomes.length){toast("Nenhum teste falhou na última vez.");return null;}
+  }else if(modo&&modo.nome)nomes=[modo.nome];
+  if(nomes){
+    filtro=nomes.map(n=>"FullyQualifiedName="+n).join("|");
+    if(filtro.length>3900){filtro=null;nomes=null;toast("São muitos testes para filtrar: vou rodar todos.");}
+  }
+  if(!await compGarantir("Rodar testes usa o dotnet da sua máquina."))return null;
+  const raiz=await compRaizAtual();if(!raiz)return null;
+  const pasta="TestResults/nc-"+Date.now().toString(36);
+  const argsDe=alvo=>[alvo,"--logger","trx","--results-directory",pasta].concat(filtro?["--filter",filtro]:[]);
+  if(!await confirmarComando(raiz,textoComando("test",[alvos[0]]),alvos.map(a=>textoComando("test",argsDe(a))).join("\n")))return null;
+  testes.rodando=true;testes.msg="";testes.raiz=raiz;
+  if(testes.chave!==projetoChave()){testes.lista=[];testes.chave=projetoChave();}
+  renderTestes();
+  let erro=null,naoCompilou=false;
+  for(const alvo of alvos){
+    const r=await compExecutar({verbo:"test",argumentos:argsDe(alvo),raiz});
+    if(!r){erro="não executou";break;}
+    if(r.erro){erro=r.erro;break;}
+    if(r.parado){erro="parado";break;}
+    if(r.diags.some(d=>d.severity===8))naoCompilou=true;
+  }
+  let novos=[];
+  try{
+    const rr=await compFetch("/testes/resultados",{method:"POST",body:{raiz,pasta},timeout:60000});
+    const j=await rr.json().catch(()=>({}));
+    if(rr.ok)novos=j.testes||[];else erro=erro||j.erro||("HTTP "+rr.status);
+  }catch(e){erro=erro||"não consegui ler os resultados";}
+  testes.lista=nomes?testes.lista.filter(t=>!nomes.includes(t.nomeCompleto)).concat(novos):novos;
+  testes.rodando=false;
+  if(!novos.length)testes.msg=naoCompilou?"Os testes não compilaram: veja os erros em Problemas (ou na Saída do .NET).":
+    erro==="parado"?"Parado por você.":erro?"Não rodou: "+erro:
+    nomes?"Esse teste não foi encontrado (mudou de nome?). Toque em Rodar todos.":"Nenhum teste encontrado. Confira se os métodos têm [Fact], [Test] ou [TestMethod].";
+  abrirTestes(true);
+  const c=contarTestes(testes.lista);
+  if(novos.length)toast(c.falhou?"❌ "+plural(c.falhou,"teste falhou","testes falharam")+" · ✅ "+c.passou+" passaram":"✅ "+plural(c.passou,"teste passou","testes passaram")+(c.pulado?" · ⏭ "+c.pulado+" pulados":""));
+  return {testes:novos,erro,contagem:c};
+}
+const RE_PILHA=/\s(?:in|em)\s+(.+?):(?:line|linha)\s+(\d+)/i;
+function locaisDaPilha(pilha){
+  const out=[];
+  for(const l of String(pilha||"").split(/\r?\n/)){
+    const m=l.match(RE_PILHA);if(!m)continue;
+    const path=testes.raiz?caminhoRelativo(testes.raiz,m[1]):null;
+    out.push({texto:l.trim(),path,line:+m[2]});
+  }
+  return out;
+}
+/* onde está o teste: pela pilha (se falhou) ou procurando o método no .cs da classe */
+function localDoTeste(t){
+  const p=locaisDaPilha(t.pilha).find(x=>x.path);
+  if(p)return p;
+  const classe=(t.classe||"").split(".").pop().split("+").pop();
+  const reMetodo=new RegExp("\\b"+t.metodo.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*\\(");
+  const reClasse=classe?new RegExp("\\bclass\\s+"+classe.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b"):null;
+  const candidatos=files.filter(f=>/\.cs$/i.test(f.path)&&reMetodo.test(f.content)).sort((a,b)=>(reClasse&&reClasse.test(b.content)?1:0)-(reClasse&&reClasse.test(a.content)?1:0));
+  for(const f of candidatos){
+    const linhas=f.content.split("\n");
+    const i=linhas.findIndex(l=>reMetodo.test(l)&&!/^\s*\/\//.test(l));
+    if(i>=0)return {path:f.path,line:i+1};
+  }
+  return null;
+}
+function irParaTeste(t){
+  const l=localDoTeste(t);
+  if(l){jumpTo(l.path,l.line);setMobileView("editor");}
+  else toast("Não achei o código de "+t.nome+" nos arquivos abertos.");
+}
+function renderTestes(){
+  const body=$("#testsBody");if(!body)return;
+  if(testes.chave&&testes.chave!==projetoChave()&&!testes.rodando){testes.lista=[];testes.msg="";testes.chave=null;}
+  let h="";
+  if(!projetosDeTeste().length){
+    h='<div class="plug-card"><h3>Testes (dotnet test)</h3><p>Este projeto não tem projeto de teste. Crie um em <b>🧱 Novo projeto .NET</b> (xUnit, NUnit ou MSTest) e ligue ao projeto que ele testa.</p>'+
+      '<div class="wiz-row"><button class="tool-btn" id="tstNovo">🧱 Novo projeto .NET</button></div></div>';
+    if(testes.lista.length)testes.lista=[];
+  }else{
+    const c=contarTestes(testes.lista),alvos=alvosDeTeste();
+    h+='<div class="wiz-row"><button class="tool-btn" id="tstTodos"'+(testes.rodando?" disabled":"")+'>▶ Rodar todos</button>'+
+      '<button class="tool-btn" id="tstFalharam"'+(testes.rodando||!c.falhou?" disabled":"")+">↻ Só os que falharam</button></div>";
+    h+='<p class="req-dica" style="margin-top:6px">Roda <code>dotnet test</code> em '+alvos.map(a=>"<code>"+esc(a)+"</code>").join(", ")+" com o .NET da sua máquina.</p>";
+    if(testes.rodando)h+='<p class="tst-msg">Rodando os testes… a saída aparece em “Saída do .NET”.</p>';
+    if(testes.msg)h+='<p class="tst-msg bad" id="tstMsg">'+esc(testes.msg)+"</p>";
+    if(testes.lista.length){
+      h+='<div class="tst-resumo" id="tstResumo">✅ '+c.passou+" · ❌ "+c.falhou+" · ⏭ "+c.pulado+" · "+fmtMs(c.ms)+"</div>";
+      const ord=testes.lista.map((t,i)=>({t,i})).sort((a,b)=>(a.t.projeto+"\u0000"+a.t.classe+"\u0000"+a.t.nome).localeCompare(b.t.projeto+"\u0000"+b.t.classe+"\u0000"+b.t.nome,"pt-BR",{numeric:true}));
+      const projetos=new Map();
+      for(const x of ord){if(!projetos.has(x.t.projeto))projetos.set(x.t.projeto,[]);projetos.get(x.t.projeto).push(x);}
+      for(const [proj,lista] of projetos){
+        const cp=contarTestes(lista.map(x=>x.t));
+        h+='<details class="tst-proj" open><summary>'+(cp.falhou?"❌":"✅")+" "+esc(proj)+" <span>"+cp.passou+"/"+lista.length+"</span></summary>";
+        let classe=null;
+        for(const {t,i} of lista){
+          if(t.classe!==classe){classe=t.classe;h+='<div class="tst-classe" title="'+esc(classe)+'">'+esc(classe.split(".").pop()||"(sem classe)")+"</div>";}
+          const ico=t.resultado==="passou"?"✅":t.resultado==="falhou"?"❌":"⏭";
+          h+='<div class="tst-item '+t.resultado+'" data-teste="'+esc(t.nomeCompleto)+'"><span>'+ico+'</span><button class="tst-nome" data-ir="'+i+'" title="Ir para o código de '+esc(t.nome)+'">'+esc(t.nome)+
+            '</button><span class="tst-ms">'+fmtMs(t.ms||0)+'</span><button class="tst-rodar" data-rodar="'+i+'" title="Rodar este"'+(testes.rodando?" disabled":"")+">▶</button></div>";
+          if(t.resultado==="falhou"){
+            h+='<div class="tst-falha">'+(t.mensagem?"<pre>"+esc(t.mensagem)+"</pre>":"")+
+              locaisDaPilha(t.pilha).map(l=>l.path?'<button class="tst-pilha" data-path="'+esc(l.path)+'" data-line="'+l.line+'">↪ '+esc(l.path)+":"+l.line+"</button>":"").join("")+
+              (t.pilha?'<details><summary class="req-dica">Pilha completa</summary><pre>'+esc(t.pilha)+"</pre></details>":"")+"</div>";
+          }
+        }
+        h+="</details>";
+      }
+    }else if(!testes.rodando&&!testes.msg)h+='<p class="empty-note">Toque em <b>▶ Rodar todos</b>. Cada teste aparece aqui com ✅ passou, ❌ falhou ou ⏭ pulado; toque num teste para ir ao código.</p>';
+  }
+  body.innerHTML=h;
+  const on=(id,fn)=>{const el=body.querySelector("#"+id);if(el)el.addEventListener("click",fn);};
+  on("tstTodos",()=>rodarTestes("todos"));on("tstFalharam",()=>rodarTestes("falharam"));on("tstNovo",()=>novoProjetoDotnet());
+  body.querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>{const t=testes.lista[+b.dataset.ir];if(t)irParaTeste(t);}));
+  body.querySelectorAll("[data-rodar]").forEach(b=>b.addEventListener("click",()=>{const t=testes.lista[+b.dataset.rodar];if(t)rodarTestes({nome:t.nomeCompleto});}));
+  body.querySelectorAll(".tst-pilha").forEach(b=>b.addEventListener("click",()=>{jumpTo(b.dataset.path,+b.dataset.line);setMobileView("editor");}));
+}
+function abrirTestes(semRolar){
+  hideHome();showPanel("tests");
+  if(!semRolar)setMobileView("tests");
+}
+$("#moreTests").addEventListener("click",()=>abrirTestes());
+
+/* ================= Fase 7: criar projetos e terminal dotnet ================= */
+const VERBOS_DOTNET=["build","run","test","new","sln","add"];
+const MODELOS_DOTNET=[
+  {id:"console",nome:"Console (programa de linha de comando)"},
+  {id:"classlib",nome:"Biblioteca de classes (classlib)"},
+  {id:"webapi",nome:"API REST (ASP.NET Core)"},
+  {id:"xunit",nome:"Testes com xUnit",teste:true},
+  {id:"nunit",nome:"Testes com NUnit",teste:true},
+  {id:"mstest",nome:"Testes com MSTest",teste:true}];
+const RE_NOME_PROJETO=/^[A-Za-z_][A-Za-z0-9_.]{0,59}$/;
+function nomeSolucaoPadrao(){
+  const base=(mode==="folder"?folderName:mode==="git"&&typeof gitState!=="undefined"&&gitState.repo?gitState.repo.name:"MinhaSolucao")||"MinhaSolucao";
+  const limpo=base.replace(/[^A-Za-z0-9_.]/g,"");
+  return RE_NOME_PROJETO.test(limpo)?limpo:"MinhaSolucao";
+}
+/* separa como o terminal: aspas juntam palavras */
+function dividirComando(t){
+  const out=[];let atual="",aspas=null,tem=false;
+  for(const ch of String(t||"")){
+    if(aspas){if(ch===aspas)aspas=null;else atual+=ch;continue;}
+    if(ch==='"'||ch==="'"){aspas=ch;tem=true;continue;}
+    if(/\s/.test(ch)){if(tem||atual){out.push(atual);atual="";tem=false;}continue;}
+    atual+=ch;tem=true;
+  }
+  if(tem||atual)out.push(atual);
+  return out;
+}
+/* roda uma lista de comandos em ordem; para no primeiro que falhar */
+async function rodarSequencia(raiz,cmds){
+  for(const c of cmds){
+    const args=typeof c.args==="function"?c.args():c.args;
+    if(!args)return {ok:false,erro:c.semArgs||"faltou informação"};
+    const r=await compExecutar({verbo:c.verbo,argumentos:args,raiz});
+    if(!r||r.erro||r.parado||r.codigo!==0)return {ok:false,erro:r?(r.erro||(r.parado?"parado":"o comando terminou com código "+r.codigo)):"não executou",cmd:textoComando(c.verbo,args)};
+    if(c.depois)await c.depois();
+  }
+  return {ok:true};
+}
+async function confirmarLista(raiz,textos,titulo){
+  return showModal({title:titulo||"Executar estes comandos?",okText:"Executar",body:
+    "<p>O Companion vai rodar, no seu computador, na pasta <code>"+esc(raiz)+"</code>:</p>"+
+    '<pre style="white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12.5px">'+esc(textos.join("\n"))+"</pre>"+
+    "<p>Eles criam e alteram arquivos do projeto. Depois, a árvore de arquivos do Nosso Code se atualiza sozinha.</p>"});
+}
+async function novoProjetoDotnet(pre){
+  hideHome();
+  if(comp.proc){toast("Espere terminar o que está rodando (ou toque em ■ Parar).");return null;}
+  if(!await compGarantir("Criar projetos .NET usa o dotnet da sua máquina."))return null;
+  const sln=solucaoRaiz(),existentes=csprojs();
+  let e=pre;
+  if(!e){
+    const raizTemCsproj=existentes.some(f=>!f.path.includes("/"));
+    const p=showModal({title:"Novo projeto .NET",okText:"Criar projeto",body:
+      '<div class="np-opcoes"><p><b>Tipo</b></p>'+MODELOS_DOTNET.map((m,i)=>'<label class="git-check"><input type="radio" name="npModelo" value="'+m.id+'"'+(i===0?" checked":"")+"> "+esc(m.nome)+"</label>").join("")+"</div>"+
+      '<p style="margin-top:8px"><b>Nome</b> (vira a pasta e o .csproj; letras, números, ponto e _)</p><input id="npNome" class="np-input" value="MeuProjeto" spellcheck="false" style="width:100%">'+
+      (sln?'<label class="git-check" style="display:block;margin-top:8px"><input type="checkbox" id="npSln" checked> Adicionar à solução <b>'+esc(sln.path)+"</b></label>":
+        '<label class="git-check" style="display:block;margin-top:8px"><input type="checkbox" id="npSln" checked> Criar a solução e adicionar o projeto nela</label>'+
+        '<input id="npSlnNome" class="np-input" value="'+esc(nomeSolucaoPadrao())+'" spellcheck="false" style="width:100%;margin-top:4px" aria-label="Nome da solução">')+
+      (existentes.length?'<p style="margin-top:8px"><b>Este projeto usa</b> (referência a outro projeto):</p><div class="np-opcoes" id="npRefs">'+
+        existentes.map(f=>'<label class="git-check"><input type="checkbox" value="'+esc(f.path)+'"'+(ehProjetoDeTeste(f)?' data-teste="1"':"")+"> "+esc(f.path)+"</label>").join("")+"</div>":"")+
+      (raizTemCsproj?'<p class="req-dica" style="margin-top:8px">⚠ Já há um .csproj na raiz: ele enxerga os .cs das subpastas e pode compilar o código do projeto novo junto. Se der erro de “definido duas vezes”, mova o projeto da raiz para uma pasta própria.</p>':"")});
+    const marcarRefs=()=>{
+      const m=MODELOS_DOTNET.find(x=>x.id===(document.querySelector('input[name="npModelo"]:checked')||{}).value);
+      const refs=[...document.querySelectorAll("#npRefs input")];
+      if(m&&m.teste&&!refs.some(r=>r.checked)){const alvo=refs.find(r=>!r.dataset.teste);if(alvo)alvo.checked=true;}
+      const nome=$("#npNome");
+      if(m&&nome&&/^MeuProjeto(\.Tests)?$/.test(nome.value))nome.value=m.teste?((refs.find(r=>r.checked)||{}).value||"MeuProjeto").split("/").pop().replace(/\.csproj$/i,"")+".Tests":"MeuProjeto";
+    };
+    document.querySelectorAll('input[name="npModelo"]').forEach(r=>r.addEventListener("change",marcarRefs));
+    setTimeout(()=>{const n=$("#npNome");if(n){n.focus();n.select();}},40);
+    const ok=await p;
+    if(!ok)return null;
+    e={modelo:(document.querySelector('input[name="npModelo"]:checked')||{}).value||"console",nome:($("#npNome").value||"").trim(),
+      solucao:!!($("#npSln")&&$("#npSln").checked),solucaoNome:$("#npSlnNome")?$("#npSlnNome").value.trim():null,
+      refs:[...document.querySelectorAll("#npRefs input:checked")].map(i=>i.value)};
+  }
+  if(!MODELOS_DOTNET.some(m=>m.id===e.modelo)){toast("Tipo de projeto desconhecido.");return null;}
+  if(!RE_NOME_PROJETO.test(e.nome||"")){toast("Nome inválido: comece com letra e use só letras, números, ponto e _ (ex.: Calculos.Tests).");return null;}
+  if(files.some(f=>f.path.toLowerCase().startsWith(e.nome.toLowerCase()+"/"))){toast("Já existe uma pasta “"+e.nome+"” no projeto. Escolha outro nome.");return null;}
+  const slnNome=e.solucaoNome||nomeSolucaoPadrao();
+  if(e.solucao&&!sln&&!RE_NOME_PROJETO.test(slnNome)){toast("Nome de solução inválido.");return null;}
+  const proj=e.nome+"/"+e.nome+".csproj";
+  let slnPath=sln?sln.path:null;
+  const raiz=await compRaizAtual();if(!raiz)return null;
+  const cmds=[{verbo:"new",args:[e.modelo,"-n",e.nome,"-o",e.nome]}];
+  if(e.solucao&&!slnPath)cmds.push({verbo:"new",args:["sln","-n",slnNome],depois:async()=>{await recarregarDoDisco(raiz);const s=solucaoRaiz();slnPath=s?s.path:null;}});
+  if(e.solucao)cmds.push({verbo:"sln",args:()=>slnPath?[slnPath,"add",proj]:null,semArgs:"não achei o arquivo da solução"});
+  for(const r of e.refs||[])cmds.push({verbo:"add",args:[proj,"reference",r]});
+  const textos=cmds.map(c=>c.verbo==="sln"&&!slnPath?"dotnet sln "+slnNome+".sln add "+proj:textoComando(c.verbo,typeof c.args==="function"?c.args():c.args));
+  if(!pre&&!await confirmarLista(raiz,textos,"Criar o projeto "+e.nome+"?"))return null;
+  abrirSaida();
+  const r=await rodarSequencia(raiz,cmds);
+  await recarregarEMostrar(raiz);
+  if(!r.ok){toast("✗ Não terminou: "+r.erro+". Veja a Saída do .NET.");return {ok:false,erro:r.erro};}
+  const principal=["Program.cs","Class1.cs","UnitTest1.cs","Test1.cs"].map(n=>e.nome+"/"+n).find(p=>fileByPath(p));
+  if(principal)openFile(principal);
+  toast("✓ Projeto "+e.nome+" criado"+(e.solucao?" e adicionado à solução":"")+((e.refs||[]).length?", com referência a "+e.refs.map(x=>x.split("/").pop()).join(", "):"")+".");
+  if(MODELOS_DOTNET.find(m=>m.id===e.modelo).teste)renderTestes();
+  return {ok:true,projeto:proj,solucao:slnPath};
+}
+async function adicionarReferencia(pre){
+  hideHome();
+  const lista=csprojs();
+  if(lista.length<2){toast("Precisa de pelo menos dois projetos (.csproj). Crie outro em 🧱 Novo projeto .NET.");return null;}
+  if(comp.proc){toast("Espere terminar o que está rodando.");return null;}
+  if(!await compGarantir())return null;
+  let de=pre&&pre.de,para=pre&&pre.para;
+  if(!pre){
+    const opcoes=sel=>lista.map(f=>"<option"+(f.path===sel?" selected":"")+">"+esc(f.path)+"</option>").join("");
+    const teste=lista.find(ehProjetoDeTeste),outro=lista.find(f=>!ehProjetoDeTeste(f));
+    const ok=await showModal({title:"Adicionar referência",okText:"Adicionar",body:
+      "<p>Um projeto passa a usar as classes de outro (ex.: os testes usam a biblioteca).</p>"+
+      "<p><b>Projeto</b></p><select id='refDe' class='hbtn' style='width:100%'>"+opcoes((teste||lista[0]).path)+"</select>"+
+      "<p style='margin-top:8px'><b>passa a usar</b></p><select id='refPara' class='hbtn' style='width:100%'>"+opcoes((outro&&outro!==(teste||lista[0])?outro:lista[1]).path)+"</select>"});
+    if(!ok)return null;
+    de=$("#refDe").value;para=$("#refPara").value;
+  }
+  if(!de||!para||de===para){toast("Escolha dois projetos diferentes.");return null;}
+  const raiz=await compRaizAtual();if(!raiz)return null;
+  const args=[de,"reference",para];
+  if(!await confirmarComando(raiz,textoComando("add",args)))return null;
+  const r=await compExecutar({verbo:"add",argumentos:args,raiz});
+  await recarregarEMostrar(raiz);
+  if(r&&r.codigo===0)toast("✓ "+de.split("/").pop()+" agora usa "+para.split("/").pop()+".");
+  return r;
+}
+
+/* ---------- NuGet: busca pelo Companion (sem CORS), versão e "dotnet add package" ---------- */
+const NUGET={indice:"https://api.nuget.org/v3/index.json",busca:null,base:null};
+async function httpJson(url){
+  const r=await enviarRequisicao({metodo:"GET",url,cabecalhos:[["Accept","application/json"]],corpo:null});
+  if(r.erro)throw new Error(r.erro);
+  if(r.status!==200)throw new Error("HTTP "+r.status);
+  return JSON.parse(r.corpo);
+}
+async function nugetServicos(){
+  if(NUGET.busca&&NUGET.base)return NUGET;
+  const j=await httpJson(NUGET.indice);
+  const rec=t=>(j.resources||[]).find(r=>String(r["@type"]||"").startsWith(t));
+  NUGET.busca=(rec("SearchQueryService")||{})["@id"];NUGET.base=(rec("PackageBaseAddress")||{})["@id"];
+  if(!NUGET.busca||!NUGET.base)throw new Error("o índice do NuGet não trouxe a busca");
+  return NUGET;
+}
+async function buscarNuget(q){
+  const s=await nugetServicos();
+  const j=await httpJson(s.busca+"?q="+encodeURIComponent(q)+"&take=12&prerelease=false&semVerLevel=2.0.0");
+  return (j.data||[]).map(p=>({id:p.id,versao:p.version,descricao:p.description||"",downloads:p.totalDownloads||0,verificado:!!p.verified}));
+}
+async function versoesNuget(id){
+  const s=await nugetServicos();
+  const j=await httpJson(s.base.replace(/\/?$/,"/")+id.toLowerCase()+"/index.json");
+  const v=(j.versions||[]).slice().reverse();
+  return v.filter(x=>!x.includes("-")).concat(v.filter(x=>x.includes("-"))).slice(0,40);
+}
+function fmtDownloads(n){return n>=1e9?(n/1e9).toFixed(1).replace(".",",")+" bi":n>=1e6?(n/1e6).toFixed(1).replace(".",",")+" mi":n>=1e3?Math.round(n/1e3)+" mil":String(n);}
+async function adicionarPacoteNuget(pre){
+  hideHome();
+  const lista=csprojs();
+  if(!lista.length){toast("Não há projeto (.csproj) para receber o pacote. Crie um em 🧱 Novo projeto .NET.");return null;}
+  if(comp.proc){toast("Espere terminar o que está rodando.");return null;}
+  if(!await compGarantir("A busca e a instalação de pacotes passam pelo Companion."))return null;
+  let escolha=pre||null;
+  if(!escolha){
+    let pacote=null;
+    const p=showModal({title:"Adicionar pacote NuGet",okText:"Adicionar pacote",body:
+      "<p>Pacotes prontos do <b>NuGet</b> (a loja de bibliotecas do .NET).</p>"+
+      "<p><b>Projeto</b></p><select id='pkProj' class='hbtn' style='width:100%'>"+lista.map(f=>"<option"+(f.path===(lista.find(x=>!ehProjetoDeTeste(x))||lista[0]).path?" selected":"")+">"+esc(f.path)+"</option>").join("")+"</select>"+
+      "<div class='wiz-row' style='margin-top:8px'><input id='pkBusca' spellcheck='false' placeholder='Ex.: Newtonsoft.Json, Humanizer, Dapper'><button class='tool-btn' id='pkBuscar'>🔎 Buscar</button></div>"+
+      "<div id='pkLista'></div>"+
+      "<p><b>Versão</b> <select id='pkVersao' class='hbtn' disabled><option>escolha um pacote</option></select></p>"});
+    const buscar=async()=>{
+      const q=$("#pkBusca").value.trim();if(!q)return;
+      $("#pkLista").innerHTML='<p class="empty-note">Buscando…</p>';
+      try{
+        const r=await buscarNuget(q);
+        $("#pkLista").innerHTML=r.length?r.map((x,i)=>'<label class="pk-item"><input type="radio" name="pkEscolha" value="'+i+'"> <b>'+esc(x.id)+"</b> "+esc(x.versao)+(x.verificado?" ✔":"")+
+          "<small>"+esc(x.descricao.slice(0,160))+" · "+fmtDownloads(x.downloads)+" downloads</small></label>").join(""):'<p class="empty-note">Nenhum pacote com esse nome.</p>';
+        $$('#pkLista input[name="pkEscolha"]').forEach(inp=>inp.addEventListener("change",async()=>{
+          pacote=r[+inp.value];
+          const sel=$("#pkVersao");sel.disabled=true;sel.innerHTML="<option>carregando versões…</option>";
+          try{const v=await versoesNuget(pacote.id);sel.innerHTML=v.map(x=>"<option"+(x===pacote.versao?" selected":"")+">"+esc(x)+"</option>").join("");}
+          catch(e){sel.innerHTML="<option>"+esc(pacote.versao)+"</option>";}
+          sel.disabled=false;
+        }));
+      }catch(e){$("#pkLista").innerHTML='<p class="req-erro">✗ Não consegui buscar no NuGet: '+esc(e.message||String(e))+"</p>";}
+    };
+    $("#pkBuscar").addEventListener("click",buscar);
+    $("#pkBusca").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();ev.stopPropagation();buscar();}});
+    setTimeout(()=>{const b=$("#pkBusca");if(b)b.focus();},40);
+    const ok=await p;
+    if(!ok)return null;
+    if(!pacote){toast("Busque e escolha um pacote primeiro.");return null;}
+    const v=$("#pkVersao").value;
+    escolha={projeto:$("#pkProj").value,id:pacote.id,versao:/^[0-9A-Za-z.\-+]+$/.test(v)?v:pacote.versao};
+  }
+  const raiz=await compRaizAtual();if(!raiz)return null;
+  const args=[escolha.projeto,"package",escolha.id].concat(escolha.versao?["-v",escolha.versao]:[]);
+  if(!pre&&!await confirmarComando(raiz,textoComando("add",args)))return null;
+  const r=await compExecutar({verbo:"add",argumentos:args,raiz});
+  await recarregarEMostrar(raiz);
+  if(r&&r.codigo===0)toast("📦 "+escolha.id+" "+(escolha.versao||"")+" adicionado a "+escolha.projeto.split("/").pop()+".");
+  else if(r&&!r.parado)toast("✗ O dotnet não conseguiu adicionar o pacote. Veja a Saída do .NET.");
+  return r;
+}
+
+/* ---------- terminal restrito a dotnet ---------- */
+const termHist=[];let termPos=-1;
+async function rodarTerminal(linha){
+  let partes=dividirComando(String(linha||"").trim());
+  abrirSaida();
+  if(!partes.length)return null;
+  if(partes[0].toLowerCase()==="dotnet")partes.shift();
+  if(!partes.length){runLine("info","Digite o comando depois de dotnet. Ex.: new classlib -n MinhaBiblioteca\n");return null;}
+  if(comp.proc){toast("Já tem um programa rodando. Toque em ■ Parar antes.");return null;}
+  const verbo=partes.shift();
+  if(!VERBOS_DOTNET.includes(verbo)){
+    runLine("err","✗ Este terminal só roda dotnet "+VERBOS_DOTNET.join(", ")+". “"+verbo+"” fica de fora por segurança: o Companion só executa comandos de uma lista conhecida.\n");
+    return null;
+  }
+  let argsProg=[];const i=partes.indexOf("--");
+  if(i>=0){argsProg=partes.slice(i+1);partes=partes.slice(0,i);}
+  if(!await compGarantir())return null;
+  const raiz=await compRaizAtual();if(!raiz)return null;
+  if(!await confirmarComando(raiz,textoComando(verbo,partes,argsProg)))return null;
+  const r=await compExecutar({verbo,argumentos:partes,argsPrograma:argsProg,raiz});
+  if(r&&!r.erro&&["new","sln","add"].includes(verbo))await recarregarEMostrar(raiz);
+  return r;
+}
+function abrirTerminal(){
+  hideHome();abrirSaida();
+  setTimeout(()=>{const t=$("#termInput");if(t&&$("#termRow").classList.contains("show"))t.focus();},60);
+}
+$("#termInput").addEventListener("keydown",e=>{
+  const t=e.target;
+  if(e.key==="Enter"){
+    e.preventDefault();const v=t.value.trim();if(!v)return;
+    if(termHist[termHist.length-1]!==v)termHist.push(v);
+    termPos=-1;t.value="";rodarTerminal(v);
+  }else if(e.key==="ArrowUp"&&termHist.length){
+    e.preventDefault();termPos=termPos<0?termHist.length-1:Math.max(0,termPos-1);t.value=termHist[termPos];
+  }else if(e.key==="ArrowDown"&&termPos>=0){
+    e.preventDefault();termPos++;if(termPos>=termHist.length){termPos=-1;t.value="";}else t.value=termHist[termPos];
+  }
+});
+$("#btnTermRun").addEventListener("click",()=>{const t=$("#termInput");const v=t.value.trim();if(!v){t.focus();return;}if(termHist[termHist.length-1]!==v)termHist.push(v);t.value="";rodarTerminal(v);});
+$("#moreNovoProjeto").addEventListener("click",()=>novoProjetoDotnet());
+
+/* atalhos no painel .NET, depois de pareado */
+function ferramentasDotnetHtml(){
+  return '<div class="wiz-step" id="compFerramentas"><h3>Montar e testar a solução</h3>'+
+    "<p>Crie projetos, ligue um ao outro, adicione pacotes e rode testes, tudo com o .NET da sua máquina.</p>"+
+    '<div class="wiz-row"><button class="tool-btn" id="ferNovo">🧱 Novo projeto .NET</button><button class="tool-btn" id="ferRef">🔗 Adicionar referência</button>'+
+    '<button class="tool-btn" id="ferPkg">📦 Pacote NuGet</button><button class="tool-btn" id="ferTerm">⌨ Terminal dotnet</button>'+
+    '<button class="tool-btn" id="ferTestes">🧪 Testes</button><button class="tool-btn" id="ferReq">🌐 Requisições</button></div></div>';
+}
+function ligarFerramentasDotnet(body){
+  const on=(id,fn)=>{const el=body.querySelector("#"+id);if(el)el.addEventListener("click",fn);};
+  on("ferNovo",()=>novoProjetoDotnet());on("ferRef",()=>adicionarReferencia());on("ferPkg",()=>adicionarPacoteNuget());
+  on("ferTerm",abrirTerminal);on("ferTestes",()=>abrirTestes());on("ferReq",()=>abrirRequisicoes());
+}
+
+COMMANDS.push(
+ {id:"httpPanel",title:"Requisições: testar API (GET, POST…)",cat:"Executar",vs:"",nc:"",run:()=>abrirRequisicoes()},
+ {id:"testsPanel",title:"Testes: abrir painel",cat:"Executar",vs:"",nc:"",run:()=>abrirTestes()},
+ {id:"testsRunAll",title:"Testes: rodar todos (dotnet test)",cat:"Executar",vs:"",nc:"",run:()=>rodarTestes("todos")},
+ {id:"testsRunFailed",title:"Testes: rodar só os que falharam",cat:"Executar",vs:"",nc:"",run:()=>rodarTestes("falharam")},
+ {id:"dotnetNewProject",title:"Novo projeto .NET (console, biblioteca, API, testes)",cat:"Executar",vs:"",nc:"",run:()=>novoProjetoDotnet()},
+ {id:"dotnetAddReference",title:"Adicionar referência entre projetos .NET",cat:"Executar",vs:"",nc:"",run:()=>adicionarReferencia()},
+ {id:"dotnetAddPackage",title:"Adicionar pacote NuGet",cat:"Executar",vs:"",nc:"",run:()=>adicionarPacoteNuget()},
+ {id:"dotnetTerminal",title:"Terminal dotnet (só comandos dotnet)",cat:"Executar",vs:"",nc:"",run:abrirTerminal}
+);
 </script>
 <script>
 /* ---------- celular: modo teclado (auditoria UX) ---------- */
@@ -4831,6 +5700,7 @@ function initMonaco(){
     });
     registerCSharp();
     registerPython();
+    if(typeof registerHttp==="function")registerHttp();
     if(typeof registerPluginSnippets==="function")registerPluginSnippets();
     if(typeof applyPluginThemesToMonaco==="function")applyPluginThemesToMonaco();
     const mobile=window.innerWidth<=760;
@@ -4941,6 +5811,10 @@ window.__nossoCode={
   get comp(){return comp;},get compCfg(){return compCfg;},compPing,compParear,procurarCompanion,setCompPorta,compAparelho,
   runDotnet,pararDotnet,enviarEntrada,compExecutar,compConferirPasta,configurarExecucao,setRunConfig,runOlaMundo,
   abrirPainelDotnet,renderDotnet,textoComando,RE_MSBUILD,projectHasCsharp,TEMPLATES,useTemplate,
+  enviarDoPainel,enviarRequisicao,executarRequisicao,enviarHttpDoArquivo,analisarHttp,resolverVars,abrirRequisicoes,get reqState(){return reqState;},
+  rodarTestes,renderTestes,abrirTestes,get testes(){return testes;},alvosDeTeste,
+  novoProjetoDotnet,adicionarReferencia,adicionarPacoteNuget,rodarTerminal,dividirComando,recarregarDoDisco,abrirTerminal,
+  setNugetIndice:u=>{NUGET.indice=u;NUGET.busca=null;NUGET.base=null;},
   translateProblem,setSimpleMode,get uiState(){return uiState;},validPath,renderSafetyBox,
   contentOf:p=>{const f=fileByPath(p);return f?f.content:null;},
   get git(){return {connected:!!gitState.user,login:gitState.user?gitState.user.login:null,

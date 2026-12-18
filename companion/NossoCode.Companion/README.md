@@ -21,6 +21,10 @@ passo a passo.
   sistema ou `--pasta`) e na própria pasta de trabalho.
 - Só roda **comandos `dotnet` conhecidos**: `build`, `run`, `test`, `new`,
   `sln`, `add`, com opções de uma lista fechada. Sem shell.
+- **Repasse de requisições** (painel Requisições e arquivos `.http` do
+  Nosso Code): o Companion chama a sua API e devolve a resposta, então a API
+  não precisa liberar CORS e `localhost` funciona. Só `http`/`https`, até
+  10 MB de resposta, 2 minutos no máximo.
 - Registra tudo em `companion.log` (Windows: `%LOCALAPPDATA%\NossoCode`).
 - `nosso-code-companion revoke` apaga todos os pareamentos.
 

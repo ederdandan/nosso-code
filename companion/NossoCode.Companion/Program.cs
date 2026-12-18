@@ -59,7 +59,9 @@ sealed class Opcoes
         Segurança: só escuta em 127.0.0.1 (nada fica exposto na rede), cada
         navegador pareia uma vez (você confirma aqui no terminal), só trabalha
         nas pastas autorizadas e só roda comandos dotnet conhecidos
-        (build, run, test, new, sln, add). Tudo fica registrado no companion.log.
+        (build, run, test, new, sln, add). Também repassa as requisições do
+        painel Requisições do Nosso Code para a sua API (sem precisar de CORS).
+        Tudo fica registrado no companion.log.
         """;
 
     public static Opcoes Ler(string[] args)
@@ -93,9 +95,9 @@ sealed class Opcoes
     }
 }
 
-static class Servidor
+static partial class Servidor
 {
-    public const string Versao = "0.1.0";
+    public const string Versao = "0.2.0";
     public const int Protocolo = 1;
     public const int PortaPadrao = 47821;
 
@@ -107,14 +109,18 @@ static class Servidor
     internal record PedidoSincronizar(string? Nome, ArquivoEnviado[]? Arquivos);
     internal record PedidoExecutar(string? Raiz, string? Verbo, string[]? Argumentos, string[]? ArgsPrograma, Dictionary<string, string>? Ambiente);
     internal record PedidoEntrada(string? Texto, bool Fechar);
+    internal record PedidoRaiz(string? Raiz);
+    internal record PedidoResultados(string? Raiz, string? Pasta);
 
     public static async Task<int> Rodar(Opcoes opcoes, Dados dados)
     {
         var origens = new Origens(opcoes.Porta, opcoes.Origens);
+        dadosAtuais = dados;
         var pedidos = new PedidosDePareamento(dados);
         var processos = new Processos();
         var (dotnetVersao, sdks) = Sistema.DotnetInfo();
         var seletor = new SemaphoreSlim(1, 1);
+        using var http = Repasse.NovoCliente();
 
         var builder = WebApplication.CreateBuilder();
         builder.Logging.ClearProviders();
@@ -309,6 +315,57 @@ static class Servidor
             }
         });
 
+        // Fase 5: repasse de requisições (painel Requisições e arquivos .http)
+        app.MapPost("/http", async (HttpContext ctx) =>
+        {
+            var corpo = await LerJson<Repasse.Pedido>(ctx);
+            var erro = Repasse.Conferir(corpo, out var uri);
+            if (erro is not null) return Results.Json(new { erro }, statusCode: 400);
+            var metodo = (corpo!.Metodo ?? "GET").ToUpperInvariant();
+            var (resp, falha) = await Repasse.Enviar(http, corpo, uri!, ctx.RequestAborted);
+            Console.WriteLine($"{DateTime.Now:HH:mm:ss} ⇄ {metodo} {uri} → {(resp is null ? "falhou" : resp.Status.ToString())}");
+            dados.Log($"HTTP {metodo} {uri} {(resp is null ? "erro: " + falha : resp.Status + " ms=" + resp.Ms)}");
+            if (resp is null) return Results.Json(new { erro = falha }, statusCode: 502);
+            return Results.Json(resp, JsonEventos);
+        });
+
+        // Fase 6: lê o relatório TRX do "dotnet test" e apaga a pasta temporária
+        app.MapPost("/testes/resultados", async (HttpContext ctx) =>
+        {
+            var corpo = await LerJson<PedidoResultados>(ctx);
+            var raiz = RaizPedida(corpo?.Raiz);
+            if (raiz is null) return Results.Json(new { erro = "pasta não autorizada" }, statusCode: 403);
+            var rel = (corpo!.Pasta ?? "").Replace('\\', '/');
+            if (!PastaDeResultados().IsMatch(rel)) return Results.Json(new { erro = "pasta de resultados inválida" }, statusCode: 400);
+            var pasta = GuardaDePasta.Resolver(raiz, rel);
+            if (pasta is null) return Results.Json(new { erro = "pasta de resultados inválida" }, statusCode: 400);
+            if (!Directory.Exists(pasta)) return Results.Json(new { testes = Array.Empty<ResultadoDeTeste>(), arquivos = 0 });
+            var testes = new List<ResultadoDeTeste>();
+            var arquivos = 0; var erros = new List<string>();
+            foreach (var trx in Directory.EnumerateFiles(pasta, "*.trx", SearchOption.AllDirectories).Take(50))
+            {
+                try { testes.AddRange(Trx.Ler(await File.ReadAllTextAsync(trx))); arquivos++; }
+                catch (Exception e) { erros.Add(Path.GetFileName(trx) + ": " + e.Message); }
+            }
+            try { Directory.Delete(pasta, true); } catch { /* fica para a próxima */ }
+            try { var tr = Path.GetDirectoryName(pasta)!; if (!Directory.EnumerateFileSystemEntries(tr).Any()) Directory.Delete(tr); } catch { }
+            return Results.Json(new { testes, arquivos, erros }, JsonEventos);
+        });
+
+        // Fase 7: depois de "dotnet new/sln/add", o site relê o que mudou no disco
+        app.MapPost("/projetos/ler", async (HttpContext ctx) =>
+        {
+            var corpo = await LerJson<PedidoRaiz>(ctx);
+            var raiz = RaizPedida(corpo?.Raiz);
+            if (raiz is null) return Results.Json(new { erro = "pasta não autorizada" }, statusCode: 403);
+            var (lido, todos) = LerProjeto(raiz);
+            // pasta de trabalho (projeto do aparelho): o que o "dotnet new" criou agora é do site.
+            // Assim, se a pessoa apagar no site, a próxima cópia apaga aqui também.
+            if (GuardaDePasta.Dentro(dados.Projetos, raiz))
+                try { File.WriteAllText(Path.Combine(raiz, Manifesto), JsonSerializer.Serialize(todos.Order().ToArray())); } catch { }
+            return Results.Json(lido, JsonEventos);
+        });
+
         app.MapPost("/processos/{id}/entrada", async (string id, HttpContext ctx) =>
         {
             var exec = processos.Buscar(id);
@@ -377,6 +434,63 @@ static class Servidor
             Console.Error.WriteLine($"Para usar outra porta: nosso-code-companion --porta {opcoes.Porta + 1}   (e informe a mesma porta no Nosso Code)");
             return 2;
         }
+    }
+
+    static Dados? dadosAtuais;
+    /// <summary>Raiz absoluta e autorizada, ou null.</summary>
+    static string? RaizPedida(string? raiz)
+    {
+        if (raiz is null || !Path.IsPathRooted(raiz)) return null;
+        var r = GuardaDePasta.Normalizar(raiz);
+        return dadosAtuais!.RaizAutorizada(r) ? r : null;
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^TestResults/nc-[A-Za-z0-9_-]{1,40}$")]
+    private static partial System.Text.RegularExpressions.Regex PastaDeResultados();
+
+    public const int LerMaxArquivos = 3000, LerMaxBytes = 1024 * 1024;
+
+    /// <summary>
+    /// Arquivos do projeto (sem bin/, obj/, .git/, TestResults/...): conteúdo dos
+    /// pequenos e a lista de todos, para o site saber o que sumiu.
+    /// </summary>
+    internal static (object lido, List<string> todos) LerProjeto(string raiz)
+    {
+        var arquivos = new List<object>();
+        var todos = new List<string>();
+        var cortado = false;
+        void Andar(string pasta, int nivel)
+        {
+            if (nivel > 10) return;
+            IEnumerable<string> itens;
+            try { itens = Directory.EnumerateFiles(pasta); } catch { return; }
+            foreach (var f in itens)
+            {
+                if (todos.Count >= LerMaxArquivos) { cortado = true; return; }
+                var rel = Path.GetRelativePath(raiz, f).Replace('\\', '/');
+                if (rel == Manifesto) continue;
+                todos.Add(rel);
+                try
+                {
+                    var info = new FileInfo(f);
+                    if (info.Length <= LerMaxBytes) arquivos.Add(new { caminho = rel, base64 = Convert.ToBase64String(File.ReadAllBytes(f)) });
+                }
+                catch { }
+            }
+            try
+            {
+                foreach (var d in Directory.EnumerateDirectories(pasta))
+                {
+                    var n = Path.GetFileName(d);
+                    if (PastasIgnoradas.Contains(n) || n.Equals("TestResults", StringComparison.OrdinalIgnoreCase)) continue;
+                    if ((File.GetAttributes(d) & FileAttributes.ReparsePoint) != 0) continue; // atalhos para fora ficam de fora
+                    Andar(d, nivel + 1);
+                }
+            }
+            catch { }
+        }
+        Andar(raiz, 0);
+        return (new { arquivos, todos, cortado }, todos);
     }
 
     static async Task<T?> LerJson<T>(HttpContext ctx) where T : class

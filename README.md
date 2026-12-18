@@ -13,7 +13,27 @@ sem login obrigatório e sem depender de ferramenta alheia.
 (sem prompt do navegador, ele mostra o caminho), e use offline depois da
 primeira visita. Recarregar volta direto ao código, onde você estava.
 
-## Estado atual — v0.4.0 (rodar C# com o .NET da sua máquina)
+## Estado atual — v0.5.0 (testar API, rodar testes e montar a solução)
+
+- **🌐 Requisições** (Fase 5): método, URL, cabeçalhos e corpo JSON; resposta
+  com status, tempo, cabeçalhos e corpo formatado; histórico e variáveis
+  (`@baseUrl = …`, usadas como `{{baseUrl}}`; sem definir, `{{baseUrl}}` é a
+  API que você rodou). Arquivos **`.http`** (formato do VS Code/Visual
+  Studio) com **▶ Enviar** acima de cada requisição. Pelo Companion
+  (Companion 0.2.0, `POST /http`): `localhost` funciona e a API não precisa
+  liberar CORS. Sem Companion, só APIs da internet que liberam CORS, com aviso.
+- **🧪 Testes** (Fase 6): `dotnet test --logger trx`, o Companion lê o
+  relatório; lista ✅/❌/⏭ com tempo, por projeto e classe; mensagem e pilha
+  da falha, com salto para a linha; **Rodar todos**, **Só os que falharam** e
+  **▶ Rodar este** (`--filter`). xUnit, NUnit e MSTest.
+- **🧱 Montar a solução** (Fase 7): **Novo projeto .NET** (console,
+  biblioteca, API, xUnit/NUnit/MSTest) já na solução e com referências;
+  **Adicionar referência**; **Adicionar pacote NuGet** (busca no nuget.org
+  pelo Companion e escolhe a versão); **terminal só de `dotnet`** na Saída
+  do .NET. Depois de `new/sln/add`, a árvore de arquivos relê o disco.
+- A prévia agora aceita formulários (`<form>` com `submit`).
+
+### v0.4.0 (rodar C# com o .NET da sua máquina)
 
 - **Nosso Code Companion** ([companion/NossoCode.Companion](companion/NossoCode.Companion)):
   programinha local em C# (dotnet tool, .NET 8+) que roda o `dotnet` da
@@ -110,7 +130,9 @@ Testes (Chrome/Edge headless, desktop e celular) — `npm install` e
 `tests/run-audit-v031.js` (os 75 cenários da auditoria de UX),
 `tests/run-painel-dotnet-tests.js` (44, painel .NET sem Companion) e, com o
 .NET SDK, `tests/run-companion-tests.js` (82, Companion de verdade de ponta
-a ponta) e os testes em C# do Companion (xUnit, `dotnet test
+a ponta), `tests/run-validacao-tests.js` (20 programas de verdade em HTML,
+JS e C#: prévia, console, API com `.http`, Requisições, solução com testes,
+NuGet e terminal) e os testes em C# do Companion (xUnit, `dotnet test
 companion/NossoCode.Companion.Tests`). O Chrome é
 achado sozinho (ou `CHROME_PATH`); o Monaco vem do `node_modules`.
 
@@ -123,8 +145,9 @@ Ver [docs/ROADMAP.md](docs/ROADMAP.md). Próximas fases: motor de extensões
 web, Roslyn/Pyright em WebAssembly, perfil sincronizado com login Google
 opcional e programar junto via P2P. O **Nosso Code Companion** segue em
 fases ([docs/PROXIMOS-PASSOS.md](docs/PROXIMOS-PASSOS.md), desenho em
-[docs/COMPANION.md](docs/COMPANION.md)): já roda console e API; depois vêm
-painel de requisições REST, testes e criar projetos.
+[docs/COMPANION.md](docs/COMPANION.md)): as Fases 0 a 7 estão feitas
+(console, API, requisições, testes e criar projetos); depois vêm terminal
+livre, depuração e IntelliSense completo de C#.
 
 ## Licença
 

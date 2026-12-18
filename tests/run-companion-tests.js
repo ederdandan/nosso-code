@@ -82,7 +82,7 @@ async function esperar(cond, ms = 30000, passo = 150) {
   console.log('\n== segurança pela rede (sem navegador) ==');
   const ping = await req(port);
   check('/ping sem token responde, sem detalhes', ping.status === 200 && ping.json && ping.json.pareado === false && !('dotnet' in ping.json) && !('pastas' in ping.json), ping.body);
-  check('/ping informa versão e protocolo', ping.json && ping.json.versao === '0.1.0' && ping.json.protocolo === 1, ping.body);
+  check('/ping informa versão e protocolo', ping.json && ping.json.versao === '0.2.0' && ping.json.protocolo === 1, ping.body);
   const semToken = await req(port, { method: 'POST', path: '/executar', headers: { 'Content-Type': 'application/json' }, body: { raiz: app, verbo: 'run' } });
   check('executar sem token: 401', semToken.status === 401, semToken.body);
   const tokenFalso = await req(port, { method: 'POST', path: '/projetos/sincronizar', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer abc' }, body: { nome: 'x', arquivos: [] } });
@@ -144,10 +144,10 @@ async function esperar(cond, ms = 30000, passo = 150) {
   await ev(p => { window.__nossoCode.setCompPorta(p); return window.__nossoCode.procurarCompanion(); }, port);
   await esperar(async () => (await passo(4)).ok, 15000);
   check('passo 4: encontrou o Companion sozinho', (await passo(4)).ok, (await passo(4)).text);
-  check('passo 4 mostra a versão encontrada', /Encontrei o Companion 0\.1\.0/.test((await passo(4)).text));
+  check('passo 4 mostra a versão encontrada', /Encontrei o Companion 0\.2\.0/.test((await passo(4)).text));
   check('passo 5: página local não precisa de permissão', (await passo(5)).ok && /não precisa de permissão/.test((await passo(5)).text));
   check('passo 3: instrução honesta enquanto o pacote não está no NuGet', /ainda não está no NuGet/.test(p3.text) && /dotnet pack/.test(p3.text) && /--add-source/.test(p3.text), p3.text);
-  check('passo 3 vira "instalado" depois de achar', /Companion 0\.1\.0 instalado/.test((await passo(3)).text));
+  check('passo 3 vira "instalado" depois de achar', /Companion 0\.2\.0 instalado/.test((await passo(3)).text));
   check('passo 6 oferece parear', /Parear este navegador/.test((await passo(6)).text));
   check('status mostra "falta parear"', /falta parear/.test(await ev(() => document.querySelector('#statusCompanion').innerText)));
 

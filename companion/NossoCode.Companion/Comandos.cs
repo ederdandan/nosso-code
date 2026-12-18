@@ -47,7 +47,8 @@ public static partial class Comandos
 
     [GeneratedRegex(@"^net\d+\.\d+(-[a-z]+[\d.]*)?$")] private static partial Regex ReFramework();
     [GeneratedRegex(@"^(trx|console|html)(;[A-Za-z]+=[A-Za-z0-9_.\-]+)*$")] private static partial Regex ReLogger();
-    [GeneratedRegex(@"^[A-Za-z0-9_.=~!&|()\s<>,:\-*]+$")] private static partial Regex ReFiltro();
+    // letras com acento entram: nome de teste em português ("Soma_dá_certo") é comum
+    [GeneratedRegex(@"^[\p{L}\p{N}_.=~!&|()\s<>,:\-*+]+$")] private static partial Regex ReFiltro();
     [GeneratedRegex(@"^[A-Za-z0-9_.\-]+$")] private static partial Regex ReNome();
     [GeneratedRegex(@"^[0-9A-Za-z.\-+*]+$")] private static partial Regex ReVersao();
     [GeneratedRegex(@"^[\w .\-]+$")] private static partial Regex RePerfil();
@@ -90,7 +91,8 @@ public static partial class Comandos
         for (var i = 0; i < args.Count; i++)
         {
             var a = args[i];
-            if (string.IsNullOrEmpty(a) || a.Length > 300 || a.Any(ch => ch < ' ')) return Recusa("argumento vazio, longo demais ou com caractere de controle");
+            if (string.IsNullOrEmpty(a) || a.Length > 4000 || a.Any(ch => ch < ' ')) return Recusa("argumento vazio, longo demais ou com caractere de controle");
+            if (a.Length > 300 && !(i > 0 && args[i - 1] == "--filter")) return Recusa("argumento longo demais");
             if (a.StartsWith('@')) return Recusa("arquivo de respostas (@arquivo) não é permitido");
             if (a == "--") return Recusa("use \"argumentos do programa\" para passar argumentos ao seu app");
             // "/p:..." e afins (opções do MSBuild no Windows) caem como posicional e são recusadas como caminho absoluto
@@ -110,7 +112,9 @@ public static partial class Comandos
                 {
                     if (i + 1 >= args.Count) return Recusa($"faltou o valor de {nome}");
                     valor = args[++i];
-                    if (string.IsNullOrEmpty(valor) || valor.Length > 300 || valor.Any(ch => ch < ' ')) return Recusa($"valor inválido para {nome}");
+                    // filtro de testes pode juntar muitos nomes ("só os que falharam")
+                    var limite = tipo == Tipo.Filtro ? 4000 : 300;
+                    if (string.IsNullOrEmpty(valor) || valor.Length > limite || valor.Any(ch => ch < ' ')) return Recusa($"valor inválido para {nome}");
                 }
                 var erro = ConferirValor(raiz, nome, tipo, valor);
                 if (erro is not null) return Recusa(erro);

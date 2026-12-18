@@ -13,6 +13,7 @@ const steps = [
   ['Companion: conexão local (Fase 1)', ['tests/run-companion-poc-tests.js']],
   ['Companion: testes em C# (xUnit)', ['tests/run-companion-xunit.js']],
   ['Companion: executar C# de ponta a ponta (Fases 2 a 4)', ['tests/run-companion-tests.js']],
+  ['validação: 20 programas em HTML, JS e C# (Fases 5 a 7)', ['tests/run-validacao-tests.js']],
   ['auditoria de UX', ['tests/run-audit-v031.js']],
 ];
 const only = process.argv.slice(2);

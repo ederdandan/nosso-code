@@ -17,7 +17,7 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>nosso-code-companion</ToolCommandName>
     <PackageId>nosso-code-companion</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>Nosso Code</Authors>
     <Description>Ponte local entre o Nosso Code (editor no navegador) e o .NET SDK da sua máquina: compila, executa e testa C# só em 127.0.0.1, com pareamento por token e pasta autorizada.</Description>
     <PackageTags>nosso-code;dotnet-tool;csharp;editor</PackageTags>

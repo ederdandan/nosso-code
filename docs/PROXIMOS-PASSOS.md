@@ -15,12 +15,14 @@ a fonte da verdade entre as conversas.
 - **Nosso Code** é um editor de código no navegador (PWA), feito com o Monaco
   (o motor do VS Code). App principal: `nosso-code-simulador.html`, arquivo
   único. Publicado em `ederdandan.github.io/nosso-code`.
-- **Versão atual: v0.4.0** (Fases 2, 3 e 4: Companion, passo a passo e
-  ▶ Executar). O projeto do usuário fica no IndexedDB e o modo pasta usa a
+- **Versão atual: v0.5.0** (Fases 5, 6 e 7: Requisições e `.http`, painel
+  Testes, Novo projeto .NET/referência/NuGet/terminal dotnet). Companion
+  0.2.0. O projeto do usuário fica no IndexedDB e o modo pasta usa a
   File System Access API.
 - **Hoje o app executa:** HTML, CSS e JS, na prévia (iframe isolado) com
-  console; **C#** (console e API ASP.NET) pelo Companion, com o .NET da
-  máquina. **Python e o resto:** só edição, com autocomplete leve.
+  console; **C#** (console, API ASP.NET, testes, criar projetos) pelo
+  Companion, com o .NET da máquina; requisições REST pelo painel e por
+  arquivos `.http`. **Python e o resto:** só edição, com autocomplete leve.
 - **Objetivo destas fases:** rodar C# com o **.NET SDK da máquina** da
   pessoa (console, API REST, testes, classlib/solution/referências) por meio
   do **Nosso Code Companion**. É um programinha local, opcional, que escuta
@@ -180,6 +182,56 @@ a fonte da verdade entre as conversas.
     verdade) e `tests/run-painel-dotnet-tests.js` (44, painel sem Companion;
     substitui `run-v033-tests.js`). CI: job `companion` com `dotnet test` e
     `dotnet pack`.
+
+- 18/12/2026 (Fases 5 a 7, v0.5.0, Companion 0.2.0, protocolo continua 1):
+  - **Versão mínima do Companion no site = 0.2.0** (`COMPANION_VERSAO_MIN`):
+    o passo 3 manda atualizar quem tem o 0.1.0.
+  - **Repasse HTTP** = `POST /http` no Companion (`Repasse.cs`, `HttpClient`
+    sem cookies, até 5 redirecionamentos, resposta até 10 MB, tempo máximo
+    2 min, só `http`/`https`, cabeçalho com quebra de linha recusado,
+    `0.0.0.0` vira `127.0.0.1`; certificado inválido só é aceito para
+    endereço local, por causa do certificado de desenvolvimento). Cada
+    chamada vai para o terminal e o `companion.log` (método, URL, status,
+    sem corpo). No site: pareado → sempre pelo Companion; sem Companion,
+    `localhost` é recusado com explicação e API externa vai por `fetch` com
+    aviso de CORS se falhar.
+  - **Variáveis**: `@nome = valor` (painel, por projeto, e no arquivo
+    `.http`), `{{nome}}`, `{{$guid}}`, `{{$timestamp}}`. `{{baseUrl}}` sem
+    definição = API rodando (ou a última que rodou). Corpo que começa com
+    `{`/`[` ganha `Content-Type: application/json` se faltar.
+  - **`.http`**: linguagem `http` no Monaco + CodeLens "▶ Enviar"
+    (`monaco.editor.registerCommand`). Requisições separadas por `###`.
+    O modelo "API REST C#" ganhou `MinhaApi.http`.
+  - **Testes**: `dotnet test <alvo> --logger trx --results-directory
+    TestResults/nc-<id>`; `POST /testes/resultados` lê os `.trx` (`Trx.cs`)
+    e apaga a pasta. Alvo = a `.sln`/`.slnx` da raiz se ela citar todos os
+    projetos de teste; senão, cada projeto de teste. "Rodar este"/"só os que
+    falharam" = `--filter FullyQualifiedName=A|FullyQualifiedName=B` (filtro
+    aceita acentos e até 4000 caracteres; acima de 3900 roda todos). A
+    confirmação lembra "dotnet test <alvo>", não o filtro. MSTest.Sdk conta
+    como projeto de teste.
+  - **Reler o disco**: modo pasta relê com `walkFolder`; aparelho/Git usa
+    `POST /projetos/ler` (sem bin/obj/.git/TestResults, arquivo até 1 MB,
+    até 3000). Depois de ler, o Companion grava o manifesto da pasta de
+    trabalho com tudo o que existe: o que o `dotnet new` criou passa a ser
+    "do site" (se apagar no site, a próxima cópia apaga lá). `TestResults`
+    entrou nas pastas ignoradas do modo pasta.
+  - **Novo projeto .NET**: `dotnet new <modelo> -n X -o X`, `dotnet new sln`
+    (o SDK 10 cria `.slnx`; o 8 cria `.sln`, os dois funcionam), `dotnet sln
+    add`, `dotnet add reference`, com uma confirmação só mostrando a lista
+    exata de comandos. Avisa quando há `.csproj` na raiz (ele enxerga as
+    subpastas).
+  - **NuGet**: busca e versões pelo Companion (sem CORS), lendo o índice
+    `api.nuget.org/v3/index.json` (SearchQueryService e PackageBaseAddress).
+    Versões estáveis primeiro.
+  - **Terminal dotnet**: linha na Saída do .NET (aparece quando nada está
+    rodando), aspas juntam palavras, histórico com ↑/↓, `--` separa os
+    argumentos do programa. Verbo fora da lista é recusado no site e no
+    Companion.
+  - **Prévia**: o iframe ganhou `allow-forms` (achado na validação: sem ele,
+    `<form>` não dispara `submit`).
+  - Testes: xUnit 115 (+26), `tests/run-validacao-tests.js` (20 cenários,
+    34 verificações) no `npm test`.
 
 ---
 
@@ -390,7 +442,8 @@ mostram erro clicável.
 
 ## Fase 5: painel de requisições REST
 
-Status: [ ]
+Status: [x] (v0.5.0; validado em `tests/run-validacao-tests.js`, cenários 17
+e 18: Minimal API pelo `.http` e pelo painel, API sem CORS, variáveis)
 
 Entregas:
 - Painel **Requisições**: método, URL, cabeçalhos, corpo JSON; resposta com
@@ -410,7 +463,9 @@ pelo painel e pelo `.http`.
 
 ## Fase 6: testes (`dotnet test`)
 
-Status: [ ]
+Status: [x] (v0.5.0; cenário 19: xUnit com teste passando, falhando e
+pulado, salto para a linha, só os que falharam e rodar este. NUnit e MSTest
+usam o mesmo relatório TRX, mas só o xUnit foi testado de ponta a ponta)
 
 Entregas:
 - Painel **Testes**: roda `dotnet test --logger trx` e lê o resultado.
@@ -427,7 +482,10 @@ certo e navegável.
 
 ## Fase 7: criar projetos e linha de comando `dotnet`
 
-Status: [ ]
+Status: [x] (v0.5.0; cenários 19 e 20: classlib + console + xUnit numa
+solução, referências, Newtonsoft.Json pelo NuGet e testes rodando. A busca
+no nuget.org de verdade ainda precisa do teste manual; o automático usa um
+índice de mentira)
 
 Entregas:
 - Assistente **Novo projeto .NET**: console, classlib, webapi, teste

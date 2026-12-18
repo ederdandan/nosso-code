@@ -1,1 +1,1 @@
-{"name":"v0.4.0","notes":"Rodar C# com o .NET da sua máquina: Companion (dotnet tool local, pareamento, pasta autorizada), passo a passo no painel .NET e ▶ Executar (F5) com saída em tempo real, ReadLine, Parar, erros clicáveis e Abrir API","version":"0.4.0"}
+{"name":"v0.5.0","notes":"Requisições REST e arquivos .http, painel Testes (dotnet test), Novo projeto .NET, referências, NuGet e terminal dotnet","version":"0.5.0"}
