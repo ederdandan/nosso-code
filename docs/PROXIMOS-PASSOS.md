@@ -1,0 +1,287 @@
+# Próximos passos: Companion e execução de C#
+
+Roteiro de trabalho em fases. Para avançar, numa conversa nova, peça:
+
+> Faça a **Fase N** do `docs/PROXIMOS-PASSOS.md`.
+
+Ao terminar uma fase, marque `[x]` no status dela e anote o que ficou
+decidido em **Decisões tomadas**, logo abaixo. Isso mantém este arquivo como
+a fonte da verdade entre as conversas.
+
+---
+
+## Contexto para quem chega agora
+
+- **Nosso Code** é um editor de código no navegador (PWA), feito com o Monaco
+  (o motor do VS Code). App principal: `nosso-code-simulador.html`, arquivo
+  único. Publicado em `ederdandan.github.io/nosso-code`.
+- **Versão atual: v0.3.2** (auditoria técnica aplicada). O projeto do usuário
+  fica no IndexedDB e o modo pasta usa a File System Access API.
+- **Hoje o app executa:** HTML, CSS e JS, na prévia (iframe isolado) com
+  console. **C#, Python e o resto:** só edição, com autocomplete leve.
+- **Objetivo destas fases:** rodar C# com o **.NET SDK da máquina** da
+  pessoa (console, API REST, testes, classlib/solution/referências) por meio
+  do **Nosso Code Companion**. É um programinha local, opcional, que escuta
+  só em `localhost`. O desenho completo está em
+  [`COMPANION.md`](COMPANION.md).
+- **Por que o Companion é necessário:** página web, mesmo instalada como PWA,
+  não executa processo do sistema. Sem o Companion não há `dotnet`.
+
+### Regras do projeto (valem em todas as fases)
+
+- Interface, textos, comentários e commits em **português do Brasil**, sem
+  jargão: quando um termo técnico aparecer, ele vem explicado (ex.: "salvar no
+  GitHub (commit)").
+- **Sem fingir:** nada aparece como pronto antes de funcionar. Limite é
+  explicado com honestidade.
+- **Segurança do Companion:** só `127.0.0.1`, pareamento com token, pasta
+  autorizada, comandos de uma lista conhecida, confirmação antes de executar,
+  log local. Nenhum código sai da máquina.
+- **Testes:** `npm install` uma vez e depois `npm test` (Chrome/Edge headless;
+  o Monaco vem do `node_modules`). Cada fase entrega a própria suíte em
+  `tests/` e entra no `tests/run-all.js`. O CI roda em
+  `.github/workflows/testes.yml`.
+- **Versão:** `node tools/versao.js X.Y.Z "notas"` troca a versão em todos os
+  arquivos. Suba a versão a cada fase publicada (o aviso de atualização da
+  PWA depende disso).
+- O dono do projeto aceita commit e push direto na `main` quando pede. Mesmo
+  assim, confirme antes de cada push.
+
+### Decisões tomadas
+
+- 18/12/2026: o Companion é uma **dotnet tool em C#** (`dotnet tool install -g
+  nosso-code-companion`), porque o público já tem o SDK.
+- 18/12/2026: o assistente passo a passo só é publicado **junto** com o
+  Companion funcionando. Antes disso, só um card honesto "em construção".
+- 18/12/2026: escopo do C# = console, API REST (ASP.NET), testes e
+  classlib/solution/referências/NuGet. Depuração e IntelliSense completo ficam
+  para depois.
+
+---
+
+## Fase 0: card honesto "em construção"
+
+Status: [ ]
+
+**Objetivo:** avisar no site que rodar C# vem aí, sem prometer o que ainda
+não existe.
+
+Entregas:
+- Card na tela inicial e item no menu **Mais**: "Rodar C# com o .NET da sua
+  máquina — em construção".
+- Ao tocar: modal ou página curta explicando o que o recurso vai fazer
+  (console, API, testes, criar projetos), que vai exigir instalar o Companion
+  uma vez, e que funciona só no PC com Chrome/Edge.
+- Ao tocar ▶ Prévia num projeto só C#: explicar que a prévia é para
+  HTML/CSS/JS e apontar para o card.
+- Testes do card e versão 0.3.3.
+
+**Pronto quando:** o card aparece, o texto é claro e nada sugere que já
+funciona.
+
+---
+
+## Fase 1: prova de conceito do acesso a `localhost`
+
+Status: [ ]
+
+**Objetivo:** confirmar, antes de construir tudo, que a página HTTPS
+(`github.io`) e a PWA instalada conseguem falar com `http://127.0.0.1:47821`
+no Chrome e no Edge do PC, por causa das regras de rede local do Chrome
+(Private Network Access / Local Network Access).
+
+Entregas:
+- `companion/` no repositório: um servidorzinho mínimo em C# (.NET 8,
+  Kestrel), bind só em `127.0.0.1:47821`, com `GET /ping`. Ele responde ao
+  preflight com `Access-Control-Allow-Private-Network: true` e com CORS só
+  para a origem do Nosso Code (e `http://127.0.0.1:*` para os testes).
+- Página de teste (ou botão escondido no app) que chama `/ping` e mostra o
+  resultado e o erro exato.
+- Teste manual no PC do dono:
+  - aba normal no Chrome;
+  - aba normal no Edge;
+  - PWA instalada;
+  - servidor local `http://127.0.0.1` dos testes;
+  - registro de qual permissão o navegador pede e como ela aparece.
+- Plano B documentado, se bloquear: o Companion serve a interface em
+  `http://127.0.0.1` e o site abre por lá; ou o Companion abre o navegador já
+  pareado.
+
+**Pronto quando:** está decidido, com evidência (capturas e mensagens), qual
+caminho de conexão funciona. Registrar em **Decisões tomadas**.
+
+---
+
+## Fase 2: Companion base (sem executar nada ainda)
+
+Status: [ ]
+
+**Objetivo:** o programa local seguro, instalável e pareável.
+
+Entregas:
+- Projeto `companion/NossoCode.Companion` empacotado como **dotnet tool**
+  (`PackAsTool`, comando `nosso-code-companion`). O SDK mínimo suportado
+  fica definido aqui (sugestão: .NET 8).
+- **Pareamento:**
+  - o terminal mostra "Permitir o Nosso Code neste navegador? (s/n)" e um
+    código de conferência;
+  - o site mostra o mesmo código;
+  - depois de aprovado, o Companion devolve um token. O Companion guarda só o
+    hash do token; o Nosso Code guarda o token no aparelho, com a mesma regra
+    do token do GitHub.
+- **Pasta autorizada:** o Companion abre o seletor de pastas nativo do
+  sistema (o navegador não revela o caminho real de uma pasta). Caminho fora
+  da pasta autorizada = recusa.
+- **Sincronizar arquivos:**
+  - **modo pasta:** salvar tudo antes de executar (`persist()`) e o Companion
+    usa a mesma pasta no disco. Conferir se é a mesma pasta comparando os
+    nomes dos arquivos;
+  - **modo aparelho/Git (projeto no IndexedDB):** o Nosso Code envia os
+    arquivos para uma pasta de trabalho do Companion
+    (ex.: `%LOCALAPPDATA%/NossoCode/projetos/<nome>`).
+- **Canal de mensagens:** WebSocket (ou SSE + POST) autenticado por token,
+  para saída em tempo real.
+- **Comandos permitidos** só por lista (build/run/test/new/sln/add), com
+  confirmação do comando exato na primeira vez de cada um.
+- Log local do que foi executado. `nosso-code-companion revoke` apaga os
+  pareamentos.
+- Opcional: atalho `nosso-code-companion://` registrado pela tool, para o site
+  ter o botão **Abrir o Companion**.
+- Testes em C# (xUnit) do Companion: token, pasta autorizada, lista de
+  comandos, CORS. O CI ganha um job com `dotnet test`.
+
+**Pronto quando:** instala com um comando, pareia, recusa sem token e
+recusa fora da pasta. Nenhum comando arbitrário passa.
+
+---
+
+## Fase 3: assistente passo a passo no site
+
+Status: [ ]
+
+**Objetivo:** levar a pessoa do zero até "✓ Tudo pronto" sem ler
+documentação. Substitui o card da Fase 0.
+
+Passos do assistente (cada um se confere sozinho quando dá):
+1. Conferir o aparelho: sistema (Windows/Mac/Linux) e navegador. No celular,
+   no Firefox ou no Safari, explicar o limite.
+2. Conferir o .NET: botão Copiar com `dotnet --version`. Sem .NET, link
+   oficial de download já para o sistema da pessoa.
+3. Instalar: botão Copiar com `dotnet tool install -g nosso-code-companion`,
+   e como abrir o terminal no sistema detectado.
+4. Ligar: `nosso-code-companion`. O site procura sozinho a cada 2 s e mostra
+   "Procurando…" até "✓ Encontrei".
+5. Permissão do navegador: explicar antes de o Chrome pedir.
+6. Parear: conferir o código e digitar s no terminal.
+7. Escolher a pasta do projeto (seletor nativo).
+8. Teste final: rodar um "Olá, mundo" em C# e mostrar "✓ Tudo pronto".
+
+Também entram:
+- **Diagnóstico com solução pronta** para os problemas comuns: porta ocupada,
+  permissão negada, .NET antigo, Companion desatualizado (o `/ping` informa a
+  versão).
+- Estado no topo/status: "Companion: conectado / desligado [Como ligar]".
+- Opção de iniciar o Companion junto com o computador.
+
+**Pronto quando:** uma pessoa sem ajuda chega ao "Olá, mundo" rodando, no
+PC do dono, partindo do zero.
+
+---
+
+## Fase 4: executar (console e API)
+
+Status: [ ]
+
+Entregas:
+- Botão **▶ Executar** (e F5/Ctrl+F5) para projeto/arquivo C#. Escolhe o
+  `.csproj` se houver mais de um.
+- **Console:** `dotnet run` com saída em tempo real no painel **Saída**,
+  caixa de **entrada** para o `Console.ReadLine()`, botão **Parar** (encerra o
+  processo e os filhos).
+- **Erros do compilador (MSBuild)** viram itens do painel Problemas,
+  clicáveis (arquivo:linha:coluna), com o cabeçalho em português e a mensagem
+  original.
+- **API ASP.NET:** detectar `Now listening on: http://localhost:5xxx` e
+  oferecer **Abrir API** / **Abrir Swagger**.
+- Configuração por projeto: argumentos e variáveis de ambiente (equivalente
+  simples ao `launch.json`).
+- Modelos novos em **Modelos de projeto**: "Console C# (executável)" e "API
+  REST C# (Minimal API)".
+
+**Pronto quando:** console com ReadLine e uma Minimal API rodam, param e
+mostram erro clicável.
+
+---
+
+## Fase 5: painel de requisições REST
+
+Status: [ ]
+
+Entregas:
+- Painel **Requisições**: método, URL, cabeçalhos, corpo JSON; resposta com
+  status, tempo, cabeçalhos e corpo formatado.
+- Arquivos **`.http`** do projeto (formato do VS Code/Visual Studio), com
+  "▶ Enviar" acima de cada requisição.
+- **Repasse pelo Companion** (sem exigir CORS na API da pessoa): o Nosso Code
+  pede ao Companion, que chama a API. Para `localhost`, sempre pelo
+  Companion. Para APIs externas, pelo Companion quando disponível; sem ele,
+  `fetch` direto com aviso de CORS.
+- Histórico das últimas requisições e variáveis (`@baseUrl`).
+
+**Pronto quando:** dá para testar a Minimal API da Fase 4 e uma API pública
+pelo painel e pelo `.http`.
+
+---
+
+## Fase 6: testes (`dotnet test`)
+
+Status: [ ]
+
+Entregas:
+- Painel **Testes**: roda `dotnet test --logger trx` e lê o resultado.
+- Lista com ✅/❌/⏭ e tempo, agrupada por projeto e classe. Clicar num teste
+  que falhou mostra a mensagem e a pilha e salta para a linha.
+- Botões **Rodar todos**, **Só os que falharam** e **Rodar este**
+  (`--filter`).
+- Funciona com xUnit, NUnit e MSTest.
+
+**Pronto quando:** um projeto xUnit com testes passando e falhando aparece
+certo e navegável.
+
+---
+
+## Fase 7: criar projetos e linha de comando `dotnet`
+
+Status: [ ]
+
+Entregas:
+- Assistente **Novo projeto .NET**: console, classlib, webapi, teste
+  (xUnit/NUnit/MSTest). Cria ou atualiza a `.sln` e liga as referências.
+- Ações rápidas: **Adicionar referência** entre projetos e **Adicionar pacote
+  NuGet** (busca no nuget.org, escolhe a versão).
+- **Terminal restrito a `dotnet`**, na pasta do projeto: a pessoa digita
+  `dotnet new classlib -n X`, `dotnet sln add`, `dotnet add reference`,
+  `dotnet add package` etc. A tela mostra o comando e pede confirmação; a
+  saída aparece em tempo real.
+- Depois de cada comando, a árvore de arquivos do Nosso Code se atualiza com
+  o que mudou no disco.
+
+**Pronto quando:** dá para montar, só pelo Nosso Code, uma solução com
+classlib + console + testes ligados e um pacote NuGet, e rodar os testes.
+
+---
+
+## Depois (sem ordem definida)
+
+- Terminal livre (PTY + xterm.js): `git`, `npm`, qualquer comando, com
+  confirmação.
+- Depuração C# (breakpoints, passo a passo) via netcoredbg/DAP.
+- IntelliSense C# completo via servidor de linguagem (Roslyn LSP) no
+  Companion.
+- Sem instalar nada: C# de estudo em WebAssembly, Python via Pyodide,
+  TypeScript convertido para JS antes da prévia.
+- Dívidas técnicas da auditoria:
+  - dividir o `nosso-code-simulador.html` em arquivos JS;
+  - domínio próprio, porque em `github.io` o armazenamento é dividido com os
+    outros sites do mesmo dono e o token "lembrado" fica exposto a eles;
+  - CSP compatível com a prévia.
