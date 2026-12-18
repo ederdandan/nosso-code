@@ -3,7 +3,7 @@
    Assets próprios e Monaco (CDN): cache-first com cache runtime, para abrir
    offline depois da primeira visita. Atualização só ativa quando a pessoa
    toca em "Atualizar agora" (mensagem SKIP_WAITING) — nunca no meio do trabalho. */
-const VERSION = "0.3.4";
+const VERSION = "0.4.0";
 const SHELL_CACHE = "nosso-code-shell-" + VERSION;
 const RUNTIME_CACHE = "nosso-code-runtime-v1";
 /* sem estes o app não abre offline: se um falhar, a instalação falha (e tenta

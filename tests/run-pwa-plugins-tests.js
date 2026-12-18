@@ -179,7 +179,8 @@ async function interceptServiceWorkerCdn(browser) {
   await page.setViewport({ width: 1280, height: 800 });
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
   await waitMonaco(); await sleep(600);
-  check('versão v0.3 visível', await ev(() => document.querySelector('#versionBadge').textContent.includes('v0.3')));
+  const VERSAO_CURTA = 'v' + require('../version.json').version.split('.').slice(0, 2).join('.');
+  check('versão visível (version.json)', await page.evaluate(v => document.querySelector('#versionBadge').textContent.includes(v), VERSAO_CURTA));
   check('favicon ligado na página', await ev(() => !!document.querySelector('link[rel="icon"][href="favicon.ico"]')));
   check('manifest ligado na página', await ev(() => !!document.querySelector('link[rel="manifest"]')));
   check('botão Plugins visível no topo', await ev(() => { const b = document.querySelector('#btnPluginsTop'); return b && b.offsetParent !== null; }));

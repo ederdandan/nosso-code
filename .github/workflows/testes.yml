@@ -16,12 +16,30 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # .NET para o Companion (Fases 1 a 4): a suíte de ponta a ponta roda C# de verdade
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
       # Chrome já vem no runner; o Monaco é servido do node_modules (sem depender do CDN)
       - run: npm test
         env:
           CHROME_PATH: /usr/bin/google-chrome
+          # os testes em C# rodam no job "companion" abaixo
+          PULAR_XUNIT: "1"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: capturas-de-tela
           path: test-screenshots/
+
+  companion:
+    # testes em C# (xUnit) do Companion: token, pasta autorizada, lista de comandos, CORS
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test companion/NossoCode.Companion.Tests
+      - run: dotnet pack companion/NossoCode.Companion -c Release

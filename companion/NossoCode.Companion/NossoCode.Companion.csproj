@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Nosso Code Companion: programinha local que roda o `dotnet` da máquina
+       para o Nosso Code. Só escuta em 127.0.0.1. Instalação:
+         dotnet tool install -g nosso-code-companion
+       SDK mínimo: .NET 8 (RollForward deixa rodar também no 9, 10...). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RollForward>LatestMajor</RollForward>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>NossoCode.Companion</RootNamespace>
+    <AssemblyName>NossoCode.Companion</AssemblyName>
+
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>nosso-code-companion</ToolCommandName>
+    <PackageId>nosso-code-companion</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Nosso Code</Authors>
+    <Description>Ponte local entre o Nosso Code (editor no navegador) e o .NET SDK da sua máquina: compila, executa e testa C# só em 127.0.0.1, com pareamento por token e pasta autorizada.</Description>
+    <PackageTags>nosso-code;dotnet-tool;csharp;editor</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageOutputPath>../pacote</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="NossoCode.Companion.Tests" />
+  </ItemGroup>
+
+</Project>

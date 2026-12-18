@@ -9,8 +9,10 @@ const steps = [
   ['PWA e plugins', ['tests/run-pwa-plugins-tests.js']],
   ['v0.3.1', ['tests/run-v031-tests.js']],
   ['v0.3.2', ['tests/run-v032-tests.js']],
-  ['v0.3.3 (C# em construção)', ['tests/run-v033-tests.js']],
+  ['painel .NET (passo a passo, sem Companion)', ['tests/run-painel-dotnet-tests.js']],
   ['Companion: conexão local (Fase 1)', ['tests/run-companion-poc-tests.js']],
+  ['Companion: testes em C# (xUnit)', ['tests/run-companion-xunit.js']],
+  ['Companion: executar C# de ponta a ponta (Fases 2 a 4)', ['tests/run-companion-tests.js']],
   ['auditoria de UX', ['tests/run-audit-v031.js']],
 ];
 const only = process.argv.slice(2);

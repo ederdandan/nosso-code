@@ -13,7 +13,27 @@ sem login obrigatório e sem depender de ferramenta alheia.
 (sem prompt do navegador, ele mostra o caminho), e use offline depois da
 primeira visita. Recarregar volta direto ao código, onde você estava.
 
-## Estado atual — v0.3.2 (auditoria técnica aplicada)
+## Estado atual — v0.4.0 (rodar C# com o .NET da sua máquina)
+
+- **Nosso Code Companion** ([companion/NossoCode.Companion](companion/NossoCode.Companion)):
+  programinha local em C# (dotnet tool, .NET 8+) que roda o `dotnet` da
+  máquina pelo Nosso Code. Só escuta em `127.0.0.1`, pareia cada navegador
+  com código conferido no terminal (guarda só o hash do token), só trabalha
+  em pastas autorizadas e só aceita `dotnet build/run/test/new/sln/add` com
+  opções de uma lista fechada. Log local; `nosso-code-companion revoke`.
+- **Passo a passo** no painel **⚙ .NET** (ou Mais → Rodar C#): aparelho,
+  .NET, instalar, ligar, permissão do navegador, parear, pasta e um
+  "Olá, mundo" final, com diagnóstico pronto (porta ocupada, permissão
+  negada, .NET antigo, Companion desatualizado).
+- **▶ Executar** (F5/Ctrl+F5; Parar com Shift+F5; compilar com
+  Ctrl+Shift+B): saída em tempo real, caixa para o `Console.ReadLine`,
+  erros do compilador clicáveis em Problemas, **Abrir API** para ASP.NET,
+  argumentos e variáveis por projeto. Modelos novos: Console C#
+  (executável) e API REST C# (Minimal API).
+- O pacote ainda não está no NuGet: o passo a passo ensina a instalar a
+  partir do código-fonte (`dotnet pack` + `--add-source`).
+
+### v0.3.2 (auditoria técnica aplicada)
 
 - **Modo pasta confiável**: grava *todos* os arquivos editados (antes, só o
   último ia para o disco), não sobrescreve arquivo que outro programa mudou
@@ -86,21 +106,25 @@ Testes (Chrome/Edge headless, desktop e celular) — `npm install` e
 `npm test` (roda tudo; também no GitHub Actions a cada push/PR):
 `tests/run-tests.js` (35), `tests/run-git-tests.js` (43),
 `tests/run-pwa-plugins-tests.js` (72), `tests/run-v031-tests.js` (48),
-`tests/run-v032-tests.js` (41, a auditoria técnica) e
-`tests/run-audit-v031.js` (os 75 cenários da auditoria de UX). O Chrome é
+`tests/run-v032-tests.js` (41, a auditoria técnica),
+`tests/run-audit-v031.js` (os 75 cenários da auditoria de UX),
+`tests/run-painel-dotnet-tests.js` (44, painel .NET sem Companion) e, com o
+.NET SDK, `tests/run-companion-tests.js` (82, Companion de verdade de ponta
+a ponta) e os testes em C# do Companion (xUnit, `dotnet test
+companion/NossoCode.Companion.Tests`). O Chrome é
 achado sozinho (ou `CHROME_PATH`); o Monaco vem do `node_modules`.
 
-Nova versão: `node tools/versao.js 0.3.3 "notas"` troca a versão no app, no
+Nova versão: `node tools/versao.js 0.4.1 "notas"` troca a versão no app, no
 service worker, no `version.json` e no `package.json` de uma vez.
 
 ## Roteiro
 
 Ver [docs/ROADMAP.md](docs/ROADMAP.md). Próximas fases: motor de extensões
 web, Roslyn/Pyright em WebAssembly, perfil sincronizado com login Google
-opcional, programar junto via P2P e o **Nosso Code Companion** — programinha
-local opcional para compilar/executar/depurar com o SDK da máquina (ex.:
-.NET), desenhado em [docs/COMPANION.md](docs/COMPANION.md) (não
-implementado: navegador sozinho não executa processo).
+opcional e programar junto via P2P. O **Nosso Code Companion** segue em
+fases ([docs/PROXIMOS-PASSOS.md](docs/PROXIMOS-PASSOS.md), desenho em
+[docs/COMPANION.md](docs/COMPANION.md)): já roda console e API; depois vêm
+painel de requisições REST, testes e criar projetos.
 
 ## Licença
 

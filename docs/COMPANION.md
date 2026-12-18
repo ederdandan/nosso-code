@@ -1,4 +1,4 @@
-# Nosso Code Companion — desenho (não implementado)
+# Nosso Code Companion — desenho
 
 Pergunta do Eder (18/12/2026): dá para usar o **.NET SDK da máquina** para
 compilar e executar app .NET a partir do Nosso Code?
@@ -12,8 +12,11 @@ máquina, sem NuGet de verdade, sem rodar o app ASP.NET e sem depurar o
 processo real. O Companion é a ponte: o Nosso Code continua no navegador; quem
 executa é um programa da própria pessoa, na própria máquina.
 
-Este documento é **desenho**, registrado para decidir depois. Nada aqui está
-implementado na v0.3.1.
+Este documento é o **desenho**. Desde a v0.4.0 a base está implementada
+(`companion/NossoCode.Companion`): pareamento, pasta autorizada, lista de
+comandos, executar console/API com saída em tempo real. O andamento fase a
+fase fica em [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md); onde a implementação
+mudou o desenho, vale o que está registrado lá em "Decisões tomadas".
 
 ## O que é
 

@@ -128,6 +128,32 @@ select.hbtn{appearance:none}
 .pane-head .grow{flex:1}
 #consoleLog{overflow:auto;flex:1;padding:8px 12px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.65}
 #consoleLog .log{color:var(--text)}#consoleLog .warn{color:#fbbf24}#consoleLog .error{color:var(--danger)}#consoleLog .info{color:var(--muted)}
+/* saída do .NET (Companion) */
+#runPane{display:none;flex-direction:column;height:230px;border-top:1px solid var(--border);background:var(--panel);flex:none}
+#runPane.open{display:flex}
+#runPane .pane-head{flex-wrap:wrap;row-gap:4px}
+#runPane .pane-head .tool-btn{text-transform:none;letter-spacing:0}
+#runStatus{text-transform:none;letter-spacing:0;color:var(--text)}
+#runLog{overflow:auto;flex:1;margin:0;padding:8px 12px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+#runLog .err{color:var(--danger)}#runLog .info{color:var(--muted)}#runLog .you{color:var(--accent)}
+#runLog .diag{cursor:pointer;text-decoration:underline dotted}
+#runInputRow{display:none;gap:8px;padding:6px 12px;border-top:1px solid var(--border)}
+#runInputRow.show{display:flex}
+#runInput{flex:1;min-height:36px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:6px 10px;font-family:ui-monospace,Consolas,monospace}
+.wiz-step{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--panel2)}
+.wiz-step h3{font-size:14px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.wiz-step p,.wiz-step li{font-size:13px;line-height:1.55;color:var(--muted)}
+.wiz-step p+p{margin-top:6px}
+.wiz-step ul{margin:4px 0 0 18px}
+.wiz-step.ok h3::after{content:"✓";color:var(--ok);margin-left:auto}
+.wiz-step.bad{border-color:var(--danger)}
+.wiz-step .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;flex:none}
+.wiz-step.ok .n{background:var(--ok)}
+.wiz-cmd{display:flex;gap:6px;align-items:center;margin:6px 0}
+.wiz-cmd code{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:12.5px;word-break:break-all;color:var(--text)}
+.wiz-code{font-size:28px;font-weight:700;letter-spacing:.12em;text-align:center;margin:8px 0;color:var(--text)}
+.wiz-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center}
+#statusCompanion{display:none}
 /* prévia */
 #previewPane{display:none;width:44%;min-width:300px;border-left:1px solid var(--border);background:var(--panel);flex-direction:column;flex:none}
 #previewPane.open{display:flex}
@@ -216,6 +242,14 @@ select.hbtn{appearance:none}
 #diffEditor{flex:1;min-height:0;position:relative}
 #diffFallback{padding:18px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.6;white-space:pre-wrap;display:none}
 #diffFallback .add{color:var(--ok)}#diffFallback .del{color:var(--danger)}
+/* tela baixa: o trilho rola por dentro em vez de esticar a página */
+#rail{overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+/* notebook: com o ▶ Executar no topo, a Ajuda fica só no trilho (?) para o topo caber numa linha */
+@media (min-width:761px) and (max-width:1360px){
+  #btnHelpTop{display:none}
+  .logo small{display:none}
+}
 /* ===== celular ===== */
 @media (max-width:760px){
   header{gap:7px;padding:6px 9px}
@@ -226,7 +260,7 @@ select.hbtn{appearance:none}
   #sidebar{display:none;width:100%;border-right:none}
   #center{display:none}
   #previewPane{display:none;width:100%;min-width:0;border-left:none}
-  body[data-view="files"] #sidebar,body[data-view="templates"] #sidebar,body[data-view="more"] #sidebar,body[data-view="search"] #sidebar,body[data-view="git"] #sidebar{display:flex}
+  body[data-view="files"] #sidebar,body[data-view="templates"] #sidebar,body[data-view="more"] #sidebar,body[data-view="search"] #sidebar,body[data-view="git"] #sidebar,body[data-view="dotnet"] #sidebar{display:flex}
   .git-btn,.repo-item,.change-item{min-height:48px}
   #mobileNav button{font-size:10.5px}
   body[data-view="editor"] #center{display:flex}
@@ -326,6 +360,9 @@ body.zen #zenExit{display:inline-flex;align-items:center}
 .palette-item .kb-key{flex:none}
 .tree-ico{width:17px;height:17px;flex:none}
 #statusProblems{cursor:pointer;background:none;color:inherit;font-size:12.5px;min-height:44px;margin-block:-7px;padding:2px 8px;flex:none}
+#statusCompanion{cursor:pointer;background:none;color:inherit;font-size:12.5px;min-height:44px;margin-block:-7px;padding:2px 8px;flex:none}
+/* rodar C# é só no PC: no celular o aviso fica no painel .NET, não na barra */
+@media (max-width:760px){#statusCompanion{display:none!important}}
 @media (max-width:760px){
   #btnPluginsTop{display:inline-flex}
   body[data-view="plugins"] #sidebar,body[data-view="problems"] #sidebar,body[data-view="outline"] #sidebar,body[data-view="settings"] #sidebar{display:flex}
@@ -388,6 +425,7 @@ body.simple #simpleBadge{display:inline-block}
   <div class="spacer"></div>
   <button class="hbtn" id="btnHome" title="Tela inicial">⌂ Início</button>
   <button class="hbtn" id="btnFolderTop">📁 Abrir pasta</button>
+  <button class="hbtn primary" id="btnRunTop" style="display:none" title="Executar o C# com o .NET da sua máquina (F5)">▶ Executar</button>
   <button class="hbtn primary" id="btnPreviewTop">▶ Prévia</button>
   <select class="hbtn" id="themeSelect" aria-label="Tema"></select>
   <button class="hbtn" id="btnPluginsTop" data-simple-hide title="Plugins (Ctrl+Shift+X)">🔌 Plugins</button>
@@ -406,6 +444,7 @@ body.simple #simpleBadge{display:inline-block}
     <button data-panel="files" title="Arquivos" aria-label="Arquivos"><span aria-hidden="true">🗂</span><span class="rail-label">Arquivos</span></button>
     <button data-panel="search" title="Buscar em todos os arquivos" aria-label="Buscar em todos os arquivos"><span aria-hidden="true">🔎</span><span class="rail-label">Buscar</span></button>
     <button data-panel="templates" title="Modelos de projeto" aria-label="Modelos de projeto"><span aria-hidden="true">🧩</span><span class="rail-label">Modelos</span></button>
+    <button data-panel="dotnet" title="Rodar C# com o .NET da sua máquina (Companion)" aria-label="Rodar C# com o .NET da sua máquina"><span aria-hidden="true">⚙</span><span class="rail-label">.NET</span></button>
     <button data-panel="git" data-simple-hide title="Git local (GitHub) — Ctrl+Shift+G" aria-label="Git local (GitHub) — Ctrl+Shift+G"><span aria-hidden="true">🌿</span><span class="rail-label">Git</span></button>
     <button data-panel="plugins" data-simple-hide title="Plugins — Ctrl+Shift+X" aria-label="Plugins — Ctrl+Shift+X"><span aria-hidden="true">🔌</span><span class="rail-label">Plugins</span></button>
     <button data-panel="outline" data-simple-hide title="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O" aria-label="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O"><span aria-hidden="true">🏛</span><span class="rail-label">Classes</span></button>
@@ -445,6 +484,11 @@ body.simple #simpleBadge{display:inline-block}
     <section class="side-panel" id="panel-templates">
       <div class="side-head"><h2>Modelos de projeto</h2></div>
       <div class="tpl-list" id="tplList"></div>
+    </section>
+
+    <section class="side-panel" id="panel-dotnet">
+      <div class="side-head"><h2>Rodar C# · .NET da sua máquina</h2></div>
+      <div class="panel-scroll" id="dotnetBody"></div>
     </section>
 
     <section class="side-panel" id="panel-git">
@@ -487,7 +531,7 @@ body.simple #simpleBadge{display:inline-block}
         <button class="more-item" id="moreConsole"><span>⌨</span><span class="grow">Console da prévia<small>Ver console.log e erros</small></span></button>
         <button class="more-item" id="moreSaveTpl"><span>⭐</span><span class="grow">Salvar como meu modelo<small>Guardar o projeto atual para reusar</small></span></button>
         <button class="more-item" id="moreSimple"><span>🌱</span><span class="grow">Modo simples<small id="simpleHint">Esconde Git, Plugins e Problemas para quem está começando</small></span></button>
-        <button class="more-item" id="moreCsharp"><span>⚙️</span><span class="grow">Rodar C# com o .NET da sua máquina <span class="soon-tag">em construção</span><small>Ainda não funciona — veja o que vem aí</small></span></button>
+        <button class="more-item" id="moreCsharp"><span>⚙️</span><span class="grow">Rodar C# com o .NET da sua máquina<small id="moreCsharpHint">Precisa instalar o Companion uma vez (PC com Chrome/Edge) — passo a passo</small></span></button>
         <button class="more-item" id="moreHelp"><span>?</span><span class="grow">Como faço para…?<small>Ajuda rápida, atalhos e limites</small></span></button>
         <button class="more-item" id="moreHome"><span>⌂</span><span class="grow">Tela inicial<small>Voltar para “O que você quer fazer?”</small></span></button>
       </div>
@@ -520,6 +564,19 @@ body.simple #simpleBadge{display:inline-block}
         <button class="tool-btn" id="btnCloseConsole">Fechar</button>
       </div>
       <div id="consoleLog"><div class="info">Abra a Prévia para rodar o site; os console.log aparecem aqui.</div></div>
+    </div>
+    <div id="runPane" aria-label="Saída do .NET">
+      <div class="pane-head"><span>Saída do .NET</span><span id="runStatus"></span><span class="grow"></span>
+        <button class="tool-btn" id="btnRunApi" style="display:none">🌐 Abrir API</button>
+        <button class="tool-btn" id="btnRunSwagger" style="display:none">📘 Abrir Swagger</button>
+        <button class="tool-btn" id="btnRunConfig" title="Argumentos e variáveis de ambiente">⚙ Configurar</button>
+        <button class="tool-btn" id="btnRunAgain">▶ Executar</button>
+        <button class="tool-btn" id="btnRunStop" style="display:none">■ Parar</button>
+        <button class="tool-btn" id="btnRunClear">Limpar</button>
+        <button class="tool-btn" id="btnRunClose">Fechar</button>
+      </div>
+      <pre id="runLog"></pre>
+      <div id="runInputRow"><input id="runInput" type="text" autocomplete="off" spellcheck="false" placeholder="Resposta para o programa (Console.ReadLine) e Enter" aria-label="Entrada do programa"><button class="tool-btn" id="btnRunSend">Enviar</button></div>
     </div>
   </div>
 
@@ -556,9 +613,9 @@ body.simple #simpleBadge{display:inline-block}
           <span class="ico">🔌</span><h3>Plugins</h3>
           <p>Instalar temas, atalhos de código prontos e ícones da loja aberta Open VSX, como no VS Code.</p>
         </button>
-        <button class="home-card soon" id="homeCsharp">
-          <span class="ico">⚙️</span><h3>Rodar C# com o .NET da sua máquina <span class="soon-tag">em construção</span></h3>
-          <p>Ainda não funciona. Toque para ver o que vem aí e o que vai precisar.</p>
+        <button class="home-card" id="homeCsharp">
+          <span class="ico">⚙️</span><h3>Rodar C# com o .NET da sua máquina</h3>
+          <p id="homeCsharpHint">Console, API e testes com o .NET do seu PC. Precisa instalar o Companion uma vez: toque para o passo a passo.</p>
         </button>
         <button class="home-card" id="homeReopenFolder" style="display:none">
           <span class="ico">📂</span><h3 id="homeReopenTitle">Reabrir a pasta</h3>
@@ -582,6 +639,7 @@ body.simple #simpleBadge{display:inline-block}
   <span id="statusLang"></span>
   <span id="statusPos"></span>
   <button id="statusProblems" title="Problemas do código">⚠ 0</button>
+  <button id="statusCompanion" title="Companion: o programinha que roda o .NET da sua máquina"></button>
   <span class="spacer"></span>
   <span id="statusSaved" class="ok"></span>
 </div>
@@ -633,7 +691,7 @@ body.simple #simpleBadge{display:inline-block}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.3.4";
+const APP_VERSION="0.4.0";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -781,7 +839,7 @@ function exampleFiles(){return [
   "- O Monaco carrega da internet na primeira visita e fica em cache para offline.",
   "- Ctrl+P abre arquivo, Ctrl+Shift+O navega entre classes e métodos, F12 vai à definição.",
   "- Pasta local só no Chrome/Edge do PC (limite do navegador).",
-  "- Terminal real não existe no navegador — rodar `dotnet`/`npm` é no PC.",
+  "- Terminal livre não existe no navegador. C# roda com o .NET da sua máquina pelo Companion (Mais → Rodar C#).",
   "- C# e Python têm autocomplete leve (palavras-chave, APIs comuns e símbolos do seu código)."].join("\n")}
 ];}
 
@@ -838,7 +896,7 @@ const TEMPLATES=[
      "{",
      '    Console.WriteLine($"- {tarefa}");',
      "}"].join("\n")},
-   {path:"README.md",content:"# Console C#\n\nPara rodar de verdade: no PC, `dotnet new console` e copie o Program.cs.\nAqui no navegador o autocomplete C# é leve (veja a Ajuda)."}]}
+   {path:"README.md",content:"# Console C#\n\nPara rodar: toque em ▶ Executar (F5). Precisa do Companion (Mais → Rodar C#).\nSem um .csproj, o Nosso Code usa um temporário de console.\nAqui no navegador o autocomplete C# é leve (veja a Ajuda)."}]}
 ];
 
 /* ---------- estado ---------- */
@@ -1674,9 +1732,9 @@ function refreshPreview(){
   const doc=buildPreview();
   const frame=$("#previewFrame");
   if(doc===null&&isCsharpOnlyProject()){
-    frame.srcdoc="<!DOCTYPE html><html lang='pt-BR'><body style='font-family:system-ui;padding:28px;line-height:1.6'><h2>A prévia é para sites (HTML, CSS e JavaScript)</h2><p>Este projeto é em <b>C#</b>. Rodar C# precisa do .NET instalado no computador, e uma página da internet não consegue usar o .NET sozinha.</p><p>Estamos construindo o <b>Nosso Code Companion</b>, um programinha opcional que vai rodar o seu C# com o .NET da sua máquina. <b>Ainda não está pronto.</b></p><p>Por enquanto dá para escrever e organizar o código C# aqui, e rodar no Visual Studio, no VS Code ou no terminal com <code>dotnet run</code>.</p><p>Veja o que vem aí no card <b>“Rodar C# com o .NET da sua máquina”</b> na tela inicial ou no menu <b>Mais</b>.</p></body></html>";
+    frame.srcdoc="<!DOCTYPE html><html lang='pt-BR'><body style='font-family:system-ui;padding:28px;line-height:1.6'><h2>A prévia é para sites (HTML, CSS e JavaScript)</h2><p>Este projeto é em <b>C#</b>. Para rodar C#, use <b>▶ Executar</b> (F5): ele compila e executa com o <b>.NET da sua máquina</b>, pelo <b>Nosso Code Companion</b>, um programinha que você instala uma vez no PC.</p><p>A saída aparece em <b>Saída do .NET</b>, embaixo do editor. O passo a passo para instalar está em <b>Mais → Rodar C# com o .NET da sua máquina</b>.</p></body></html>";
     consoleLine("info","Prévia: projeto C# — a prévia roda só HTML, CSS e JavaScript.");
-    toast("A prévia roda só sites (HTML/CSS/JS). Rodar C# está em construção.","Saber mais",showCsharpSoon);
+    toast("A prévia roda só sites (HTML/CSS/JS). Para C#, use ▶ Executar (F5).","Executar",()=>runDotnet("run"));
     return;
   }
   if(doc===null){
@@ -1690,22 +1748,6 @@ function refreshPreview(){
 /* projeto com C# e sem nenhum HTML: a prévia não tem o que mostrar */
 function isCsharpOnlyProject(){
   return files.some(f=>/\.(cs|csproj|sln|cshtml|razor)$/i.test(f.path))&&!files.some(f=>/\.html?$/i.test(f.path));
-}
-/* Fase 0 do Companion: card honesto. Nada aqui sugere que já funciona. */
-function showCsharpSoon(){
-  return showModal({title:"Rodar C# com o .NET da sua máquina — em construção",okText:"Entendi",noCancel:true,body:
-   "<p><b>Ainda não funciona.</b> Hoje o Nosso Code só edita C# (com autocompletar leve). Quem executa é a prévia, e ela roda apenas HTML, CSS e JavaScript.</p>"+
-   "<p><b>O que vai dar para fazer quando ficar pronto:</b></p><ul>"+
-   "<li>rodar programas de console, com a saída aparecendo na hora e espaço para digitar respostas (<code>Console.ReadLine</code>);</li>"+
-   "<li>rodar uma API (ASP.NET) e testar as rotas aqui mesmo;</li>"+
-   "<li>rodar os testes do projeto (xUnit, NUnit, MSTest) e ver o que passou e o que falhou;</li>"+
-   "<li>criar projetos e soluções (.sln), ligar um projeto no outro (referência) e adicionar pacotes NuGet.</li></ul>"+
-   "<p><b>O que vai precisar:</b></p><ul>"+
-   "<li>o <b>.NET SDK</b> instalado no computador (o mesmo que o Visual Studio usa);</li>"+
-   "<li>instalar uma vez o <b>Nosso Code Companion</b>, um programinha opcional que roda só no seu computador. Uma página da internet, mesmo instalada como app, não pode executar programas do sistema: é o Companion que chama o <code>dotnet</code> por ela;</li>"+
-   "<li><b>PC</b> (Windows, Mac ou Linux) com <b>Chrome ou Edge</b>. No celular, no Firefox e no Safari não vai funcionar.</li></ul>"+
-   "<p>Seu código continua no seu computador: o Companion só aceita conexões da própria máquina e pede sua confirmação antes de executar.</p>"+
-   "<p>Enquanto isso, rode o C# no Visual Studio, no VS Code ou no terminal com <code>dotnet run</code>.</p>"});
 }
 /* Fase 1 do Companion: prova de conceito. Comando escondido na paleta
    ("Diagnóstico: testar conexão com o Companion"). Só pergunta "você está aí?"
@@ -1732,7 +1774,7 @@ async function companionPingTest(port=47821){
   const result={ok,report:rel.join("\n")};
   showModal({title:ok?"✓ O programa de teste do Companion respondeu":"✗ Não conectou ao programa de teste do Companion",okText:"Fechar",noCancel:true,body:
     "<p>Prova de conceito: só confere se o navegador deixa o Nosso Code falar com um programa na sua máquina. Nada foi executado.</p>"+
-    (ok?"":"<p>Confira se o programa de teste está ligado (<code>dotnet run --project companion/PocPing</code>) e se a permissão de acesso à rede local não foi negada (cadeado ao lado do endereço). O motivo exato do bloqueio aparece no console (F12).</p>")+
+    (ok?"":"<p>Confira se o Companion está ligado (<code>nosso-code-companion</code>, ou o programa de teste <code>dotnet run --project companion/PocPing</code>) e se a permissão de acesso à rede local não foi negada (cadeado ao lado do endereço). O motivo exato do bloqueio aparece no console (F12).</p>")+
     "<pre style=\"white-space:pre-wrap;word-break:break-word;font-size:12px\">"+esc(result.report)+"</pre>"});
   return result;
 }
@@ -1852,6 +1894,7 @@ function showPanel(name){
   if(name==="outline"&&typeof renderOutline==="function")renderOutline();
   if(name==="problems"&&typeof renderProblems==="function")renderProblems();
   if(name==="settings"&&typeof renderSettings==="function")renderSettings();
+  if(name==="dotnet"&&typeof renderDotnet==="function")renderDotnet();
 }
 $$("#rail button[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
 function setMobileView(view){
@@ -1879,8 +1922,8 @@ $("#moreSearch").addEventListener("click",()=>{showPanel("search");setMobileView
 $("#moreConsole").addEventListener("click",()=>{setMobileView("editor");$("#consolePane").classList.add("open");});
 $("#moreSaveTpl").addEventListener("click",saveAsMyTemplate);
 $("#moreHelp").addEventListener("click",showHelp);
-$("#moreCsharp").addEventListener("click",showCsharpSoon);
-$("#homeCsharp").addEventListener("click",showCsharpSoon);
+$("#moreCsharp").addEventListener("click",()=>abrirPainelDotnet());
+$("#homeCsharp").addEventListener("click",()=>abrirPainelDotnet());
 $("#moreHome").addEventListener("click",showHome);
 $("#btnHome").addEventListener("click",showHome);
 $("#btnHelpTop").addEventListener("click",showHelp);
@@ -1942,7 +1985,8 @@ function showHelp(){
    "<li><b>Tema DOS Tela Verde:</b> tela verde de monitor antigo, fósforo sobre preto, cursor bloco. O efeito CRT (scanlines) desliga em <b>Configurações ⚙</b>.</li>",
    "<li><b>Atalhos:</b> perfil <b>VS Code</b> ou <b>Nosso Code</b> em Configurações ⚙, onde cada atalho pode ser alterado clicando em <b>Alterar</b> e teclando a combinação. Atalhos vigentes agora:</li>",
    "</ul><ul>"+kb+"</ul>",
-   "<b>Limites honestos:</b> terminal real (npm, dotnet) e depurador nativo não existem sem servidor — estão mapeados no roteiro de paridade do repositório. Pasta local só no Chrome/Edge do PC. Alguns atalhos o Chrome reserva na aba (Ctrl+W, Ctrl+T, Ctrl+Tab); no app instalado parte libera, e há alternativas nossas em Configurações."
+   "<b>Rodar C#:</b> com o <b>Nosso Code Companion</b> (programinha local instalado uma vez, só no PC com Chrome/Edge), <b>▶ Executar</b> ou <b>F5</b> roda <code>dotnet run</code> com o .NET da sua máquina: saída na hora, caixa para responder ao <code>Console.ReadLine</code>, <b>■ Parar</b> (Shift+F5), erros de compilação clicáveis em Problemas e <b>Abrir API</b> para ASP.NET. Passo a passo em <b>Mais → Rodar C#</b>.<br><br>"+
+   "<b>Limites honestos:</b> terminal livre (npm, git) e depurador nativo não existem sem servidor — estão mapeados no roteiro de paridade do repositório. Pasta local só no Chrome/Edge do PC. Alguns atalhos o Chrome reserva na aba (Ctrl+W, Ctrl+T, Ctrl+Tab); no app instalado parte libera, e há alternativas nossas em Configurações."
   ].join("")});
 }
 
@@ -2995,7 +3039,7 @@ function currentProblems(){
   return monaco.editor.getModelMarkers({}).map(mk=>{
     const uri=mk.resource?mk.resource.path.replace(/^\/workspace\//,""):"";
     return {path:decodeURIComponent(uri),line:mk.startLineNumber,column:mk.startColumn,
-      severity:mk.severity,message:mk.message,source:mk.source||""};
+      severity:mk.severity,message:mk.message,source:mk.source||"",code:typeof mk.code==="string"?mk.code:(mk.code&&mk.code.value)||""};
   }).sort((a,b)=>b.severity-a.severity||a.path.localeCompare(b.path)||a.line-b.line);
 }
 const PROBLEM_TRANSLATIONS=[
@@ -3026,7 +3070,18 @@ const PROBLEM_TRANSLATIONS=[
   [/^Invalid character\.?$/i,"Caractere inválido aqui."],
   [/^Unknown property\.?$/i,"Propriedade de CSS desconhecida."],
   [/^Do not use empty rulesets\.?$/i,"Regra de CSS vazia (sem nenhuma propriedade)."],
-  [/^Selector expected\.?$/i,"Faltou o seletor do CSS aqui."]
+  [/^Selector expected\.?$/i,"Faltou o seletor do CSS aqui."],
+  /* compilador C# (dotnet build) */
+  [/^; expected$/i,"Faltou ponto e vírgula (;) aqui."],
+  [/^([)}\]]) expected$/i,"Faltou fechar com “$1” aqui."],
+  [/^The name '([^']+)' does not exist in the current context$/i,"O nome “$1” não existe aqui (confira a escrita ou declare antes)."],
+  [/^'([^']+)' does not contain a definition for '([^']+)'.*$/i,"“$1” não tem nada chamado “$2”."],
+  [/^Cannot implicitly convert type '([^']+)' to '([^']+)'.*$/i,"Não dá para usar “$1” onde se espera “$2” sem converter."],
+  [/^The type or namespace name '([^']+)' could not be found.*$/i,"Não achei o tipo ou namespace “$1” (faltou um using ou uma referência?)."],
+  [/^Use of unassigned local variable '([^']+)'$/i,"A variável “$1” é usada antes de receber um valor."],
+  [/^Newline in constant$/i,"Texto sem fechar as aspas."],
+  [/^The variable '([^']+)' is declared but never used$/i,"A variável “$1” foi declarada mas nunca é usada."],
+  [/^Only assignment, call, increment, decrement, await, and new object expressions can be used as a statement$/i,"Esta linha não faz nada sozinha (falta atribuir, chamar ou usar o valor)."]
 ];
 function translateProblem(message){
   const original=String(message||"").trim();
@@ -3042,14 +3097,15 @@ function renderProblems(){
   if(badge)badge.textContent=(errs?"⛔ "+errs+" ":"")+(warns?"⚠ "+warns:"⚠ 0");
   if(!body)return;
   if(!probs.length){
-    body.innerHTML='<div class="plug-card"><h3>Nenhum problema ✓</h3><p>Erros e avisos de JavaScript, TypeScript, JSON e CSS aparecem aqui automaticamente. Toque num problema para ir à linha.</p></div>';
+    body.innerHTML='<div class="plug-card"><h3>Nenhum problema ✓</h3><p>Erros e avisos de JavaScript, TypeScript, JSON e CSS aparecem aqui automaticamente; os do compilador C# aparecem depois de ▶ Executar. Toque num problema para ir à linha.</p></div>';
     return;
   }
   body.innerHTML='<div class="plug-card"><h3>Problemas do código ('+probs.length+')</h3><p>Toque num problema para ir direto à linha. As mensagens comuns já vêm traduzidas.</p></div>'
     +probs.map((p,i)=>{
     const sev=p.severity>=8?["err","⛔"]:p.severity===4?["warn","⚠"]:["info","ℹ"];
     const tr=translateProblem(p.message);
-    return '<button class="problem-row" data-problem="'+i+'"><span class="sev '+sev[0]+'">'+sev[1]+'</span><span>'+esc(tr.text)
+    const cab=p.source==="dotnet build"?(p.severity>=8?"Erro de compilação ":"Aviso do compilador ")+p.code+": ":"";
+    return '<button class="problem-row" data-problem="'+i+'"><span class="sev '+sev[0]+'">'+sev[1]+'</span><span>'+esc(cab+tr.text)
       +'<small>'+esc(p.path)+':'+p.line+':'+p.column+(tr.text!==tr.original?" · original: "+esc(tr.original):"")+'</small></span></button>';
   }).join("");
   body.querySelectorAll("[data-problem]").forEach(b=>b.addEventListener("click",()=>{
@@ -3203,7 +3259,13 @@ const COMMANDS=[
  {id:"themeDos",title:"Tema: DOS Tela Verde",cat:"Temas",vs:"",nc:"",run:()=>applyTheme("dos-tela-verde",true)},
  {id:"keybindProfile",title:"Atalhos: alternar perfil VS Code / Nosso Code",cat:"Configurações",vs:"",nc:"",run:()=>setKeybindProfile(keybindState.profile==="vscode"?"nosso":"vscode",true)},
  {id:"simpleMode",title:"Modo simples: ligar/desligar",cat:"Nosso Code",vs:"",nc:"alt+shift+s",run:()=>setSimpleMode(!ncSettings.simpleMode,true)},
- {id:"companionPing",title:"Diagnóstico: testar conexão com o Companion (prova de conceito)",cat:"Diagnóstico",vs:"",nc:"",run:()=>companionPingTest()},
+ {id:"runDotnet",title:"Executar C# (dotnet run)",cat:"Executar",vs:"f5",nc:"f5",run:()=>runDotnet("run")},
+ {id:"runDotnetNoDebug",title:"Executar C# sem depurar",cat:"Executar",vs:"ctrl+f5",nc:"ctrl+f5",run:()=>runDotnet("run")},
+ {id:"stopDotnet",title:"Parar o programa C#",cat:"Executar",vs:"shift+f5",nc:"shift+f5",run:()=>pararDotnet()},
+ {id:"buildDotnet",title:"Compilar C# (dotnet build)",cat:"Executar",vs:"ctrl+shift+b",nc:"ctrl+shift+b",run:()=>runDotnet("build")},
+ {id:"runConfig",title:"Configurar execução C# (argumentos e variáveis)",cat:"Executar",vs:"",nc:"",run:()=>configurarExecucao()},
+ {id:"dotnetWizard",title:"Rodar C#: passo a passo do Companion",cat:"Executar",vs:"",nc:"",run:()=>abrirPainelDotnet()},
+ {id:"companionPing",title:"Diagnóstico: testar conexão com o Companion",cat:"Diagnóstico",vs:"",nc:"",run:()=>companionPingTest(compCfg.porta)},
  {id:"restoreBackup",title:"Restaurar projeto anterior (cópia de segurança)",cat:"Arquivo",vs:"",nc:"",run:()=>{hideHome();showPanel("files");setMobileView("files");renderSafetyBox();}},
  {id:"replaceAll",title:"Buscar e substituir em todos os arquivos",cat:"Edição",vs:"ctrl+shift+h",nc:"ctrl+shift+h",run:()=>{hideHome();showPanel("search");setMobileView("search");setTimeout(()=>$("#replaceInput").focus(),60);}},
  {id:"help",title:"Ajuda: como faço para…?",cat:"Nosso Code",vs:"f1",nc:"alt+shift+?",run:showHelp}
@@ -3282,7 +3344,7 @@ document.addEventListener("keydown",e=>{
   const inEditor=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".monaco-editor");
   const inInput=/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||"")&&!inEditor;
   if(cmd.native&&inEditor){e.preventDefault();e.stopPropagation();cmd.run();return;}
-  if(inInput&&!["ctrl+p","ctrl+shift+p","ctrl+s","escape"].includes(combo)&&!combo.startsWith("ctrl+shift+"))return;
+  if(inInput&&!["ctrl+p","ctrl+shift+p","ctrl+s","escape","f5","ctrl+f5","shift+f5"].includes(combo)&&!combo.startsWith("ctrl+shift+"))return;
   e.preventDefault();e.stopPropagation();
   try{const r=cmd.run();if(r&&r.catch)r.catch(()=>{});}catch(err){}
 },true);
@@ -3922,6 +3984,738 @@ function renderPlugins(){
 </script>
 
 <script>
+/* ================= Companion: rodar C# com o .NET da máquina =================
+   Fases 2 a 4 do docs/PROXIMOS-PASSOS.md. O Companion (companion/NossoCode.Companion)
+   escuta só em 127.0.0.1. Aqui ficam: o passo a passo (painel .NET), o
+   pareamento, o ▶ Executar com saída em tempo real, a caixa de entrada do
+   Console.ReadLine, o Parar, os erros do compilador em Problemas e o Abrir API. */
+const COMPANION_VERSAO_MIN="0.1.0", COMPANION_PROTOCOLO=1, COMPANION_PORTA_PADRAO=47821;
+/* Enquanto o pacote não estiver no nuget.org, o passo 3 ensina a instalar a
+   partir do código-fonte (sem fingir que "dotnet tool install" já funciona). */
+const COMPANION_NUGET_PUBLICADO=false;
+const COMPANION_REPO="https://github.com/ederdandan/nosso-code";
+const LS_COMP="nosso-code-companion-v1";
+/* token do Companion: mesma regra do token do GitHub (sessão por padrão;
+   "lembrar" guarda no aparelho; nunca sincroniza nem vai para backup/exportação) */
+const SS_COMP_TOKEN="nosso-code-companion-token-session", LS_COMP_TOKEN="nosso-code-companion-token-remember";
+const compCfg=Object.assign({porta:COMPANION_PORTA_PADRAO,confirmados:{},projetos:{},testeOk:false},lsGetSafe(LS_COMP)||{});
+function saveCompCfg(){try{localStorage.setItem(LS_COMP,JSON.stringify(compCfg));}catch(e){}}
+const comp={token:null,lembrar:false,info:null,estado:"desconhecido",erro:"",ultimaBusca:0,buscando:false,buscaManual:false,
+  pareamento:null,pastaRaiz:null,pastaNome:null,pastaMsg:"",proc:null,apiUrl:null,permissao:"?",diags:[],testeMsg:""};
+(function(){
+  try{
+    const s=sessionStorage.getItem(SS_COMP_TOKEN);if(s){comp.token=s;return;}
+    const l=localStorage.getItem(LS_COMP_TOKEN);if(l){comp.token=l;comp.lembrar=true;}
+  }catch(e){}
+})();
+function saveCompToken(){
+  try{
+    sessionStorage.removeItem(SS_COMP_TOKEN);localStorage.removeItem(LS_COMP_TOKEN);
+    if(!comp.token)return;
+    if(comp.lembrar)localStorage.setItem(LS_COMP_TOKEN,comp.token);else sessionStorage.setItem(SS_COMP_TOKEN,comp.token);
+  }catch(e){}
+}
+const compSleep=ms=>new Promise(r=>setTimeout(r,ms));
+function compBase(){return "http://127.0.0.1:"+compCfg.porta;}
+function versaoMenor(a,b){
+  const pa=String(a||"0").split(/[.-]/).map(n=>parseInt(n,10)||0),pb=String(b||"0").split(/[.-]/).map(n=>parseInt(n,10)||0);
+  for(let i=0;i<3;i++){if((pa[i]||0)!==(pb[i]||0))return (pa[i]||0)<(pb[i]||0);}
+  return false;
+}
+async function compFetch(path,{method="GET",body,timeout=8000,signal}={}){
+  const h={};
+  if(body!==undefined)h["Content-Type"]="application/json";
+  if(comp.token)h.Authorization="Bearer "+comp.token;
+  const ctrl=new AbortController();
+  const lim=timeout?setTimeout(()=>ctrl.abort(),timeout):null;
+  if(signal){if(signal.aborted)ctrl.abort();else signal.addEventListener("abort",()=>ctrl.abort());}
+  try{
+    return await fetch(compBase()+path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body),
+      signal:ctrl.signal,cache:"no-store",targetAddressSpace:"loopback"});
+  }finally{if(lim)clearTimeout(lim);}
+}
+
+/* ---------- aparelho e permissão ---------- */
+function compAparelho(){
+  const ua=navigator.userAgent,uad=navigator.userAgentData;
+  const brands=(uad&&uad.brands||[]).map(b=>b.brand);
+  const mobile=uad?!!uad.mobile:/Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  const so=/Windows/i.test(ua)?"Windows":/CrOS/.test(ua)?"ChromeOS":/Mac OS X|Macintosh/i.test(ua)?(mobile||/iPhone|iPad/.test(ua)?"iOS":"Mac"):/Android/i.test(ua)?"Android":/Linux/i.test(ua)?"Linux":"outro";
+  const edge=brands.includes("Microsoft Edge")||/Edg\//.test(ua);
+  const firefox=/Firefox\//.test(ua);
+  const safari=!firefox&&/Safari\//.test(ua)&&!/Chrome\/|Chromium\/|Edg\//.test(ua);
+  const chrome=!edge&&!firefox&&!safari&&(brands.some(b=>/Chrome|Chromium/.test(b))||/Chrome\//.test(ua));
+  const navegador=edge?"Edge":chrome?"Chrome":firefox?"Firefox":safari?"Safari":"outro navegador";
+  const ver=(ua.match(edge?/Edg\/(\d+)/:/(?:Chrome|Firefox|Version)\/(\d+)/)||[])[1]||"";
+  const pc=!mobile&&["Windows","Mac","Linux"].includes(so);
+  return {so,navegador,ver,mobile,pc,ok:pc&&(edge||chrome),rotulo:navegador+(ver?" "+ver:"")+" · "+so};
+}
+function origemLocal(){return /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);}
+async function lerPermissao(){
+  if(origemLocal()){comp.permissao="local";return comp.permissao;}
+  for(const name of ["loopback-network","local-network-access"]){
+    try{comp.permissao=(await navigator.permissions.query({name})).state;return comp.permissao;}catch(e){}
+  }
+  comp.permissao="?";return comp.permissao;
+}
+function comoAbrirTerminal(so){
+  return so==="Windows"?"aperte a tecla <b>Windows</b>, digite <b>Terminal</b> (ou <b>PowerShell</b>) e Enter":
+    so==="Mac"?"aperte <b>Cmd+Espaço</b>, digite <b>Terminal</b> e Enter":
+    "aperte <b>Ctrl+Alt+T</b> (ou procure <b>Terminal</b> nos aplicativos)";
+}
+
+/* ---------- conexão ---------- */
+async function compPing(){
+  comp.buscando=true;
+  try{
+    const r=await compFetch("/ping",{timeout:4000});
+    const j=await r.json();
+    if(j.app!=="nosso-code-companion")throw new Error("outro programa respondeu nessa porta");
+    comp.info=j;comp.erro="";
+    /* pareamento apagado no terminal (revoke): esquece o token velho */
+    if(comp.token&&!j.pareado){comp.token=null;saveCompToken();}
+    comp.estado=j.pareado?"pareado":"ligado";
+  }catch(e){
+    comp.info=null;comp.estado="desligado";
+    comp.erro=e&&e.name==="AbortError"?"não respondeu a tempo":(e&&e.message)||String(e);
+  }finally{comp.buscando=false;}
+  comp.ultimaBusca=Date.now();
+  await lerPermissao();
+  renderCompStatus();
+  return comp.estado;
+}
+async function procurarCompanion(){comp.buscaManual=true;renderDotnet();await compPing();renderDotnet();}
+function setCompPorta(p){
+  const n=parseInt(p,10);
+  if(!(n>=1024&&n<=65535)){toast("Porta inválida: use um número entre 1024 e 65535.");return false;}
+  compCfg.porta=n;saveCompCfg();comp.estado="desconhecido";comp.info=null;
+  return true;
+}
+
+/* ---------- pareamento ---------- */
+async function compParear(){
+  const cb=$("#compLembrar");if(cb)comp.lembrar=cb.checked;
+  let pedido;
+  try{
+    const r=await compFetch("/parear",{method:"POST",body:{navegador:compAparelho().rotulo}});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){toast("⚠ "+(j.erro||"O Companion recusou o pedido de pareamento."));return false;}
+    pedido=j;
+  }catch(e){toast("Não consegui falar com o Companion. Ele está ligado?");return false;}
+  comp.pareamento={id:pedido.id,codigo:pedido.codigo,ate:Date.now()+(pedido.validadeSegundos||180)*1000};
+  renderDotnet();
+  let fim="expirado";
+  while(comp.pareamento&&Date.now()<comp.pareamento.ate){
+    await compSleep(1000);
+    if(!comp.pareamento)return false; // cancelado
+    try{
+      const s=await (await compFetch("/parear/"+encodeURIComponent(pedido.id))).json();
+      if(s.situacao==="esperando")continue;
+      if(s.situacao==="aprovado"&&s.token){comp.token=s.token;saveCompToken();fim="aprovado";}
+      else fim=s.situacao==="recusado"?"recusado":"expirado";
+      break;
+    }catch(e){/* Companion fechou no meio: tenta de novo até expirar */}
+  }
+  comp.pareamento=null;
+  if(fim==="aprovado"){await compPing();toast("✓ Pareado! Este navegador já pode usar o .NET da sua máquina.");}
+  else if(fim==="recusado")toast("Pareamento recusado no terminal. Nada foi liberado.");
+  else toast("O pedido de pareamento expirou. Toque em Parear para tentar de novo.");
+  renderDotnet();
+  return fim==="aprovado";
+}
+function cancelarPareamento(){comp.pareamento=null;renderDotnet();}
+async function compDesconectar(){
+  const ok=await showModal({title:"Desconectar este navegador?",body:"O Companion apaga o pareamento deste navegador. Para usar de novo, é só parear outra vez (com o código no terminal).",okText:"Desconectar",danger:true});
+  if(!ok)return;
+  try{await compFetch("/parear",{method:"DELETE"});}catch(e){}
+  comp.token=null;saveCompToken();comp.estado="desconhecido";
+  await compPing();renderDotnet();
+  toast("Desconectado. O token deste navegador foi apagado.");
+}
+
+/* ---------- pasta do projeto ---------- */
+async function compConferirPasta(escolher){
+  if(mode!=="folder")return null;
+  comp.pastaMsg="";
+  if(escolher){
+    toast("O Companion abriu o seletor de pastas no seu computador (pode estar atrás desta janela).");
+    try{
+      const r=await compFetch("/pasta/escolher",{method:"POST",body:{},timeout:15*60000});
+      const j=await r.json().catch(()=>({}));
+      if(j.cancelado){comp.pastaMsg="Você cancelou a escolha da pasta.";renderDotnet();return null;}
+      if(!r.ok){comp.pastaMsg="O Companion não conseguiu abrir o seletor ("+(j.erro||r.status)+"). Alternativa: feche o Companion e ligue com a pasta já autorizada: nosso-code-companion --pasta \"caminho da pasta\".";renderDotnet();return null;}
+    }catch(e){comp.pastaMsg="Não consegui falar com o Companion.";renderDotnet();return null;}
+  }
+  await persist();
+  try{
+    const r=await compFetch("/pasta/conferir",{method:"POST",body:{nome:folderName,arquivos:files.map(f=>f.path)},timeout:30000});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.encontrada){comp.pastaRaiz=j.caminho;comp.pastaNome=folderName;comp.pastaMsg="";renderDotnet();return j.caminho;}
+    comp.pastaRaiz=null;
+    comp.pastaMsg=j.conferidos?"Achei uma pasta parecida, mas só "+j.conferidos+" de "+j.total+" arquivos batem. Escolha a pasta “"+folderName+"” no Companion.":
+      "O Companion ainda não conhece a pasta “"+folderName+"”. Toque em Escolher a pasta no Companion e aponte para ela.";
+  }catch(e){comp.pastaMsg="Não consegui falar com o Companion.";}
+  renderDotnet();
+  return null;
+}
+async function compRaizDaPasta(){
+  if(comp.pastaRaiz&&comp.pastaNome===folderName)return comp.pastaRaiz;
+  return compConferirPasta(false);
+}
+async function compEnviar(nome,arquivos){
+  try{
+    const r=await compFetch("/projetos/sincronizar",{method:"POST",body:{nome,arquivos},timeout:120000});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){runLine("err","Não consegui copiar o projeto para o Companion: "+(j.erro||("HTTP "+r.status))+"\n");return null;}
+    return j.caminho;
+  }catch(e){runLine("err","Não consegui falar com o Companion: "+e.message+"\n");return null;}
+}
+function b64Texto(t){return bytesToB64(new TextEncoder().encode(t));}
+function compSincronizar(nome,extras){
+  const arquivos=files.map(f=>({caminho:f.path,base64:bytesToB64(encodeFile(Object.assign({},f)))}))
+    .concat((extras||[]).map(e=>({caminho:e.path,base64:b64Texto(e.content)})));
+  return compEnviar(nome,arquivos);
+}
+
+/* ---------- projeto C# ---------- */
+function projectHasCsharp(){return files.some(f=>/\.(cs|csproj|sln)$/i.test(f.path));}
+function csprojs(){return files.filter(f=>/\.csproj$/i.test(f.path));}
+function ehProjetoDeTeste(f){return /Microsoft\.NET\.Test\.Sdk|<IsTestProject>\s*true/i.test(f.content||"");}
+function projetoChave(){
+  if(mode==="folder")return "pasta:"+folderName;
+  if(mode==="git"&&typeof gitState!=="undefined"&&gitState.repo)return "git:"+gitState.repo.full_name;
+  return "aparelho";
+}
+function nomeProjetoTrabalho(){
+  if(mode==="git"&&typeof gitState!=="undefined"&&gitState.repo)return gitState.repo.name;
+  return "projeto-do-aparelho";
+}
+function compProjCfg(){return compCfg.projetos[projetoChave()]||{};}
+function tfmDaMaquina(){
+  const m=comp.info&&comp.info.dotnet?parseInt(comp.info.dotnet,10):8;
+  return "net"+(m>=8?m:8)+".0";
+}
+function csprojConsole(tfm,comentario){
+  return ['<Project Sdk="Microsoft.NET.Sdk">',
+    comentario?"  <!-- "+comentario+" -->":null,
+    "  <PropertyGroup>","    <OutputType>Exe</OutputType>","    <TargetFramework>"+(tfm||tfmDaMaquina())+"</TargetFramework>",
+    "    <ImplicitUsings>enable</ImplicitUsings>","    <Nullable>enable</Nullable>",
+    "    <!-- roda também em quem tem um .NET mais novo -->","    <RollForward>LatestMajor</RollForward>","  </PropertyGroup>","</Project>"].filter(x=>x!==null).join("\n");
+}
+function aspasCmd(a){return a.length===0||/[\s"]/.test(a)?'"'+a.replace(/"/g,'\\"')+'"':a;}
+function textoComando(verbo,argumentos,argsPrograma){
+  const tudo=[verbo].concat(argumentos||[]);
+  if(argsPrograma&&argsPrograma.length)tudo.push("--",...argsPrograma);
+  return "dotnet "+tudo.map(aspasCmd).join(" ");
+}
+function linhasDe(t){return String(t||"").split("\n").map(l=>l.trim()).filter(Boolean);}
+function ambienteDe(t){
+  const amb={};
+  for(const l of linhasDe(t)){const i=l.indexOf("=");if(i>0)amb[l.slice(0,i).trim()]=l.slice(i+1).trim();}
+  return amb;
+}
+async function escolherProjeto(verbo){
+  let lista=csprojs();
+  if(verbo==="run")lista=lista.filter(f=>!ehProjetoDeTeste(f));
+  if(!lista.length)return csprojs().length?{soTestes:true}:{gerar:true};
+  if(lista.length===1)return {path:lista[0].path};
+  const cfg=compProjCfg();
+  if(cfg.projeto&&lista.some(f=>f.path===cfg.projeto))return {path:cfg.projeto};
+  const ok=await showModal({title:"Qual projeto executar?",okText:verbo==="run"?"Executar":"Compilar",body:
+    "<p>Este projeto tem mais de um <b>.csproj</b>. Escolha qual "+(verbo==="run"?"executar":"compilar")+" (fica lembrado; troque em <b>⚙ Configurar</b>):</p>"+
+    lista.map((f,i)=>'<label class="git-check" style="display:block;margin:6px 0"><input type="radio" name="compProj" value="'+i+'"'+(i===0?" checked":"")+"> "+esc(f.path)+"</label>").join("")});
+  if(!ok)return null;
+  const sel=document.querySelector('input[name="compProj"]:checked');
+  const path=lista[sel?parseInt(sel.value,10):0].path;
+  compCfg.projetos[projetoChave()]=Object.assign({},cfg,{projeto:path});saveCompCfg();
+  return {path};
+}
+async function criarArquivoNoProjeto(p,content){
+  if(fileByPath(p))return true;
+  if(mode==="folder"){
+    try{
+      const parts=p.split("/");let dir=folderDirHandle;
+      for(let i=0;i<parts.length-1;i++)dir=await dir.getDirectoryHandle(parts[i],{create:true});
+      const h=await dir.getFileHandle(parts[parts.length-1],{create:true});
+      fileHandles.set(p,h);
+    }catch(e){toast("Não consegui criar "+p+" na pasta.");return false;}
+  }
+  files.push({path:p,content});
+  renderTree();markDirty(p);
+  return true;
+}
+async function confirmarComando(raiz,texto){
+  const chave=raiz+"|"+texto;
+  if(compCfg.confirmados[chave])return true;
+  const ok=await showModal({title:"Executar este comando?",okText:"Executar",body:
+    "<p>O Companion vai rodar, no seu computador:</p>"+
+    '<pre style="white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px;font-size:12.5px">'+esc(texto)+"</pre>"+
+    "<p>na pasta <code>"+esc(raiz)+"</code>.</p>"+
+    "<p>Isso compila e executa o código deste projeto com o .NET da sua máquina, com as mesmas permissões que você tem. Só confirme se confia nesse código.</p>"+
+    '<label class="git-check"><input type="checkbox" id="compLembrarCmd" checked> Não perguntar de novo para este comando neste projeto</label>'});
+  if(!ok)return false;
+  const cb=$("#compLembrarCmd");
+  if(cb&&cb.checked){compCfg.confirmados[chave]=Date.now();saveCompCfg();}
+  return true;
+}
+
+/* ---------- executar ---------- */
+async function runDotnet(verbo="run"){
+  hideHome();
+  if(!projectHasCsharp()){toast("Este projeto não tem C# (.cs ou .csproj) para executar.");return null;}
+  if(comp.proc){abrirSaida();toast("Já tem um programa rodando. Toque em ■ Parar (Shift+F5) antes de executar de novo.");return null;}
+  if(comp.estado!=="pareado")await compPing();
+  if(comp.estado!=="pareado"){
+    abrirPainelDotnet();
+    toast(comp.estado==="ligado"?"Falta parear este navegador com o Companion (passo 6).":"O Companion não está ligado. Siga o passo a passo para rodar C#.");
+    return null;
+  }
+  const proj=await escolherProjeto(verbo);
+  if(!proj)return null;
+  if(proj.soTestes){toast("Aqui só há projetos de teste. Rodar testes chega no painel Testes; por enquanto use ⚙ Configurar ou dotnet test no terminal.");return null;}
+  let raiz,gerado=false;
+  if(mode==="folder"){
+    if(proj.gerar){
+      const ok=await showModal({title:"Criar o arquivo de projeto?",okText:"Criar Programa.csproj",body:
+        "<p>Esta pasta tem código C#, mas nenhum arquivo de projeto (<b>.csproj</b>), e o <code>dotnet</code> precisa de um para compilar.</p>"+
+        "<p>Posso criar <b>Programa.csproj</b> (programa de console, "+esc(tfmDaMaquina())+") na pasta. Ele usa todos os .cs da pasta.</p>"});
+      if(!ok)return null;
+      if(!await criarArquivoNoProjeto("Programa.csproj",csprojConsole(null,"criado pelo Nosso Code para executar o programa")))return null;
+      proj.path="Programa.csproj";
+    }
+    if(!await persist()){toast("⚠ Não consegui salvar tudo na pasta. Resolva antes de executar.");return null;}
+    raiz=await compRaizDaPasta();
+    if(!raiz){abrirPainelDotnet();toast("Falta mostrar ao Companion onde está a pasta “"+folderName+"” (passo 7).");return null;}
+  }else{
+    await persist();
+    const extras=[];
+    if(proj.gerar){extras.push({path:"Programa.csproj",content:csprojConsole(null,"temporário: criado pelo Nosso Code só para executar")});proj.path="Programa.csproj";gerado=true;}
+    abrirSaida();
+    raiz=await compSincronizar(nomeProjetoTrabalho(),extras);
+    if(!raiz)return null;
+  }
+  const cfg=compProjCfg();
+  const argumentos=verbo==="run"?["--project",proj.path]:[proj.path];
+  const argsPrograma=verbo==="run"?linhasDe(cfg.args):[];
+  const ambiente=verbo==="run"?ambienteDe(cfg.env):{};
+  if(!await confirmarComando(raiz,textoComando(verbo,argumentos,argsPrograma)))return null;
+  abrirSaida();
+  if(gerado)runLine("info","Este projeto não tem .csproj: usei um temporário de console (Programa.csproj, "+tfmDaMaquina()+"), só na pasta de trabalho do Companion.\n");
+  return compExecutar({verbo,argumentos,argsPrograma,ambiente,raiz});
+}
+function abrirSaida(){
+  $("#runPane").classList.add("open");
+  if(window.innerWidth<=760)setMobileView("editor");
+  if(editor)setTimeout(()=>editor.layout(),60);
+}
+function runLine(kind,text){
+  const log=$("#runLog");if(!log)return;
+  const perto=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+  const span=document.createElement("span");
+  if(kind&&kind!=="out")span.className=kind;
+  span.textContent=text;log.appendChild(span);
+  while(log.childNodes.length>5000)log.removeChild(log.firstChild);
+  if(perto)log.scrollTop=log.scrollHeight;
+  return span;
+}
+function setRunStatus(t){$("#runStatus").textContent=t?"· "+t:"";}
+function swaggerDoProjeto(){
+  const todos=csprojs().map(f=>f.content).join("\n");
+  if(/Swashbuckle|NSwag/i.test(todos))return {rotulo:"📘 Abrir Swagger",caminho:"/swagger"};
+  if(/Microsoft\.AspNetCore\.OpenApi/i.test(todos))return {rotulo:"📘 Abrir OpenAPI",caminho:"/openapi/v1.json"};
+  return null;
+}
+function mostrarBotoesApi(){
+  const api=$("#btnRunApi"),sw=$("#btnRunSwagger");
+  api.style.display=comp.apiUrl?"":"none";
+  const s=comp.apiUrl?swaggerDoProjeto():null;
+  sw.style.display=s?"":"none";
+  if(s)sw.textContent=s.rotulo;
+}
+/* "Now listening on: http://[::]:5000" → endereço que o navegador consegue abrir */
+function urlAbrivel(u){return u.replace("://[::]","://localhost").replace("://0.0.0.0","://localhost").replace("://+","://localhost").replace("://*","://localhost").replace(/\/$/,"");}
+const RE_MSBUILD=/^\s*(?:\d+>)?(.+?)\((\d+),(\d+)(?:,\d+,\d+)?\)\s*:\s*(error|warning)\s+([A-Za-z]+\d+)\s*:\s*(.*?)(?:\s+\[[^\]]*\])?\s*$/;
+function caminhoRelativo(raiz,abs){
+  const n=s=>String(s).replace(/\\/g,"/");
+  const r=n(raiz).replace(/\/$/,""),a=n(abs);
+  let rel=a.toLowerCase().startsWith(r.toLowerCase()+"/")?a.slice(r.length+1):a;
+  const f=files.find(x=>x.path.toLowerCase()===rel.toLowerCase());
+  return f?f.path:null;
+}
+function analisarLinha(linha){
+  const m=linha.match(RE_MSBUILD);
+  if(m&&comp.proc){
+    const path=caminhoRelativo(comp.proc.raiz,m[1]);
+    const d={path,arquivo:m[1],line:+m[2],column:+m[3],severity:m[4]==="error"?8:4,code:m[5],message:m[6]};
+    const key=[m[1],d.line,d.column,d.code,d.message].join("|");
+    if(!comp.proc.diagKeys.has(key)){comp.proc.diagKeys.add(key);comp.proc.diags.push(d);}
+    return;
+  }
+  const l=linha.match(/Now listening on:\s*(https?:\/\/\S+)/i);
+  if(l&&comp.proc&&!comp.apiUrl){
+    comp.apiUrl=urlAbrivel(l[1]);mostrarBotoesApi();
+    toast("🌐 Sua API está no ar em "+comp.apiUrl,"Abrir API",abrirApi);
+  }
+}
+function limparMarcasDotnet(){
+  if(!monacoReady||typeof monaco==="undefined")return;
+  for(const m of monaco.editor.getModels())monaco.editor.setModelMarkers(m,"dotnet",[]);
+}
+function aplicarDiagnosticos(diags){
+  comp.diags=diags;
+  if(!monacoReady||typeof monaco==="undefined")return;
+  const por=new Map();
+  for(const d of diags){if(!d.path)continue;if(!por.has(d.path))por.set(d.path,[]);por.get(d.path).push(d);}
+  for(const [p,lista] of por){
+    const f=fileByPath(p);const model=f&&ensureModel(f);if(!model)continue;
+    monaco.editor.setModelMarkers(model,"dotnet",lista.map(d=>({severity:d.severity,message:d.message,code:d.code,source:"dotnet build",
+      startLineNumber:d.line,startColumn:d.column,endLineNumber:d.line,endColumn:d.column+1})));
+  }
+}
+async function compExecutar({verbo="run",argumentos=[],argsPrograma=[],ambiente={},raiz,silencioso=false}={}){
+  if(comp.proc){toast("Já tem um programa rodando.");return null;}
+  abrirSaida();
+  const ctrl=new AbortController();
+  const proc={id:null,raiz,verbo,ctrl,parado:false,diags:[],diagKeys:new Set(),buf:{out:"",err:""},saida:"",inicio:Date.now()};
+  comp.proc=proc;comp.apiUrl=null;mostrarBotoesApi();
+  limparMarcasDotnet();
+  $("#btnRunStop").style.display="";$("#btnRunAgain").style.display="none";
+  $("#runInputRow").classList.toggle("show",verbo==="run");
+  setRunStatus("iniciando…");
+  runLine("info",(silencioso?"":"\n")+"▶ "+textoComando(verbo,argumentos,argsPrograma)+"   (em "+raiz+")\n");
+  let codigo=null,erro=null;
+  const tratar=ev=>{
+    if(ev.tipo==="inicio"){proc.id=ev.id;setRunStatus(verbo==="run"?"rodando…":"compilando…");if(verbo==="run")setTimeout(()=>{if(comp.proc===proc)$("#runInput").focus();},50);}
+    else if(ev.tipo==="saida"){
+      const fluxo=ev.fluxo==="err"?"err":"out";
+      runLine(fluxo==="err"?"err":"out",ev.texto);
+      proc.saida+=ev.texto;if(proc.saida.length>200000)proc.saida=proc.saida.slice(-100000);
+      proc.buf[fluxo]+=ev.texto;
+      const partes=proc.buf[fluxo].split(/\r?\n/);proc.buf[fluxo]=partes.pop();
+      partes.forEach(analisarLinha);
+    }
+    else if(ev.tipo==="fim")codigo=ev.codigo;
+  };
+  try{
+    const r=await compFetch("/executar",{method:"POST",timeout:0,signal:ctrl.signal,
+      body:{raiz,verbo,argumentos,argsPrograma,ambiente}});
+    if(!r.ok){
+      const j=await r.json().catch(()=>({}));
+      erro=j.erro||("HTTP "+r.status);
+      if(r.status===401){comp.token=null;saveCompToken();comp.estado="ligado";renderCompStatus();erro="este navegador não está mais pareado. Pareie de novo (passo 6).";}
+    }else{
+      const leitor=r.body.getReader(),dec=new TextDecoder();let resto="";
+      for(;;){
+        const {done,value}=await leitor.read();
+        if(done)break;
+        resto+=dec.decode(value,{stream:true});
+        let i;
+        while((i=resto.indexOf("\n"))>=0){
+          const linha=resto.slice(0,i);resto=resto.slice(i+1);
+          if(linha.trim())try{tratar(JSON.parse(linha));}catch(e){}
+        }
+      }
+    }
+  }catch(e){if(!proc.parado)erro=e&&e.name==="AbortError"?"conexão interrompida":"perdi a conexão com o Companion ("+((e&&e.message)||e)+")";}
+  ["out","err"].forEach(k=>{if(proc.buf[k])analisarLinha(proc.buf[k]);});
+  comp.proc=null;
+  $("#btnRunStop").style.display="none";$("#btnRunAgain").style.display="";
+  $("#runInputRow").classList.remove("show");
+  comp.apiUrl=null;mostrarBotoesApi();
+  aplicarDiagnosticos(proc.diags);
+  const segs=((Date.now()-proc.inicio)/1000).toFixed(1).replace(".",",");
+  const erros=proc.diags.filter(d=>d.severity===8);
+  if(erro){runLine("err","✗ "+erro+"\n");setRunStatus("não executou");}
+  else if(proc.parado){runLine("info","■ Parado por você ("+segs+" s).\n");setRunStatus("parado");}
+  else{
+    runLine("info",(codigo===0?"✓ Terminou":"✗ Terminou com código "+codigo)+" em "+segs+" s.\n");
+    setRunStatus(codigo===0?"terminou ✓":"terminou com erro");
+  }
+  if(proc.diags.length){
+    runLine("info",(erros.length?"Erros de compilação":"Avisos do compilador")+" (toque para ir à linha):\n");
+    for(const d of proc.diags){
+      const s=runLine("diag "+(d.severity===8?"err":"info"),(d.severity===8?"⛔ ":"⚠ ")+(d.path||d.arquivo)+":"+d.line+":"+d.column+" "+d.code+" · "+translateProblem(d.message).text+"\n");
+      if(d.path)s.addEventListener("click",()=>jumpTo(d.path,d.line));
+    }
+    if(erros.length&&!silencioso)toast("⛔ "+plural(erros.length,"erro","erros")+" de compilação. Toque para ver.","Ver problemas",()=>{showPanel("problems");setMobileView("problems");});
+  }
+  renderCompStatus();
+  return {codigo,erro,parado:proc.parado,saida:proc.saida,diags:proc.diags};
+}
+async function enviarEntrada(texto){
+  const p=comp.proc;
+  if(!p||!p.id){toast("Nenhum programa rodando para receber a resposta.");return false;}
+  runLine("you",texto+"\n");
+  try{
+    const r=await compFetch("/processos/"+encodeURIComponent(p.id)+"/entrada",{method:"POST",body:{texto:texto+"\n"}});
+    if(!r.ok){runLine("err","(o programa não aceitou a entrada)\n");return false;}
+    return true;
+  }catch(e){runLine("err","(não consegui enviar a entrada)\n");return false;}
+}
+async function pararDotnet(){
+  const p=comp.proc;
+  if(!p){toast("Nada rodando agora.");return;}
+  p.parado=true;setRunStatus("parando…");
+  try{if(p.id)await compFetch("/processos/"+encodeURIComponent(p.id)+"/parar",{method:"POST"});}catch(e){}
+  /* fechar a conexão também encerra o processo no Companion */
+  setTimeout(()=>{if(comp.proc===p)p.ctrl.abort();},3000);
+}
+function abrirApi(){if(comp.apiUrl)window.open(comp.apiUrl+"/","_blank","noopener");}
+function abrirSwagger(){const s=swaggerDoProjeto();if(comp.apiUrl&&s)window.open(comp.apiUrl+s.caminho,"_blank","noopener");}
+async function configurarExecucao(){
+  const cfg=compProjCfg();
+  const lista=csprojs().filter(f=>!ehProjetoDeTeste(f));
+  const ok=await showModal({title:"Configurar execução",okText:"Salvar",body:
+    "<p>Vale para este projeto (<b>"+esc(projetoChave())+"</b>), como um <code>launch.json</code> simples.</p>"+
+    (lista.length>1?"<p><b>Projeto a executar</b><br><select id='cfgProjeto' class='hbtn' style='width:100%'>"+lista.map(f=>"<option"+(f.path===cfg.projeto?" selected":"")+">"+esc(f.path)+"</option>").join("")+"</select></p>":"")+
+    "<p><b>Argumentos do programa</b> (um por linha; chegam no <code>args</code> do seu Main)</p>"+
+    "<textarea id='cfgArgs' rows='3' style='width:100%;font-family:ui-monospace,Consolas,monospace'>"+esc(cfg.args||"")+"</textarea>"+
+    "<p><b>Variáveis de ambiente</b> (NOME=valor, uma por linha; ex.: <code>ASPNETCORE_ENVIRONMENT=Development</code>)</p>"+
+    "<textarea id='cfgEnv' rows='3' style='width:100%;font-family:ui-monospace,Consolas,monospace'>"+esc(cfg.env||"")+"</textarea>"});
+  if(!ok)return false;
+  const novo={args:$("#cfgArgs").value,env:$("#cfgEnv").value};
+  const sel=$("#cfgProjeto");if(sel)novo.projeto=sel.value;else if(cfg.projeto)novo.projeto=cfg.projeto;
+  compCfg.projetos[projetoChave()]=novo;saveCompCfg();
+  toast("Configuração de execução salva.");
+  return true;
+}
+function setRunConfig(c){compCfg.projetos[projetoChave()]=Object.assign({},compProjCfg(),c);saveCompCfg();}
+
+/* ---------- teste final do assistente ---------- */
+async function runOlaMundo(){
+  if(comp.estado!=="pareado"){toast("Pareie este navegador primeiro (passo 6).");return false;}
+  if(comp.proc){toast("Já tem um programa rodando.");return false;}
+  comp.testeMsg="Rodando o teste…";renderDotnet();
+  abrirSaida();
+  const raiz=await compEnviar("teste-ola-mundo",[
+    {caminho:"Program.cs",base64:b64Texto('Console.WriteLine("Olá, mundo! O .NET da sua máquina respondeu ✓");\nConsole.WriteLine($".NET {Environment.Version} em {Environment.OSVersion}");\n')},
+    {caminho:"OlaMundo.csproj",base64:b64Texto(csprojConsole(null,"teste do assistente do Nosso Code"))}]);
+  if(!raiz){comp.testeMsg="Não consegui preparar o teste.";renderDotnet();return false;}
+  const r=await compExecutar({verbo:"run",argumentos:["--project","OlaMundo.csproj"],raiz});
+  const ok=!!r&&r.codigo===0&&/Olá, mundo!/.test(r.saida);
+  compCfg.testeOk=ok;saveCompCfg();
+  comp.testeMsg=ok?"":"O teste não terminou bem"+(r&&r.erro?": "+r.erro:"")+". Veja a Saída do .NET logo abaixo.";
+  if(ok)toast("✓ Tudo pronto! Abra um projeto C# e toque em ▶ Executar (F5).");
+  renderDotnet();
+  return ok;
+}
+
+/* ---------- painel .NET: passo a passo ---------- */
+function abrirPainelDotnet(){
+  hideHome();showPanel("dotnet");setMobileView("dotnet");
+  renderDotnet();
+  if(comp.permissao!=="prompt"||comp.buscaManual)compPing().then(renderDotnet);
+  else lerPermissao().then(()=>{if(comp.permissao!=="prompt")compPing().then(renderDotnet);else renderDotnet();});
+}
+function painelDotnetVisivel(){const p=$("#panel-dotnet");return !!p&&p.classList.contains("active")&&p.offsetParent!==null;}
+function cmdHtml(c){return '<div class="wiz-cmd"><code>'+esc(c)+'</code><button class="tool-btn" data-copiar="'+esc(c)+'">Copiar</button></div>';}
+function passoHtml(n,titulo,estado,html){
+  return '<div class="wiz-step'+(estado==="ok"?" ok":estado==="bad"?" bad":"")+'" data-passo="'+n+'"><h3><span class="n">'+n+"</span>"+titulo+"</h3>"+html+"</div>";
+}
+function renderDotnet(){
+  const body=$("#dotnetBody");if(!body)return;
+  const ap=compAparelho(),i=comp.info;
+  const ligado=comp.estado==="ligado"||comp.estado==="pareado",pareado=comp.estado==="pareado";
+  const dotnetMaj=i&&i.dotnet?parseInt(i.dotnet,10):0;
+  const antigo=ligado&&i&&versaoMenor(i.versao,COMPANION_VERSAO_MIN);
+  const protoErrado=ligado&&i&&i.protocolo!==COMPANION_PROTOCOLO;
+  let h='<div class="plug-card"><h3>Rodar C# com o .NET da sua máquina</h3><p>Uma página da internet não executa programas. O <b>Nosso Code Companion</b> é um programinha que você instala uma vez: ele roda o <code>dotnet</code> por aqui, só no seu computador (127.0.0.1), com a sua confirmação. Seu código não sai da máquina.</p></div>';
+
+  /* 1. aparelho */
+  h+=passoHtml(1,"Conferir o aparelho",ap.ok?"ok":"bad",
+    ap.ok?"<p>"+esc(ap.so)+" com "+esc(ap.navegador)+": dá para usar.</p>":
+    ap.mobile||!ap.pc?"<p>Você está em <b>"+esc(ap.so)+"</b>. Rodar C# precisa de um <b>PC</b> (Windows, Mac ou Linux) com o .NET instalado. No celular e no tablet não funciona: aqui dá para escrever e organizar o código, e rodar depois no PC.</p>":
+    "<p>Você está no <b>"+esc(ap.navegador)+"</b>. Por enquanto o Companion funciona no <b>Chrome</b> e no <b>Edge</b>, que deixam um site falar com um programa da própria máquina (com a sua permissão). Abra o Nosso Code no Chrome ou no Edge deste PC.</p>");
+
+  /* 2. .NET */
+  let p2,e2="";
+  if(pareado&&i.dotnet){
+    if(dotnetMaj>=8){e2="ok";p2="<p>Encontrei o <b>.NET "+esc(i.dotnet)+"</b> nesta máquina.</p>";}
+    else{e2="bad";p2="<p>O .NET desta máquina é o <b>"+esc(i.dotnet)+"</b>, antigo demais. Instale o <b>.NET 8 ou mais novo</b> (pode ficar junto do antigo): <a href='https://dotnet.microsoft.com/pt-br/download' target='_blank' rel='noopener'>baixar o .NET no site oficial</a>.</p>";}
+  }else if(pareado){e2="bad";p2="<p>O Companion está ligado, mas não achou o comando <code>dotnet</code>. Instale o .NET SDK (<a href='https://dotnet.microsoft.com/pt-br/download' target='_blank' rel='noopener'>site oficial</a>), feche e abra o Companion de novo.</p>";}
+  else p2="<p>Abra o terminal ("+comoAbrirTerminal(ap.so)+") e rode:</p>"+cmdHtml("dotnet --version")+
+    "<p>Se aparecer <b>8.0</b> ou maior, está certo. Se der “não reconhecido” ou “not found”, instale o <b>.NET SDK</b>: <a href='https://dotnet.microsoft.com/pt-br/download' target='_blank' rel='noopener'>baixar o .NET no site oficial</a>. Depois de parear, este passo se confere sozinho.</p>";
+  h+=passoHtml(2,".NET instalado",e2,p2);
+
+  /* 3. instalar */
+  let p3,e3="";
+  if(ligado&&!antigo&&!protoErrado){e3="ok";p3="<p>Companion <b>"+esc(i.versao)+"</b> instalado.</p>";}
+  else{
+    const instalar=COMPANION_NUGET_PUBLICADO?cmdHtml("dotnet tool install -g nosso-code-companion"):
+      "<p>O pacote ainda não está no <b>NuGet</b> (a loja de pacotes do .NET). Por enquanto, instale a partir do código-fonte, com três comandos (precisa do <b>git</b>; sem git, baixe o ZIP em <a href='"+COMPANION_REPO+"' target='_blank' rel='noopener'>"+esc(COMPANION_REPO.replace("https://",""))+"</a> e pule o primeiro):</p>"+
+      cmdHtml("git clone "+COMPANION_REPO+".git")+cmdHtml("dotnet pack nosso-code/companion/NossoCode.Companion -c Release")+
+      cmdHtml("dotnet tool install -g nosso-code-companion --add-source nosso-code/companion/pacote");
+    if(antigo||protoErrado){e3="bad";p3="<p>Seu Companion é o <b>"+esc(i.versao)+"</b>, desatualizado (este Nosso Code precisa do "+COMPANION_VERSAO_MIN+" ou mais novo). Feche o Companion e atualize:</p>"+
+      (COMPANION_NUGET_PUBLICADO?cmdHtml("dotnet tool update -g nosso-code-companion"):cmdHtml("git -C nosso-code pull")+cmdHtml("dotnet pack nosso-code/companion/NossoCode.Companion -c Release")+cmdHtml("dotnet tool update -g nosso-code-companion --add-source nosso-code/companion/pacote"));}
+    else p3="<p>No terminal ("+comoAbrirTerminal(ap.so)+"):</p>"+instalar+"<p>Se depois o terminal não achar o comando <code>nosso-code-companion</code>, feche e abra o terminal de novo.</p>";
+  }
+  h+=passoHtml(3,"Instalar o Companion (uma vez)",e3,p3);
+
+  /* 4. ligar */
+  const st=comp.buscando?"Procurando…":ligado?"✓ Encontrei o Companion "+esc(i.versao)+" na porta "+compCfg.porta+".":
+    comp.ultimaBusca?"Ainda não encontrei o Companion na porta "+compCfg.porta+".":"";
+  h+=passoHtml(4,"Ligar o Companion",ligado?"ok":"",
+    "<p>No terminal, rode e <b>deixe a janela aberta</b> enquanto usa o Nosso Code:</p>"+cmdHtml("nosso-code-companion")+
+    (st?"<p><b>"+st+"</b></p>":"")+
+    '<div class="wiz-row"><button class="tool-btn" id="compProcurar">🔎 Procurar o Companion</button>'+
+    '<label style="font-size:12.5px;color:var(--muted)">Porta <input id="compPorta" type="number" min="1024" max="65535" value="'+compCfg.porta+'" style="width:86px" class="hbtn"></label></div>'+
+    "<p style='margin-top:8px'>Quer que ele abra sozinho quando ligar o computador?</p>"+cmdHtml("nosso-code-companion iniciar-com-o-computador ligar"));
+
+  /* 5. permissão */
+  let p5,e5="";
+  if(comp.permissao==="local"){e5="ok";p5="<p>O Nosso Code foi aberto da própria máquina: não precisa de permissão.</p>";}
+  else if(comp.permissao==="granted"||(ligado&&comp.permissao!=="denied")){e5="ok";p5="<p>Permissão concedida: o "+esc(ap.navegador)+" deixa o Nosso Code falar com o Companion.</p>";}
+  else if(comp.permissao==="denied"){e5="bad";p5="<p>A permissão foi <b>negada</b>, então o navegador bloqueia a conversa com o Companion. Para liberar: clique no ícone à esquerda do endereço (cadeado ou ajustes) → <b>Configurações do site</b> → <b>Rede local</b> (ou “Acesso à rede local”) → <b>Permitir</b>. Depois recarregue esta página.</p>";}
+  else p5="<p>Ao tocar em <b>Procurar o Companion</b>, o "+esc(ap.navegador)+" vai perguntar se este site pode <b>acessar aparelhos e apps da sua rede local</b>. Toque em <b>Permitir</b>: é só para falar com o Companion no seu próprio computador (127.0.0.1). Nada sai da máquina.</p>"+
+    '<div class="wiz-row"><button class="tool-btn" id="compProcurar2">🔎 Procurar o Companion</button></div>';
+  h+=passoHtml(5,"Permissão do navegador",e5,p5);
+
+  /* 6. parear */
+  let p6;
+  if(pareado)p6="<p>Este navegador está pareado"+(comp.lembrar?" e lembrado neste aparelho":" até fechar o navegador")+".</p>"+'<div class="wiz-row"><button class="tool-btn" id="compDesconectar">Desconectar este navegador</button></div>';
+  else if(comp.pareamento)p6='<p>Código de conferência:</p><div class="wiz-code" id="compCodigo">'+esc(comp.pareamento.codigo)+"</div>"+
+    "<p>No terminal do Companion apareceu <b>“Permitir o Nosso Code neste navegador? (s/n)”</b> com este mesmo código. Se for igual, digite <b>s</b> e Enter. Se for diferente, digite <b>n</b>.</p><p>Esperando a resposta…</p>"+
+    '<div class="wiz-row"><button class="tool-btn" id="compCancelarPar">Cancelar</button></div>';
+  else if(ligado)p6="<p>O pareamento é feito uma vez por navegador: o Companion só obedece a quem você aprovou no terminal.</p>"+
+    '<label class="git-check"><input type="checkbox" id="compLembrar"'+(comp.lembrar?" checked":"")+"> Lembrar neste aparelho (sem marcar, vale até fechar o navegador)</label>"+
+    '<div class="wiz-row"><button class="tool-btn" id="compParear">🔗 Parear este navegador</button></div>';
+  else p6="<p>Primeiro ligue o Companion (passo 4).</p>";
+  h+=passoHtml(6,"Parear",pareado?"ok":"",p6);
+
+  /* 7. pasta */
+  let p7,e7="";
+  if(mode==="folder"){
+    const okPasta=comp.pastaRaiz&&comp.pastaNome===folderName;
+    e7=okPasta?"ok":"";
+    p7="<p>Você abriu a pasta <b>“"+esc(folderName)+"”</b>. O navegador não conta onde ela fica no disco, então o Companion precisa que você mostre a mesma pasta a ele (uma vez).</p>"+
+      (okPasta?"<p>✓ Mesma pasta: <code>"+esc(comp.pastaRaiz)+"</code></p>":"")+
+      (comp.pastaMsg?"<p>"+esc(comp.pastaMsg)+"</p>":"")+
+      (pareado?'<div class="wiz-row"><button class="tool-btn" id="compConferir">Conferir a pasta</button><button class="tool-btn" id="compEscolher">📁 Escolher a pasta no Companion</button></div>':"<p>Pareie primeiro (passo 6).</p>");
+  }else{
+    e7=pareado?"ok":"";
+    p7="<p>O projeto está guardado <b>neste aparelho</b>. Antes de executar, o Nosso Code salva e copia os arquivos para a pasta de trabalho do Companion"+(i&&i.pastaDeTrabalho?" (<code>"+esc(i.pastaDeTrabalho)+"</code>)":"")+". Não precisa escolher nada.</p>"+
+      "<p>Prefere trabalhar direto numa pasta do PC? Use <b>📁 Abrir pasta</b> e depois volte aqui.</p>";
+  }
+  h+=passoHtml(7,"Pasta do projeto",e7,p7);
+
+  /* 8. teste final */
+  h+=passoHtml(8,"Teste final: “Olá, mundo”",compCfg.testeOk&&pareado?"ok":"",
+    (compCfg.testeOk&&pareado?'<p><b>✓ Tudo pronto!</b> Abra um projeto C# e toque em <b>▶ Executar</b> (F5). <b>■ Parar</b> é Shift+F5. Modelos prontos: “Console C# (executável)” e “API REST C# (Minimal API)”.</p>':
+      "<p>Roda um programa de uma linha com o seu .NET, para confirmar que tudo está ligado.</p>")+
+    (comp.testeMsg?"<p>"+esc(comp.testeMsg)+"</p>":"")+
+    '<div class="wiz-row"><button class="tool-btn" id="compTeste"'+(pareado?"":" disabled")+'>▶ Rodar o “Olá, mundo”</button></div>');
+
+  /* diagnóstico */
+  if(comp.estado==="desligado"&&comp.ultimaBusca){
+    h+='<div class="wiz-step bad" id="compDiagnostico"><h3>Não encontrei o Companion: o que conferir</h3><ul>'+
+      "<li>A janela do Companion está aberta? Rode <code>nosso-code-companion</code> no terminal.</li>"+
+      "<li>O terminal disse <b>“A porta "+compCfg.porta+" já está em uso”</b>? Rode <code>nosso-code-companion --porta "+(compCfg.porta+1)+"</code> e troque a porta no passo 4 para "+(compCfg.porta+1)+".</li>"+
+      (comp.permissao==="denied"?"<li>A permissão de rede local está negada: veja o passo 5 para liberar.</li>":"")+
+      "<li>Acabou de instalar e o terminal não acha o comando? Feche e abra o terminal.</li>"+
+      "<li>Antivírus ou extensão bloqueando? Libere o endereço 127.0.0.1.</li>"+
+      (comp.erro?"<li>Detalhe técnico: "+esc(comp.erro)+"</li>":"")+"</ul></div>";
+  }
+  body.innerHTML=h;
+  body.querySelectorAll("[data-copiar]").forEach(b=>b.addEventListener("click",()=>{
+    const t=b.dataset.copiar;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado: "+t),()=>toast("Não consegui copiar; selecione e copie à mão."));
+  }));
+  const on=(id,fn)=>{const el=body.querySelector("#"+id);if(el)el.addEventListener("click",fn);};
+  on("compProcurar",procurarCompanion);on("compProcurar2",procurarCompanion);
+  on("compParear",compParear);on("compCancelarPar",cancelarPareamento);on("compDesconectar",compDesconectar);
+  on("compConferir",()=>compConferirPasta(false));on("compEscolher",()=>compConferirPasta(true));
+  on("compTeste",runOlaMundo);
+  const porta=body.querySelector("#compPorta");
+  if(porta)porta.addEventListener("change",()=>{if(setCompPorta(porta.value))procurarCompanion();});
+}
+function renderCompStatus(){
+  const temCs=projectHasCsharp();
+  const b=$("#statusCompanion");
+  if(b){
+    b.style.display=temCs||comp.token?"inline-block":"none";
+    b.textContent=comp.estado==="pareado"?"⚙ Companion: conectado":comp.estado==="ligado"?"⚙ Companion: ligado, falta parear":"⚙ Companion: desligado · Como ligar";
+  }
+  const run=$("#btnRunTop");if(run)run.style.display=temCs?"":"none";
+  const dica=comp.estado==="pareado"?"Companion conectado ✓ — num projeto C#, toque em ▶ Executar (F5).":null;
+  const hh=$("#homeCsharpHint"),mh=$("#moreCsharpHint");
+  if(hh)hh.textContent=dica||"Console, API e testes com o .NET do seu PC. Precisa instalar o Companion uma vez: toque para o passo a passo.";
+  if(mh)mh.textContent=dica||"Precisa instalar o Companion uma vez (PC com Chrome/Edge) — passo a passo";
+  if(painelDotnetVisivel())renderDotnet();
+}
+/* procura automática a cada 2 s enquanto o painel está aberto. Com a
+   permissão ainda "a perguntar", só depois que a pessoa tocar em Procurar,
+   para o pedido do navegador não aparecer de surpresa. */
+setInterval(()=>{
+  renderCompStatusLeve();
+  if(!painelDotnetVisivel()||comp.buscando||comp.pareamento)return;
+  if(comp.permissao==="prompt"&&!comp.buscaManual)return;
+  const intervalo=comp.estado==="pareado"?10000:2000;
+  if(Date.now()-comp.ultimaBusca>=intervalo)compPing().then(renderDotnet);
+},1000);
+let compTinhaCs=null;
+function renderCompStatusLeve(){const t=projectHasCsharp();if(t!==compTinhaCs){compTinhaCs=t;renderCompStatus();}}
+
+/* ---------- modelos de projeto C# executáveis ---------- */
+TEMPLATES.push(
+ {id:"csconsole",name:"🟣 Console C# (executável)",desc:"Programa de console com .csproj: ▶ Executar (F5) roda com o .NET da sua máquina e você responde ao ReadLine.",files:()=>[
+   {path:"Program.cs",content:[
+     "// Programa de console: toque em ▶ Executar (F5).",
+     "// A saída aparece em \"Saída do .NET\"; responda ao ReadLine na caixa de baixo.",
+     'Console.Write("Qual é o seu nome? ");',
+     "var nome = Console.ReadLine();",
+     'Console.WriteLine($"Olá, {nome}! Bem-vindo ao C# no Nosso Code.");',
+     "",
+     "var numeros = new List<int> { 3, 1, 4, 1, 5, 9 };",
+     'Console.WriteLine($"Soma: {numeros.Sum()} · Maior: {numeros.Max()}");'].join("\n")},
+   {path:"MeuPrograma.csproj",content:csprojConsole(tfmDaMaquina())},
+   {path:"README.md",content:"# Console C#\n\n- **▶ Executar** (F5): compila e roda com o .NET da sua máquina, pelo Companion.\n- **■ Parar**: Shift+F5.\n- Erros de compilação aparecem em **Problemas**; toque para ir à linha.\n- Argumentos e variáveis de ambiente: **⚙ Configurar** na Saída do .NET.\n"}]},
+ {id:"csapi",name:"🌐 API REST C# (Minimal API)",desc:"API ASP.NET mínima com rotas de tarefas: ▶ Executar e depois Abrir API.",files:()=>[
+   {path:"Program.cs",content:[
+     "// API REST mínima (Minimal API): toque em ▶ Executar (F5) e depois em \"Abrir API\".",
+     "var builder = WebApplication.CreateBuilder(args);",
+     "var app = builder.Build();",
+     "",
+     "var tarefas = new List<Tarefa>",
+     "{",
+     '    new(1, "Estudar C#", false),',
+     '    new(2, "Testar a API no Nosso Code", false),',
+     "};",
+     "",
+     'app.MapGet("/", () => "API do Nosso Code no ar ✓ Experimente /tarefas");',
+     'app.MapGet("/tarefas", () => tarefas);',
+     'app.MapGet("/tarefas/{id:int}", (int id) =>',
+     "    tarefas.FirstOrDefault(t => t.Id == id) is { } t ? Results.Ok(t) : Results.NotFound());",
+     'app.MapPost("/tarefas", (Tarefa nova) =>',
+     "{",
+     "    tarefas.Add(nova);",
+     '    return Results.Created($"/tarefas/{nova.Id}", nova);',
+     "});",
+     "",
+     "app.Run();",
+     "",
+     "record Tarefa(int Id, string Titulo, bool Feita);"].join("\n")},
+   {path:"MinhaApi.csproj",content:['<Project Sdk="Microsoft.NET.Sdk.Web">',"  <PropertyGroup>","    <TargetFramework>"+tfmDaMaquina()+"</TargetFramework>",
+     "    <ImplicitUsings>enable</ImplicitUsings>","    <Nullable>enable</Nullable>","    <RollForward>LatestMajor</RollForward>","  </PropertyGroup>","</Project>"].join("\n")},
+   {path:"README.md",content:"# API REST C#\n\n- **▶ Executar** (F5): sobe a API com o .NET da sua máquina, pelo Companion.\n- Quando aparecer `Now listening on: http://localhost:5000`, toque em **🌐 Abrir API**.\n- Rotas: `GET /`, `GET /tarefas`, `GET /tarefas/1`, `POST /tarefas`.\n- Porta diferente? Em **⚙ Configurar**, variável `ASPNETCORE_URLS=http://localhost:5080`.\n- **■ Parar**: Shift+F5.\n"}]}
+);
+
+/* ---------- botões ---------- */
+$("#btnRunTop").addEventListener("click",()=>runDotnet("run"));
+$("#btnRunAgain").addEventListener("click",()=>runDotnet("run"));
+$("#btnRunStop").addEventListener("click",pararDotnet);
+$("#btnRunClear").addEventListener("click",()=>{$("#runLog").innerHTML="";});
+$("#btnRunClose").addEventListener("click",()=>{$("#runPane").classList.remove("open");if(editor)setTimeout(()=>editor.layout(),60);});
+$("#btnRunConfig").addEventListener("click",configurarExecucao);
+$("#btnRunApi").addEventListener("click",abrirApi);
+$("#btnRunSwagger").addEventListener("click",abrirSwagger);
+$("#runInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const v=e.target.value;e.target.value="";enviarEntrada(v);}});
+$("#btnRunSend").addEventListener("click",()=>{const i=$("#runInput");const v=i.value;i.value="";enviarEntrada(v);i.focus();});
+$("#statusCompanion").addEventListener("click",abrirPainelDotnet);
+/* já pareado antes: confere em silêncio se o Companion está ligado (a permissão já foi dada) */
+if(comp.token)setTimeout(()=>compPing(),1500);
+renderCompStatus();
+</script>
+<script>
 /* ---------- celular: modo teclado (auditoria UX) ---------- */
 (function initKeyboardMode(){
   let maxH=window.innerHeight;
@@ -4142,8 +4936,11 @@ window.__nossoCode={
   refreshPluginEffects,renderPlugins,get splitOpen(){return $("#splitWrap").classList.contains("open");},
   get backups(){return projectBackups();},get trash(){return trashItems();},
   restoreBackup,restoreBackupById,restoreTrash,backupProject,replaceAllInFiles,countOccurrences,
-  buildPreview,isCsharpOnlyProject,showCsharpSoon,companionPingTest,decodeBytes,encodeFile,persist,saveNow,storeGet:k=>lsGet(k),storeSet,storeReady:()=>!!idb,
+  buildPreview,isCsharpOnlyProject,companionPingTest,decodeBytes,encodeFile,persist,saveNow,storeGet:k=>lsGet(k),storeSet,storeReady:()=>!!idb,
   get dirty(){return [...dirty];},
+  get comp(){return comp;},get compCfg(){return compCfg;},compPing,compParear,procurarCompanion,setCompPorta,compAparelho,
+  runDotnet,pararDotnet,enviarEntrada,compExecutar,compConferirPasta,configurarExecucao,setRunConfig,runOlaMundo,
+  abrirPainelDotnet,renderDotnet,textoComando,RE_MSBUILD,projectHasCsharp,TEMPLATES,useTemplate,
   translateProblem,setSimpleMode,get uiState(){return uiState;},validPath,renderSafetyBox,
   contentOf:p=>{const f=fileByPath(p);return f?f.content:null;},
   get git(){return {connected:!!gitState.user,login:gitState.user?gitState.user.login:null,

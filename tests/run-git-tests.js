@@ -212,7 +212,8 @@ async function interceptServiceWorkerCdn(browser) {
   await page.setViewport({ width: 1280, height: 850 });
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
   await waitMonaco();
-  check('versão visível v0.3', await page.evaluate(() => document.querySelector('.badge').textContent.includes('v0.3')));
+  const VERSAO_CURTA = 'v' + require('../version.json').version.split('.').slice(0, 2).join('.');
+  check('versão visível (version.json)', await page.evaluate(v => document.querySelector('.badge').textContent.includes(v), VERSAO_CURTA));
   await page.click('#homeGit'); await sleep(600);
   check('painel Git abre pela tela inicial', await page.evaluate(() => document.querySelector('#panel-git').classList.contains('active')));
   check('instruções de token em português', (await gitText()).includes('fine-grained'));

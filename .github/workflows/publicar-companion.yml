@@ -1,0 +1,38 @@
+name: Publicar o Companion no NuGet
+
+# Publica o nosso-code-companion no nuget.org por "Trusted Publishing":
+# sem chave guardada. O nuget.org confia neste arquivo (política
+# "nosso-code-companion-push", dono EderSsilva) e entrega uma chave
+# temporária a cada execução.
+#
+# Só roda quando alguém aperta "Run workflow" na aba Actions: publicar é
+# público e permanente (versão publicada não se apaga, só se esconde).
+# Antes de publicar uma versão nova, suba <Version> no
+# companion/NossoCode.Companion/NossoCode.Companion.csproj.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # necessário para o login sem chave no nuget.org
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      # só publica se os testes do Companion passarem
+      - run: dotnet test companion/NossoCode.Companion.Tests
+      - run: dotnet pack companion/NossoCode.Companion -c Release -o pacote-nuget
+      - name: Entrar no nuget.org (chave temporária)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: EderSsilva
+      - name: Publicar
+        run: dotnet nuget push "pacote-nuget/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json

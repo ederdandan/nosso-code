@@ -15,10 +15,12 @@ a fonte da verdade entre as conversas.
 - **Nosso Code** é um editor de código no navegador (PWA), feito com o Monaco
   (o motor do VS Code). App principal: `nosso-code-simulador.html`, arquivo
   único. Publicado em `ederdandan.github.io/nosso-code`.
-- **Versão atual: v0.3.4** (Fase 1: prova de conceito da conexão com `127.0.0.1`). O projeto do usuário
-  fica no IndexedDB e o modo pasta usa a File System Access API.
+- **Versão atual: v0.4.0** (Fases 2, 3 e 4: Companion, passo a passo e
+  ▶ Executar). O projeto do usuário fica no IndexedDB e o modo pasta usa a
+  File System Access API.
 - **Hoje o app executa:** HTML, CSS e JS, na prévia (iframe isolado) com
-  console. **C#, Python e o resto:** só edição, com autocomplete leve.
+  console; **C#** (console e API ASP.NET) pelo Companion, com o .NET da
+  máquina. **Python e o resto:** só edição, com autocomplete leve.
 - **Objetivo destas fases:** rodar C# com o **.NET SDK da máquina** da
   pessoa (console, API REST, testes, classlib/solution/referências) por meio
   do **Nosso Code Companion**. É um programinha local, opcional, que escuta
@@ -94,6 +96,90 @@ a fonte da verdade entre as conversas.
     o Nosso Code pelo Companion"; ou o Companion abre o navegador já nesse
     endereço e pareado. Custo: outra origem = outro armazenamento (IndexedDB
     e tokens não são os mesmos do github.io).
+
+- 18/12/2026 (Fases 2 a 4, v0.4.0):
+  - **Companion** = `companion/NossoCode.Companion` (dotnet tool
+    `nosso-code-companion`, versão 0.1.0, protocolo 1, `net8.0` com
+    `RollForward=LatestMajor`; SDK mínimo **.NET 8**). Projeto Web SDK com
+    `IsPackable=true` (o Web SDK desliga o empacotamento por padrão).
+    `dotnet pack` gera `companion/pacote/nosso-code-companion.0.1.0.nupkg`
+    (fora do Git). Instalação testada com `--add-source`.
+  - **Publicação no nuget.org sem chave guardada ("Trusted Publishing"):**
+    política `nosso-code-companion-push` criada pelo dono (dono `EderSsilva`,
+    repositório `ederdandan/nosso-code`, arquivo `publicar-companion.yml`, sem
+    environment, escopo Push). O workflow
+    `.github/workflows/publicar-companion.yml` só roda à mão (Actions → Run
+    workflow), testa, empacota e publica com chave temporária
+    (`NuGet/login@v1`). Versão nova = subir `<Version>` no `.csproj` antes.
+  - **Ainda não publicado no nuget.org** (falta rodar o workflow).
+    Constante `COMPANION_NUGET_PUBLICADO=false` no app: enquanto for false, o
+    passo 3 ensina `git clone` + `dotnet pack` + `dotnet tool install -g
+    nosso-code-companion --add-source nosso-code/companion/pacote`. Ao
+    publicar, trocar para true.
+  - **Canal de mensagens = fetch com resposta em fluxo (NDJSON) + POST**, não
+    WebSocket: o caminho do `fetch` para 127.0.0.1 é o que a Fase 1 provou com
+    a permissão de rede local, e o `fetch` manda o token no cabeçalho
+    `Authorization` (WebSocket e EventSource não mandam cabeçalho). Eventos:
+    `inicio`, `saida` (`out`/`err`, em pedaços, não por linha, para o
+    "Digite:" aparecer antes do ReadLine), `fim`. Entrada e parar:
+    `POST /processos/{id}/entrada|parar`. Fechar a conexão (aba fechada,
+    recarregar) mata o processo e os filhos.
+  - **Pareamento:** `POST /parear` → código `000-000` no terminal e no site;
+    a pessoa responde `s`/`n` no terminal; `GET /parear/{id}` entrega o token
+    **uma vez** e só para a mesma origem. Um pedido por vez (o segundo leva
+    409), válido por 3 minutos. Companion guarda só o SHA-256 do token
+    (`%LOCALAPPDATA%\NossoCode\companion.json`), compara em tempo constante e
+    relê o arquivo quando ele muda, então `revoke` vale sem reiniciar.
+    No site: token na sessão por padrão, "lembrar neste aparelho" opcional
+    (mesma regra do token do GitHub). Sem token, `/ping` só diz app, versão,
+    protocolo e `pareado:false`.
+  - **Proteções extras:** checagem do cabeçalho `Host` (só `127.0.0.1:porta`
+    e `localhost:porta`, contra DNS rebinding); CORS como na Fase 1; corpo até
+    100 MB.
+  - **Pasta autorizada:** `POST /pasta/escolher` abre o seletor nativo
+    (Windows: `FolderBrowserDialog` via PowerShell; Mac: `osascript`; Linux:
+    `zenity`/`kdialog`), ou `--pasta` no terminal. Modo pasta: o site salva
+    tudo (`persist()`) e `POST /pasta/conferir` acha, entre as autorizadas (e
+    subpastas com o mesmo nome, até 3 níveis), a que tem ≥ 90% dos mesmos
+    arquivos. Modo aparelho/Git: `POST /projetos/sincronizar` copia para
+    `projetos/<nome>`, regrava só o que mudou e apaga só o que ele mesmo tinha
+    copiado (`bin/` e `obj/` ficam).
+  - **Lista de comandos:** só `dotnet build|run|test|new|sln|add`, opções de
+    uma tabela por verbo, caminhos sempre dentro da raiz, sem `@arquivo`,
+    sem `-p:`/`/p:`, `dotnet new` só com modelos conhecidos, argumentos do app
+    só depois de `--` no `run`. Variáveis de ambiente que carregam código
+    (`DOTNET_STARTUP_HOOKS`, `MSBUILD*`, `CORECLR_*`, `PATH`...) são recusadas.
+    Sem shell (`ArgumentList`).
+  - **Confirmação do comando exato fica no site**, na primeira vez de cada
+    comando por pasta ("não perguntar de novo" marcado por padrão), porque o
+    Companion pode estar minimizado ou iniciado com o computador. O terminal
+    mostra cada comando executado e o `companion.log` registra tudo,
+    inclusive as recusas.
+  - **Iniciar com o computador:** `nosso-code-companion
+    iniciar-com-o-computador ligar|desligar` (Windows: `.cmd` na pasta
+    Inicializar, abre minimizado; Mac: LaunchAgent; Linux: autostart).
+  - **Passo a passo** = painel lateral **⚙ .NET** (`#panel-dotnet`), que
+    substitui o card "em construção". Procura sozinho a cada 2 s com o painel
+    aberto; com a permissão `loopback-network` ainda em `prompt`, só procura
+    depois que a pessoa toca em **Procurar o Companion** (o passo 5 explica o
+    pedido do navegador antes). Status na barra: "Companion: conectado /
+    ligado, falta parear / desligado · Como ligar".
+  - **▶ Executar:** sem `.csproj` no modo aparelho, usa um `Programa.csproj`
+    temporário só na pasta de trabalho; no modo pasta, oferece criar um. TFM
+    dos `.csproj` criados = major do `dotnet --version` da máquina (mínimo
+    `net8.0`), com `RollForward=LatestMajor`. Mais de um `.csproj`: pergunta e
+    lembra (projetos de teste ficam fora do Executar). Erros do MSBuild
+    (`arquivo(l,c): error CSxxxx: msg`) viram marcadores do Monaco com origem
+    `dotnet build`, sem repetidos; Problemas mostra "Erro de compilação
+    CSxxxx:" + a mensagem (traduzida quando vem em inglês; num SDK em pt-BR o
+    compilador já responde em português). "Abrir Swagger" só aparece se o
+    projeto usa Swashbuckle/NSwag ("Abrir OpenAPI" com
+    Microsoft.AspNetCore.OpenApi): nada de botão que dá 404.
+  - Testes: `companion/NossoCode.Companion.Tests` (xUnit, 89),
+    `tests/run-companion-tests.js` (82, de ponta a ponta com o Companion de
+    verdade) e `tests/run-painel-dotnet-tests.js` (44, painel sem Companion;
+    substitui `run-v033-tests.js`). CI: job `companion` com `dotnet test` e
+    `dotnet pack`.
 
 ---
 
@@ -191,7 +277,9 @@ caminho de conexão funciona. Registrar em **Decisões tomadas**.
 
 ## Fase 2: Companion base (sem executar nada ainda)
 
-Status: [ ]
+Status: [x] (v0.4.0). Instala com um comando a partir do pacote local
+(`--add-source`); falta rodar o workflow de publicação no nuget.org (veja
+Decisões).
 
 **Objetivo:** o programa local seguro, instalável e pareável.
 
@@ -234,7 +322,15 @@ recusa fora da pasta. Nenhum comando arbitrário passa.
 
 ## Fase 3: assistente passo a passo no site
 
-Status: [ ]
+Status: [~] feito e testado no automático (v0.4.0). Falta o teste manual no
+PC do dono, partindo do zero, no site publicado:
+1. Instalar pelo passo 3 (do código-fonte, enquanto não está no NuGet).
+2. Ligar, ver o pedido de permissão do navegador (anotar o texto exato).
+3. Parear conferindo o código, rodar o "Olá, mundo".
+4. Abrir uma pasta do PC e escolher a mesma pasta pelo Companion (seletor
+   nativo: conferir se ele aparece na frente do navegador).
+5. Testar `iniciar-com-o-computador ligar`, reiniciar e ver se conecta.
+Isso também fecha o teste manual da Fase 1.
 
 **Objetivo:** levar a pessoa do zero até "✓ Tudo pronto" sem ler
 documentação. Substitui o card da Fase 0.
@@ -267,7 +363,9 @@ PC do dono, partindo do zero.
 
 ## Fase 4: executar (console e API)
 
-Status: [ ]
+Status: [x] (v0.4.0, provado em `tests/run-companion-tests.js`: console com
+ReadLine, Minimal API com Abrir API, Parar derruba processo e filhos, erro
+clicável em Problemas).
 
 Entregas:
 - Botão **▶ Executar** (e F5/Ctrl+F5) para projeto/arquivo C#. Escolhe o
