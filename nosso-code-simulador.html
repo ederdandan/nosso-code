@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark-studio">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nosso Code — o código é nosso</title>
+<meta name="description" content="Nosso Code: editor de código no navegador, com pasta local, modelos e autocomplete. Simulador v0.1.">
+<script>try{var _t=localStorage.getItem("nosso-code-theme");if(_t&&/^[a-z-]+$/.test(_t))document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
+<style>
+:root,[data-theme="dark-studio"]{--bg:#0b0f19;--panel:#131926;--panel2:#1b2333;--input:#0e131f;--border:#263147;--text:#f1f5f9;--muted:#9fb0c3;--accent:#6366f1;--accent2:#4f46e5;--soft:rgba(99,102,241,.18);--danger:#fb7185;--ok:#34d399;--on-accent:#fff;--shadow:0 24px 60px rgba(0,0,0,.55)}
+[data-theme="light-paper"]{--bg:#eef2f7;--panel:#fff;--panel2:#f1f5f9;--input:#e2e8f0;--border:#cbd5e1;--text:#0f172a;--muted:#52657c;--accent:#2563eb;--accent2:#1d4ed8;--soft:rgba(37,99,235,.12);--danger:#e11d48;--ok:#059669;--on-accent:#fff;--shadow:0 20px 50px rgba(15,23,42,.18)}
+[data-theme="midnight-indigo"]{--bg:#09061a;--panel:#120d2e;--panel2:#1b1442;--input:#0d0924;--border:#2d2266;--text:#ede9fe;--muted:#b7a6f5;--accent:#8b5cf6;--accent2:#7c3aed;--soft:rgba(139,92,246,.22);--danger:#fb7185;--ok:#34d399;--on-accent:#fff;--shadow:0 24px 60px rgba(0,0,0,.65)}
+[data-theme="emerald-pro"]{--bg:#061412;--panel:#0b221e;--panel2:#11302a;--input:#071916;--border:#1c473f;--text:#ecfdf5;--muted:#8fd8bd;--accent:#10b981;--accent2:#059669;--soft:rgba(16,185,129,.2);--danger:#fb7185;--ok:#34d399;--on-accent:#022c22;--shadow:0 24px 60px rgba(0,0,0,.6)}
+[data-theme="solar-warm"]{--bg:#1c120d;--panel:#281a13;--panel2:#36231a;--input:#1e130e;--border:#4f3427;--text:#fff7ed;--muted:#f3b98a;--accent:#f97316;--accent2:#ea580c;--soft:rgba(249,115,22,.2);--danger:#fb7185;--ok:#34d399;--on-accent:#2c1202;--shadow:0 24px 60px rgba(0,0,0,.6)}
+[data-theme="oceano"]{--bg:#041e2e;--panel:#082f45;--panel2:#0c405c;--input:#062638;--border:#155e7d;--text:#ecfeff;--muted:#9fd8e8;--accent:#38bdf8;--accent2:#0ea5e9;--soft:rgba(56,189,248,.18);--danger:#fda4af;--ok:#5eead4;--on-accent:#03222f;--shadow:0 24px 60px rgba(0,0,0,.6)}
+[data-theme="grafite"]{--bg:#17181c;--panel:#202228;--panel2:#2a2d36;--input:#1b1d23;--border:#3d414d;--text:#f4f4f5;--muted:#b6bac4;--accent:#fbbf24;--accent2:#f59e0b;--soft:rgba(251,191,36,.16);--danger:#fb7185;--ok:#34d399;--on-accent:#2a1a02;--shadow:0 24px 60px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+/* ===== topo ===== */
+header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--border);min-height:52px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;min-width:0}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+.logo h1{font-size:17px;line-height:1.1;white-space:nowrap}
+.logo small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.badge{font-size:11px;background:var(--soft);color:var(--accent);border:1px solid var(--border);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.spacer{flex:1}
+.hbtn{min-height:38px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.hbtn:hover{border-color:var(--accent)}
+.hbtn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+select.hbtn{appearance:none}
+#saveStatus{font-size:12px;color:var(--ok);white-space:nowrap}
+/* ===== layout ===== */
+#main{flex:1;display:flex;min-height:0;position:relative}
+#rail{width:52px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:4px;flex:none}
+#rail button{width:44px;height:44px;border-radius:11px;font-size:19px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+#rail button.active{background:var(--soft);color:var(--accent)}
+#rail button:hover{color:var(--text)}
+#sidebar{width:264px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0;flex:none}
+.side-panel{display:none;flex-direction:column;min-height:0;flex:1}
+.side-panel.active{display:flex}
+.side-head{padding:12px 12px 8px;display:flex;align-items:center;gap:6px}
+.side-head h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);flex:1}
+.side-tools{display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap}
+.tool-btn{min-height:36px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);font-size:12.5px}
+.tool-btn:hover{border-color:var(--accent)}
+.tool-btn:disabled{opacity:.45;cursor:not-allowed}
+#wsName{padding:0 12px 8px;font-size:12.5px;color:var(--muted);word-break:break-all}
+#tree{overflow:auto;flex:1;padding:2px 6px 16px}
+.tree-row{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:6px 8px;border-radius:8px;font-size:13.5px;min-height:34px;color:var(--text)}
+.tree-row:hover{background:var(--panel2)}
+.tree-row.active{background:var(--soft)}
+.tree-row .fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree-row .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;visibility:hidden}
+.tree-row.dirty .dot{visibility:visible}
+.ext{font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);flex:none;text-transform:uppercase}
+.folder-row{color:var(--muted);font-weight:600}
+.empty-note{padding:14px;color:var(--muted);font-size:13px;line-height:1.5}
+/* busca */
+#searchInput{margin:0 12px 10px;min-height:42px;border-radius:9px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:8px 11px;font-size:14px;width:calc(100% - 24px)}
+#searchResults{overflow:auto;flex:1;padding:0 6px 16px}
+.search-hit{display:block;width:100%;text-align:left;padding:8px;border-radius:8px;font-size:12.5px}
+.search-hit:hover{background:var(--panel2)}
+.search-hit b{color:var(--accent);font-weight:600}
+.search-hit span{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:ui-monospace,Consolas,monospace;font-size:12px;margin-top:2px}
+/* modelos */
+.tpl-list{overflow:auto;flex:1;padding:0 12px 16px;display:flex;flex-direction:column;gap:9px}
+.tpl-card{border:1px solid var(--border);background:var(--panel2);border-radius:12px;padding:12px;text-align:left;width:100%}
+.tpl-card:hover{border-color:var(--accent)}
+.tpl-card h3{font-size:14.5px;margin-bottom:3px}
+.tpl-card p{font-size:12.5px;color:var(--muted);line-height:1.45}
+.tpl-card .files{font-size:11px;color:var(--accent);margin-top:6px;font-family:ui-monospace,Consolas,monospace}
+.my-tpl{display:flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--panel2);border-radius:12px;padding:10px 12px}
+.my-tpl .info{flex:1;min-width:0}
+.my-tpl h3{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.my-tpl p{font-size:11.5px;color:var(--muted)}
+.icon-btn{min-width:38px;min-height:38px;border-radius:8px;border:1px solid var(--border);background:var(--panel);font-size:14px;padding:4px 9px}
+.icon-btn:hover{border-color:var(--accent)}
+/* mais */
+.more-list{overflow:auto;flex:1;padding:0 12px 16px;display:flex;flex-direction:column;gap:8px}
+.more-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--border);background:var(--panel2);border-radius:12px;padding:12px;font-size:14px;min-height:48px}
+.more-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.more-item .grow{flex:1}
+/* ===== editor ===== */
+#center{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+#tabs{display:flex;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--border);scrollbar-width:thin;flex:none}
+.tab{display:flex;align-items:center;gap:7px;padding:9px 8px 9px 13px;font-size:13px;color:var(--muted);border-right:1px solid var(--border);white-space:nowrap;min-height:40px}
+.tab.active{background:var(--bg);color:var(--text);box-shadow:inset 0 2px 0 var(--accent)}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);visibility:hidden}
+.tab.dirty .dot{visibility:visible}
+.tab .close{width:26px;height:26px;border-radius:6px;color:var(--muted);font-size:14px}
+.tab .close:hover{background:var(--panel2);color:var(--text)}
+#editorWrap{flex:1;min-height:0;position:relative}
+#editor{position:absolute;inset:0}
+#editorFallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+#editorFallback .box{max-width:440px;border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:26px}
+#editorFallback h2{font-size:18px;margin-bottom:10px}
+#editorFallback p{color:var(--muted);line-height:1.6;font-size:14px;margin-bottom:16px}
+/* console */
+#consolePane{display:none;flex-direction:column;height:190px;border-top:1px solid var(--border);background:var(--panel);flex:none}
+#consolePane.open{display:flex}
+.pane-head{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--border);font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.pane-head .grow{flex:1}
+#consoleLog{overflow:auto;flex:1;padding:8px 12px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.65}
+#consoleLog .log{color:var(--text)}#consoleLog .warn{color:#fbbf24}#consoleLog .error{color:var(--danger)}#consoleLog .info{color:var(--muted)}
+/* prévia */
+#previewPane{display:none;width:44%;min-width:300px;border-left:1px solid var(--border);background:var(--panel);flex-direction:column;flex:none}
+#previewPane.open{display:flex}
+#previewFrame{flex:1;border:none;background:#fff;width:100%}
+/* status */
+#statusbar{display:flex;align-items:center;gap:14px;padding:4px 12px;background:var(--panel);border-top:1px solid var(--border);font-size:12px;color:var(--muted);min-height:30px;flex-wrap:wrap}
+#statusbar .ok{color:var(--ok)}
+/* barra celular */
+#mobileNav{display:none}
+/* ===== tela inicial ===== */
+#home{position:absolute;inset:0;background:var(--bg);z-index:30;overflow:auto;padding:28px 18px 40px}
+#home.hidden{display:none}
+.home-inner{max-width:760px;margin:0 auto}
+.home-hero{text-align:center;margin:18px 0 26px}
+.home-hero .logo-mark{width:64px;height:64px;font-size:26px;border-radius:18px;margin:0 auto 14px}
+.home-hero h2{font-size:30px}
+.home-hero p{color:var(--muted);margin-top:6px;font-size:15px}
+.home-hero .q{font-size:19px;color:var(--text);margin-top:22px;font-weight:600}
+.home-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.home-card{border:1px solid var(--border);background:var(--panel);border-radius:16px;padding:20px 17px;text-align:left;min-height:132px}
+.home-card:hover{border-color:var(--accent)}
+.home-card .ico{font-size:27px;display:block;margin-bottom:10px}
+.home-card h3{font-size:16.5px;margin-bottom:5px}
+.home-card p{font-size:13px;color:var(--muted);line-height:1.5}
+.home-note{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.65;text-align:center}
+.home-note button{color:var(--accent);text-decoration:underline;font-size:12.5px;min-height:32px}
+/* modal + toast */
+#modalBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+#modalBackdrop.open{display:flex}
+#modal{background:var(--panel);border:1px solid var(--border);border-radius:16px;max-width:520px;width:100%;padding:22px;box-shadow:var(--shadow);max-height:88vh;overflow:auto}
+#modal h2{font-size:18px;margin-bottom:10px}
+#modal .body{font-size:14px;color:var(--muted);line-height:1.65}
+#modal .body b{color:var(--text)}
+#modal .body ul{margin:8px 0 8px 18px}
+#modalInput{width:100%;min-height:46px;margin-top:14px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:10px 12px;font-size:15px;display:none}
+.modal-btns{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:78px;background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:11px 16px;border-radius:12px;font-size:13.5px;z-index:70;opacity:0;pointer-events:none;transition:.25s;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;max-width:92vw}
+#toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#toast button{color:var(--accent);font-weight:700;min-height:34px;padding:0 6px}
+/* ===== celular ===== */
+@media (max-width:760px){
+  header{gap:7px;padding:6px 9px}
+  .logo small{display:none}
+  .logo h1{font-size:15.5px}
+  #btnFolderTop,#btnHelpTop{display:none}
+  #rail{display:none}
+  #sidebar{display:none;width:100%;border-right:none}
+  #center{display:none}
+  #previewPane{display:none;width:100%;min-width:0;border-left:none}
+  body[data-view="files"] #sidebar,body[data-view="templates"] #sidebar,body[data-view="more"] #sidebar,body[data-view="search"] #sidebar{display:flex}
+  body[data-view="editor"] #center{display:flex}
+  body[data-view="preview"] #previewPane{display:flex}
+  .tree-row{min-height:46px;font-size:14.5px}
+  .tool-btn{min-height:44px}
+  #mobileNav{display:flex;background:var(--panel);border-top:1px solid var(--border);flex:none;padding-bottom:env(safe-area-inset-bottom)}
+  #mobileNav button{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted)}
+  #mobileNav button .ico{font-size:20px}
+  #mobileNav button.active{color:var(--accent)}
+  #statusbar{gap:9px;font-size:11.5px}
+  #consolePane{height:170px}
+  .home-hero h2{font-size:25px}
+  #home{padding:16px 14px 28px}
+  .home-hero{margin:6px 0 18px}
+  .home-hero .logo-mark{width:52px;height:52px;font-size:21px}
+  .home-card{min-height:0;padding:16px}
+}
+</style>
+</head>
+<body data-view="editor">
+<header>
+  <div class="logo">
+    <div class="logo-mark">&lt;/&gt;</div>
+    <h1>Nosso Code<small>o código é nosso</small></h1>
+  </div>
+  <span class="badge">v0.1 · simulador</span>
+  <span id="saveStatus" aria-live="polite"></span>
+  <div class="spacer"></div>
+  <button class="hbtn" id="btnHome" title="Tela inicial">⌂ Início</button>
+  <button class="hbtn" id="btnFolderTop">📁 Abrir pasta</button>
+  <button class="hbtn primary" id="btnPreviewTop">▶ Prévia</button>
+  <select class="hbtn" id="themeSelect" aria-label="Tema"></select>
+  <button class="hbtn" id="btnHelpTop" title="Ajuda">? Ajuda</button>
+</header>
+
+<div id="main">
+  <nav id="rail" aria-label="Seções">
+    <button data-panel="files" class="active" title="Arquivos">🗂</button>
+    <button data-panel="search" title="Buscar em todos os arquivos">🔎</button>
+    <button data-panel="templates" title="Modelos de projeto">🧩</button>
+    <button id="railPreview" title="Prévia ao vivo">▶</button>
+    <button id="railConsole" title="Console da prévia">⌨</button>
+    <div class="spacer"></div>
+    <button id="railHelp" title="Como faço para…?">?</button>
+  </nav>
+
+  <aside id="sidebar">
+    <section class="side-panel active" id="panel-files">
+      <div class="side-head"><h2>Arquivos</h2></div>
+      <div id="wsName"></div>
+      <div class="side-tools">
+        <button class="tool-btn" id="btnNewFile">＋ Novo arquivo</button>
+        <button class="tool-btn" id="btnRename">✏️ Renomear</button>
+        <button class="tool-btn" id="btnDelete">🗑 Excluir</button>
+        <button class="tool-btn" id="btnOpenFolder2">📁 Abrir pasta do PC</button>
+      </div>
+      <div id="tree" role="tree"></div>
+    </section>
+
+    <section class="side-panel" id="panel-search">
+      <div class="side-head"><h2>Buscar nos arquivos</h2></div>
+      <input id="searchInput" type="search" placeholder="Texto para procurar…" aria-label="Texto para procurar">
+      <div id="searchResults"><p class="empty-note">Digite e aperte Enter. Toque num resultado para abrir o arquivo na linha certa.</p></div>
+    </section>
+
+    <section class="side-panel" id="panel-templates">
+      <div class="side-head"><h2>Modelos de projeto</h2></div>
+      <div class="tpl-list" id="tplList"></div>
+    </section>
+
+    <section class="side-panel" id="panel-more">
+      <div class="side-head"><h2>Mais</h2></div>
+      <div class="more-list">
+        <button class="more-item" id="moreFolder"><span>📁</span><span class="grow">Abrir pasta do PC<small id="folderHint"></small></span></button>
+        <button class="more-item" id="moreSearch"><span>🔎</span><span class="grow">Buscar nos arquivos<small>Procurar texto em todo o projeto</small></span></button>
+        <button class="more-item" id="moreConsole"><span>⌨</span><span class="grow">Console da prévia<small>Ver console.log e erros</small></span></button>
+        <button class="more-item" id="moreSaveTpl"><span>⭐</span><span class="grow">Salvar como meu modelo<small>Guardar o projeto atual para reusar</small></span></button>
+        <button class="more-item" id="moreHelp"><span>?</span><span class="grow">Como faço para…?<small>Ajuda rápida e limites do simulador</small></span></button>
+        <button class="more-item" id="moreHome"><span>⌂</span><span class="grow">Tela inicial<small>Voltar para “O que você quer fazer?”</small></span></button>
+      </div>
+    </section>
+  </aside>
+
+  <div id="center">
+    <div id="tabs" role="tablist"></div>
+    <div id="editorWrap">
+      <div id="editor"></div>
+      <div id="editorFallback">
+        <div class="box">
+          <h2>O editor não carregou 😕</h2>
+          <p id="fallbackMsg">Neste simulador, o motor do editor (Monaco, o mesmo do VS Code) vem da internet. Verifique sua conexão e tente de novo. Na versão final ele vai embutido no aparelho e funciona offline.</p>
+          <button class="hbtn primary" onclick="location.reload()">Tentar de novo</button>
+        </div>
+      </div>
+    </div>
+    <div id="consolePane">
+      <div class="pane-head"><span>Console da prévia</span><span class="grow"></span>
+        <button class="tool-btn" id="btnClearConsole">Limpar</button>
+        <button class="tool-btn" id="btnCloseConsole">Fechar</button>
+      </div>
+      <div id="consoleLog"><div class="info">Abra a Prévia para rodar o site; os console.log aparecem aqui.</div></div>
+    </div>
+  </div>
+
+  <div id="previewPane">
+    <div class="pane-head"><span>Prévia ao vivo</span><span class="grow"></span>
+      <button class="tool-btn" id="btnRefreshPreview">↻ Atualizar</button>
+      <button class="tool-btn" id="btnClosePreview">Fechar</button>
+    </div>
+    <iframe id="previewFrame" title="Prévia do site" sandbox="allow-scripts allow-modals"></iframe>
+  </div>
+
+  <div id="home">
+    <div class="home-inner">
+      <div class="home-hero">
+        <div class="logo-mark">&lt;/&gt;</div>
+        <h2>Nosso Code</h2>
+        <p>o código é nosso · v0.1 simulador</p>
+        <p class="q">O que você quer fazer?</p>
+      </div>
+      <div class="home-cards">
+        <button class="home-card" id="homeFolder">
+          <span class="ico">📁</span><h3>Abrir pasta do PC</h3>
+          <p id="homeFolderHint">Trabalhar nos arquivos reais de uma pasta do seu computador, salvando nela.</p>
+        </button>
+        <button class="home-card" id="homeTemplates">
+          <span class="ico">🧩</span><h3>Começar de um modelo</h3>
+          <p>Site, PWA, jogo no canvas ou console C# prontos para você mexer.</p>
+        </button>
+        <button class="home-card" id="homeContinue">
+          <span class="ico">▶</span><h3 id="homeContinueTitle">Continuar de onde parei</h3>
+          <p id="homeContinueHint">Seu projeto guardado neste aparelho, do jeitinho que você deixou.</p>
+        </button>
+      </div>
+      <p class="home-note">Simulador para validar: o motor do editor (Monaco, o mesmo do VS Code) carrega da internet nesta versão; na versão final ele vai embutido e offline. Nada sai do seu aparelho.<br>
+      <button id="homeHelp">Como funciona? Limites do simulador</button></p>
+    </div>
+  </div>
+</div>
+
+<div id="statusbar">
+  <span id="statusMode">📱 Workspace neste aparelho</span>
+  <span id="statusFile"></span>
+  <span id="statusLang"></span>
+  <span id="statusPos"></span>
+  <span class="spacer"></span>
+  <span id="statusSaved" class="ok"></span>
+</div>
+
+<nav id="mobileNav" aria-label="Navegação">
+  <button data-view="files"><span class="ico">🗂</span>Arquivos</button>
+  <button data-view="editor" class="active"><span class="ico">✏️</span>Editor</button>
+  <button data-view="preview"><span class="ico">▶</span>Prévia</button>
+  <button data-view="templates"><span class="ico">🧩</span>Modelos</button>
+  <button data-view="more"><span class="ico">☰</span>Mais</button>
+</nav>
+
+<div id="modalBackdrop">
+  <div id="modal" role="dialog" aria-modal="true">
+    <h2 id="modalTitle"></h2>
+    <div class="body" id="modalBody"></div>
+    <input id="modalInput" type="text">
+    <div class="modal-btns">
+      <button class="hbtn" id="modalCancel">Cancelar</button>
+      <button class="hbtn primary" id="modalOk">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script>
+"use strict";
+/* ================= Nosso Code v0.1 (simulador) =================
+   Casca própria + Monaco (motor do VS Code) via CDN neste simulador.
+   Na versão PWA o Monaco será embutido e offline. */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1";
+function folderSupported(){return typeof window.showDirectoryPicker==="function";}
+
+const THEMES=[
+ {id:"dark-studio",name:"Dark Studio",monaco:"nc-dark-studio",base:"vs-dark",bg:"#0b0f19",fg:"#f1f5f9",accent:"#6366f1"},
+ {id:"light-paper",name:"Light Paper",monaco:"nc-light-paper",base:"vs",bg:"#ffffff",fg:"#0f172a",accent:"#2563eb"},
+ {id:"midnight-indigo",name:"Midnight Indigo",monaco:"nc-midnight",base:"vs-dark",bg:"#0d0924",fg:"#ede9fe",accent:"#8b5cf6"},
+ {id:"emerald-pro",name:"Emerald Pro",monaco:"nc-emerald",base:"vs-dark",bg:"#071916",fg:"#ecfdf5",accent:"#10b981"},
+ {id:"solar-warm",name:"Solar Warm",monaco:"nc-solar",base:"vs-dark",bg:"#1e130e",fg:"#fff7ed",accent:"#f97316"},
+ {id:"oceano",name:"Oceano",monaco:"nc-oceano",base:"vs-dark",bg:"#062638",fg:"#ecfeff",accent:"#38bdf8"},
+ {id:"grafite",name:"Grafite",monaco:"nc-grafite",base:"vs-dark",bg:"#1b1d23",fg:"#f4f4f5",accent:"#fbbf24"}
+];
+function currentTheme(){const id=document.documentElement.getAttribute("data-theme");return THEMES.find(t=>t.id===id)||THEMES[0];}
+
+/* ---------- workspace de exemplo ---------- */
+function exampleFiles(){return [
+ {path:"index.html",content:[
+  "<!DOCTYPE html>",
+  '<html lang="pt-BR">',
+  "<head>",
+  '  <meta charset="UTF-8">',
+  '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+  "  <title>Meu site no Nosso Code</title>",
+  '  <link rel="stylesheet" href="style.css">',
+  "</head>",
+  "<body>",
+  "  <main>",
+  "    <h1>Olá, Nosso Code! 👋</h1>",
+  "    <p>Edite este texto, o style.css e o app.js, depois toque em <b>Prévia</b>.</p>",
+  '    <button id="btn">Clique aqui</button>',
+  '    <p id="saida"></p>',
+  "  </main>",
+  '  <script src="app.js"><\/script>',
+  "</body>",
+  "</html>"].join("\n")},
+ {path:"style.css",content:[
+  "body { font-family: system-ui, sans-serif; background: #0b0f19; color: #f1f5f9;",
+  "  display: grid; place-items: center; min-height: 100vh; margin: 0; }",
+  "main { text-align: center; padding: 24px; }",
+  "h1 { color: #818cf8; }",
+  "button { background: #6366f1; color: #fff; border: none; border-radius: 10px;",
+  "  padding: 12px 22px; font-size: 16px; cursor: pointer; }",
+  "button:hover { background: #4f46e5; }"].join("\n")},
+ {path:"app.js",content:[
+  "// Experimente: digite  document.  e veja o autocomplete de verdade.",
+  'const btn = document.querySelector("#btn");',
+  'const saida = document.querySelector("#saida");',
+  "let cliques = 0;",
+  "",
+  'console.log("app.js carregou ✓");',
+  "",
+  'btn.addEventListener("click", () => {',
+  "  cliques++;",
+  '  saida.textContent = "Você clicou " + cliques + " vez(es) 🎉";',
+  '  console.log("cliques:", cliques);',
+  "});"].join("\n")},
+ {path:"Program.cs",content:[
+  "// C# com autocomplete leve: digite  Console.  e veja WriteLine.",
+  "// Também funcionam os atalhos: cw, prop, foreach, try…",
+  "using System;",
+  "using System.Collections.Generic;",
+  "",
+  "var pessoa = new Pessoa(\"Eder\", 39);",
+  "pessoa.Apresentar();",
+  "",
+  "var numeros = new List<int> { 3, 1, 4, 1, 5 };",
+  "Console.WriteLine($\"Soma: {numeros.Count} itens\");",
+  "",
+  "class Pessoa",
+  "{",
+  "    public string Nome { get; set; }",
+  "    public int Idade { get; set; }",
+  "",
+  "    public Pessoa(string nome, int idade)",
+  "    {",
+  "        Nome = nome;",
+  "        Idade = idade;",
+  "    }",
+  "",
+  "    public void Apresentar()",
+  "    {",
+  "        Console.WriteLine($\"Olá, eu sou {Nome} e tenho {Idade} anos.\");",
+  "    }",
+  "}"].join("\n")},
+ {path:"dados.json",content:JSON.stringify({nome:"Nosso Code",versao:"0.1",simulador:true,linguagens:["JavaScript","HTML","CSS","C#","Python"],salvaNoAparelho:true},null,2)},
+ {path:"README.md",content:[
+  "# Nosso Code — o código é nosso",
+  "",
+  "Simulador v0.1 para validar a ideia: editor de código no navegador,",
+  "com o motor do VS Code (Monaco) e a casca da família Nosso PDF / Nossa Arte.",
+  "",
+  "## Experimente",
+  "- Em `app.js`, digite `document.` e veja o IntelliSense de verdade.",
+  "- Em `Program.cs`, digite `Console.` (autocomplete C# leve).",
+  "- Toque em **Prévia** para rodar o site e ver o console.",
+  "- No PC com Chrome/Edge, **Abrir pasta** edita os arquivos reais da pasta.",
+  "",
+  "## Limites honestos do simulador",
+  "- O Monaco carrega da internet (CDN); na versão final vai embutido e offline.",
+  "- Pasta local só no Chrome/Edge do PC (limite do navegador).",
+  "- Terminal real não existe no navegador — rodar `dotnet`/`npm` é no PC.",
+  "- C# e Python têm autocomplete leve (palavras-chave, APIs comuns e símbolos do seu código)."].join("\n")}
+];}
+
+/* ---------- modelos de projeto ---------- */
+const TEMPLATES=[
+ {id:"site",name:"🌐 Site simples",desc:"Página com HTML, CSS e JavaScript, pronta para a Prévia.",files:()=>[
+   {path:"index.html",content:["<!DOCTYPE html>",'<html lang="pt-BR">',"<head>",'  <meta charset="UTF-8">','  <meta name="viewport" content="width=device-width, initial-scale=1">',"  <title>Meu site</title>",'  <link rel="stylesheet" href="style.css">',"</head>","<body>","  <h1>Meu site</h1>","  <p>Comece por aqui.</p>",'  <script src="app.js"><\/script>',"</body>","</html>"].join("\n")},
+   {path:"style.css",content:"body{font-family:system-ui,sans-serif;margin:40px;line-height:1.6}\nh1{color:#4f46e5}"},
+   {path:"app.js",content:'console.log("site no ar ✓");'}]},
+ {id:"pwa",name:"📱 PWA instalável",desc:"App web instalável e offline: manifesto + service worker.",files:()=>[
+   {path:"index.html",content:["<!DOCTYPE html>",'<html lang="pt-BR">',"<head>",'  <meta charset="UTF-8">','  <meta name="viewport" content="width=device-width, initial-scale=1">',"  <title>Meu PWA</title>",'  <link rel="manifest" href="manifest.json">','  <link rel="stylesheet" href="style.css">',"</head>","<body>","  <h1>Meu PWA 📱</h1>","  <p>Instale pelo menu do navegador e use offline.</p>",'  <script src="app.js"><\/script>',"</body>","</html>"].join("\n")},
+   {path:"style.css",content:"body{font-family:system-ui,sans-serif;margin:40px;text-align:center}"},
+   {path:"app.js",content:['if ("serviceWorker" in navigator) {','  navigator.serviceWorker.register("sw.js");',"  console.log(\"service worker registrado ✓\");","}"].join("\n")},
+   {path:"manifest.json",content:JSON.stringify({name:"Meu PWA",short_name:"MeuPWA",start_url:".",display:"standalone",background_color:"#0b0f19",theme_color:"#6366f1",icons:[]},null,2)},
+   {path:"sw.js",content:['const CACHE = "meu-pwa-v1";','const ARQUIVOS = ["./", "index.html", "style.css", "app.js"];','self.addEventListener("install", e => {','  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)));',"});",'self.addEventListener("fetch", e => {','  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));',"});"].join("\n")},
+   {path:"README.md",content:"# Meu PWA\n\nPublique a pasta (ex.: GitHub Pages) e instale pelo navegador do celular."}]},
+ {id:"jogo",name:"🎮 Jogo no canvas",desc:"Joguinho de pegar o alvo com o toque/clique, para mexer e aprender.",files:()=>[
+   {path:"index.html",content:["<!DOCTYPE html>",'<html lang="pt-BR">',"<head>",'  <meta charset="UTF-8">','  <meta name="viewport" content="width=device-width, initial-scale=1">',"  <title>Pega o alvo</title>",'  <link rel="stylesheet" href="style.css">',"</head>","<body>","  <h1>🎯 Pega o alvo</h1>",'  <p>Pontos: <b id="pontos">0</b></p>','  <canvas id="jogo" width="360" height="360"></canvas>', '  <script src="jogo.js"><\/script>',"</body>","</html>"].join("\n")},
+   {path:"style.css",content:"body{font-family:system-ui,sans-serif;text-align:center;background:#0b0f19;color:#f1f5f9}\ncanvas{background:#131926;border:2px solid #263147;border-radius:14px;touch-action:manipulation}"},
+   {path:"jogo.js",content:[
+     'const cv = document.querySelector("#jogo");',
+     'const ctx = cv.getContext("2d");',
+     'const placar = document.querySelector("#pontos");',
+     "let pontos = 0, alvo = { x: 180, y: 180, r: 26 };",
+     "",
+     "function desenhar() {",
+     "  ctx.clearRect(0, 0, cv.width, cv.height);",
+     '  ctx.fillStyle = "#fb7185";',
+     "  ctx.beginPath(); ctx.arc(alvo.x, alvo.y, alvo.r, 0, Math.PI * 2); ctx.fill();",
+     '  ctx.fillStyle = "#fff";',
+     "  ctx.beginPath(); ctx.arc(alvo.x, alvo.y, alvo.r / 2, 0, Math.PI * 2); ctx.fill();",
+     "}",
+     'cv.addEventListener("pointerdown", e => {',
+     "  const r = cv.getBoundingClientRect();",
+     "  const x = e.clientX - r.left, y = e.clientY - r.top;",
+     "  if (Math.hypot(x - alvo.x, y - alvo.y) <= alvo.r) {",
+     "    pontos++; placar.textContent = pontos;",
+     '    console.log("ponto!", pontos);',
+     "    alvo.x = 30 + Math.random() * 300;",
+     "    alvo.y = 30 + Math.random() * 300;",
+     "    desenhar();",
+     "  }",
+     "});",
+     "desenhar();"].join("\n")}]},
+ {id:"csharp",name:"🟣 Console C#",desc:"Programa C# de console com classe e lista, para estudar.",files:()=>[
+   {path:"Program.cs",content:[
+     "using System;",
+     "using System.Collections.Generic;",
+     "",
+     'Console.WriteLine("Olá do Nosso Code!");',
+     "",
+     "var tarefas = new List<string> { \"Estudar C#\", \"Testar o Nosso Code\" };",
+     "foreach (var tarefa in tarefas)",
+     "{",
+     '    Console.WriteLine($"- {tarefa}");',
+     "}"].join("\n")},
+   {path:"README.md",content:"# Console C#\n\nPara rodar de verdade: no PC, `dotnet new console` e copie o Program.cs.\nAqui no navegador o autocomplete C# é leve (veja a Ajuda)."}]}
+];
+
+/* ---------- estado ---------- */
+let files=[];               // [{path, content}]
+let openTabs=[];            // [path]
+let activePath=null;
+let mode="device";          // device | folder
+let folderName="";
+let folderDirHandle=null;
+const fileHandles=new Map(); // path -> FileSystemFileHandle (modo pasta)
+const dirty=new Set();
+const collapsed=new Set();
+let editor=null, monacoReady=false;
+const models=new Map();      // path -> monaco model
+let saveTimer=null;
+
+function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+function fileByPath(p){return files.find(f=>f.path===p);}
+function extOf(p){const m=p.toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:"";}
+function langOf(p){return {js:"javascript",mjs:"javascript",ts:"typescript",html:"html",htm:"html",css:"css",scss:"scss",json:"json",cs:"csharp",py:"python",md:"markdown",xml:"xml",sql:"sql",sh:"shell",yml:"yaml",yaml:"yaml",txt:"plaintext"}[extOf(p)]||"plaintext";}
+function langLabel(p){return {javascript:"JavaScript",typescript:"TypeScript",html:"HTML",css:"CSS",scss:"SCSS",json:"JSON",csharp:"C# (leve)",python:"Python (leve)",markdown:"Markdown",xml:"XML",sql:"SQL",shell:"Shell",yaml:"YAML",plaintext:"Texto"}[langOf(p)]||"Texto";}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+
+/* ---------- modal e toast ---------- */
+let modalResolve=null;
+function showModal({title,body="",input=null,okText="Confirmar",cancelText="Cancelar",danger=false}){
+  return new Promise(res=>{
+    modalResolve=res;
+    $("#modalTitle").textContent=title;
+    $("#modalBody").innerHTML=body;
+    const inp=$("#modalInput");
+    if(input!==null){inp.style.display="block";inp.value=input;setTimeout(()=>{inp.focus();inp.select();},30);}
+    else inp.style.display="none";
+    const ok=$("#modalOk");ok.textContent=okText;ok.style.background=danger?"var(--danger)":"";ok.style.color=danger?"#fff":"";
+    $("#modalCancel").textContent=cancelText;
+    $("#modalBackdrop").classList.add("open");
+  });
+}
+function closeModal(val){$("#modalBackdrop").classList.remove("open");if(modalResolve){const r=modalResolve;modalResolve=null;r(val);}}
+$("#modalOk").addEventListener("click",()=>{const inp=$("#modalInput");closeModal(inp.style.display==="block"?inp.value:true);});
+$("#modalCancel").addEventListener("click",()=>closeModal(null));
+$("#modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal(null);});
+$("#modalInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("#modalOk").click();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal(null);});
+
+let toastTimer=null;
+function toast(msg,actionLabel,actionFn){
+  const t=$("#toast");t.innerHTML="";
+  const span=document.createElement("span");span.textContent=msg;t.appendChild(span);
+  if(actionLabel){const b=document.createElement("button");b.textContent=actionLabel;
+    b.addEventListener("click",()=>{hideToast();actionFn&&actionFn();});t.appendChild(b);}
+  t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,6000);
+}
+function hideToast(){$("#toast").classList.remove("show");}
+</script>
+<script>
+/* ---------- salvar sempre ---------- */
+function markDirty(path){
+  dirty.add(path);renderTabs();renderTreeDots();
+  $("#saveStatus").textContent="● salvando…";$("#saveStatus").style.color="var(--muted)";
+  clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist(path),550);
+}
+async function persist(changedPath){
+  const t=nowTime();
+  if(mode==="folder"){
+    const paths=changedPath?[changedPath]:[...dirty];
+    for(const p of paths){
+      const h=fileHandles.get(p),f=fileByPath(p);
+      if(!h||!f)continue;
+      try{const w=await h.createWritable();await w.write(f.content);await w.close();dirty.delete(p);}
+      catch(e){toast("Não consegui salvar "+p+" na pasta. Verifique a permissão.");}
+    }
+    $("#saveStatus").textContent="Salvo na pasta ✓ "+t;
+  }else{
+    const ok=lsSet(LS_WS,{files,openTabs,activePath,savedAt:Date.now()});
+    dirty.clear();
+    $("#saveStatus").textContent=ok?("Salvo ✓ "+t):"⚠ aparelho sem espaço para salvar";
+  }
+  $("#saveStatus").style.color="var(--ok)";
+  $("#statusSaved").textContent=$("#saveStatus").textContent;
+  renderTabs();renderTreeDots();
+}
+function saveWorkspaceMeta(){ if(mode==="device") lsSet(LS_WS,{files,openTabs,activePath,savedAt:Date.now()}); }
+
+/* ---------- árvore e abas ---------- */
+function renderTree(){
+  const tree=$("#tree");tree.innerHTML="";
+  $("#wsName").textContent=mode==="folder"?("📁 Pasta: "+folderName+" ("+files.length+" arquivos de texto)"):"📱 Projeto neste aparelho ("+files.length+" arquivos)";
+  if(!files.length){tree.innerHTML='<p class="empty-note">Nenhum arquivo ainda. Toque em <b>Novo arquivo</b> ou comece de um modelo.</p>';return;}
+  // monta hierarquia
+  const root={dirs:{},files:[]};
+  for(const f of files){
+    const parts=f.path.split("/");let node=root;
+    for(let i=0;i<parts.length-1;i++){node.dirs[parts[i]]=node.dirs[parts[i]]||{dirs:{},files:[]};node=node.dirs[parts[i]];}
+    node.files.push(f);
+  }
+  function renderNode(node,prefix,depth){
+    for(const name of Object.keys(node.dirs).sort()){
+      const dirPath=prefix?prefix+"/"+name:name;
+      const b=document.createElement("button");b.className="tree-row folder-row";
+      b.style.paddingLeft=(8+depth*16)+"px";
+      b.innerHTML="<span>"+(collapsed.has(dirPath)?"▸":"▾")+" 📁</span><span class='fname'>"+esc(name)+"</span>";
+      b.addEventListener("click",()=>{collapsed.has(dirPath)?collapsed.delete(dirPath):collapsed.add(dirPath);renderTree();});
+      tree.appendChild(b);
+      if(!collapsed.has(dirPath))renderNode(node.dirs[name],dirPath,depth+1);
+    }
+    for(const f of node.files.slice().sort((a,b)=>a.path.localeCompare(b.path))){
+      const b=document.createElement("button");
+      b.className="tree-row"+(f.path===activePath?" active":"")+(dirty.has(f.path)?" dirty":"");
+      b.dataset.path=f.path;b.style.paddingLeft=(8+depth*16)+"px";
+      b.innerHTML="<span class='ext'>"+esc(extOf(f.path)||"txt")+"</span><span class='fname'>"+esc(f.path.split("/").pop())+"</span><span class='dot'></span>";
+      b.title=f.path;
+      b.addEventListener("click",()=>{openFile(f.path);setMobileView("editor");});
+      tree.appendChild(b);
+    }
+  }
+  renderNode(root,"",0);
+  updateFileTools();
+}
+function renderTreeDots(){$$("#tree .tree-row[data-path]").forEach(r=>r.classList.toggle("dirty",dirty.has(r.dataset.path)));}
+function renderTabs(){
+  const tabs=$("#tabs");tabs.innerHTML="";
+  for(const p of openTabs){
+    const d=document.createElement("div");
+    d.className="tab"+(p===activePath?" active":"")+(dirty.has(p)?" dirty":"");
+    d.setAttribute("role","tab");
+    d.innerHTML="<span>"+esc(p.split("/").pop())+"</span><span class='dot'></span>";
+    const close=document.createElement("button");close.className="close";close.textContent="×";close.title="Fechar aba";
+    close.addEventListener("click",e=>{e.stopPropagation();closeTab(p);});
+    d.appendChild(close);
+    d.addEventListener("click",()=>openFile(p));
+    tabs.appendChild(d);
+  }
+  $("#statusFile").textContent=activePath||"";
+  $("#statusLang").textContent=activePath?langLabel(activePath):"";
+  $("#statusMode").textContent=mode==="folder"?("📁 Pasta: "+folderName):"📱 Workspace neste aparelho";
+}
+function updateFileTools(){
+  const folder=mode==="folder";
+  $("#btnRename").disabled=folder||!activePath;
+  $("#btnDelete").disabled=folder||!activePath;
+  $("#btnRename").title=folder?"Na pasta real, renomear fica para o gerenciador de arquivos (segurança)":"Renomear arquivo aberto";
+  $("#btnDelete").title=folder?"O Nosso Code nunca apaga arquivos da sua pasta":"Excluir arquivo aberto";
+}
+function closeTab(p){
+  openTabs=openTabs.filter(x=>x!==p);
+  if(activePath===p){activePath=openTabs[openTabs.length-1]||null;if(activePath)openFile(activePath);}
+  renderTabs();renderTree();saveWorkspaceMeta();
+}
+
+/* ---------- abrir arquivo / modelos do Monaco ---------- */
+function ensureModel(f){
+  if(!monacoReady)return null;
+  if(models.has(f.path))return models.get(f.path);
+  const uri=monaco.Uri.parse("file:///workspace/"+f.path.split("/").map(encodeURIComponent).join("/"));
+  let m=monaco.editor.getModel(uri);
+  if(!m)m=monaco.editor.createModel(f.content,langOf(f.path),uri);
+  m.onDidChangeContent(()=>{
+    const file=fileByPath(f.path);if(!file)return;
+    file.content=m.getValue();markDirty(f.path);
+  });
+  models.set(f.path,m);
+  return m;
+}
+function openFile(path,line){
+  const f=fileByPath(path);if(!f)return;
+  activePath=path;
+  if(!openTabs.includes(path))openTabs.push(path);
+  renderTabs();renderTree();saveWorkspaceMeta();
+  if(monacoReady&&editor){
+    const m=ensureModel(f);
+    if(m.getValue()!==f.content)m.setValue(f.content);
+    editor.setModel(m);
+    if(line){editor.revealLineInCenter(line);editor.setPosition({lineNumber:line,column:1});}
+    editor.focus();
+  }
+}
+function setWorkspace(newFiles,newMode){
+  // descarta modelos antigos
+  for(const m of models.values()){try{m.dispose();}catch(e){}}
+  models.clear();dirty.clear();
+  files=newFiles;mode=newMode||"device";
+  openTabs=files.length?[files[0].path]:[];
+  activePath=openTabs[0]||null;
+  renderTree();renderTabs();
+  if(activePath)openFile(activePath);
+  if(mode==="device"){saveWorkspaceMeta();$("#saveStatus").textContent="Salvo ✓ "+nowTime();}
+}
+
+/* ---------- operações de arquivo ---------- */
+function validPath(p){
+  if(!p)return "Digite um nome.";
+  if(p.startsWith("/")||p.includes("..")||p.includes("\\"))return "Use um nome simples, ex.: pagina.html ou pasta/arquivo.js";
+  if(fileByPath(p))return "Já existe um arquivo com esse nome.";
+  return null;
+}
+async function newFile(){
+  const name=await showModal({title:"Novo arquivo",body:"Nome com extensão, ex.: <b>pagina.html</b>, <b>script.js</b>, <b>Teste.cs</b> ou <b>pasta/arquivo.txt</b>.",input:"novo-arquivo.txt",okText:"Criar"});
+  if(name===null)return;
+  const p=String(name).trim();const err=validPath(p);
+  if(err){toast(err);return;}
+  if(mode==="folder"){
+    try{
+      const parts=p.split("/");let dir=folderDirHandle;
+      for(let i=0;i<parts.length-1;i++)dir=await dir.getDirectoryHandle(parts[i],{create:true});
+      const h=await dir.getFileHandle(parts[parts.length-1],{create:true});
+      fileHandles.set(p,h);
+    }catch(e){toast("Não consegui criar o arquivo na pasta.");return;}
+  }
+  files.push({path:p,content:""});
+  renderTree();openFile(p);markDirty(p);
+  toast("Arquivo criado: "+p);
+}
+async function renameFile(){
+  if(!activePath||mode==="folder")return;
+  const old=activePath;
+  const name=await showModal({title:"Renomear arquivo",body:"Novo nome para <b>"+esc(old)+"</b>:",input:old,okText:"Renomear"});
+  if(name===null)return;
+  const p=String(name).trim();if(p===old)return;
+  const err=validPath(p);if(err){toast(err);return;}
+  const f=fileByPath(old);f.path=p;
+  openTabs=openTabs.map(x=>x===old?p:x);
+  const m=models.get(old);if(m){models.delete(old);try{m.dispose();}catch(e){}}
+  activePath=p;renderTree();openFile(p);markDirty(p);
+  toast("Renomeado para "+p);
+}
+function deleteFile(){
+  if(!activePath||mode==="folder")return;
+  const p=activePath;const f=fileByPath(p);const idx=files.indexOf(f);
+  files=files.filter(x=>x!==f);
+  openTabs=openTabs.filter(x=>x!==p);
+  const m=models.get(p);if(m){models.delete(p);try{m.dispose();}catch(e){}}
+  activePath=openTabs[openTabs.length-1]||(files[0]&&files[0].path)||null;
+  renderTree();renderTabs();
+  if(activePath)openFile(activePath);saveWorkspaceMeta();
+  toast("Excluído: "+p,"Desfazer",()=>{
+    files.splice(Math.min(idx,files.length),0,f);
+    renderTree();openFile(p);saveWorkspaceMeta();
+  });
+}
+$("#btnNewFile").addEventListener("click",newFile);
+$("#btnRename").addEventListener("click",renameFile);
+$("#btnDelete").addEventListener("click",deleteFile);
+
+/* ---------- modelos ---------- */
+function myTemplates(){return lsGet(LS_TPL)||[];}
+function renderTemplates(){
+  const list=$("#tplList");list.innerHTML="";
+  for(const t of TEMPLATES){
+    const b=document.createElement("button");b.className="tpl-card";
+    const fs=t.files();
+    b.innerHTML="<h3>"+esc(t.name)+"</h3><p>"+esc(t.desc)+"</p><div class='files'>"+fs.map(f=>esc(f.path)).join(" · ")+"</div>";
+    b.addEventListener("click",()=>useTemplate(t.name,fs));
+    list.appendChild(b);
+  }
+  const head=document.createElement("div");head.className="side-head";head.style.padding="8px 0 0";
+  head.innerHTML="<h2>⭐ Meus modelos</h2>";list.appendChild(head);
+  const mine=myTemplates();
+  if(!mine.length){
+    const p=document.createElement("p");p.className="empty-note";p.style.padding="4px 2px";
+    p.textContent="Nenhum ainda. Monte um projeto e toque em “Salvar como meu modelo” no menu Mais.";
+    list.appendChild(p);
+  }
+  mine.forEach((t,i)=>{
+    const d=document.createElement("div");d.className="my-tpl";
+    d.innerHTML="<div class='info'><h3>"+esc(t.name)+"</h3><p>"+t.files.length+" arquivo(s) · "+esc(t.createdAt||"")+"</p></div>";
+    const use=document.createElement("button");use.className="icon-btn";use.textContent="Usar";
+    use.addEventListener("click",()=>useTemplate(t.name,JSON.parse(JSON.stringify(t.files))));
+    const del=document.createElement("button");del.className="icon-btn";del.textContent="🗑";del.title="Excluir modelo";
+    del.addEventListener("click",async()=>{
+      const ok=await showModal({title:"Excluir meu modelo",body:"Excluir <b>"+esc(t.name)+"</b>? O projeto aberto não muda.",okText:"Excluir",danger:true});
+      if(!ok)return;
+      const arr=myTemplates();arr.splice(i,1);lsSet(LS_TPL,arr);renderTemplates();toast("Modelo excluído.");
+    });
+    d.appendChild(use);d.appendChild(del);list.appendChild(d);
+  });
+  const save=document.createElement("button");save.className="tpl-card";
+  save.innerHTML="<h3>⭐ Salvar projeto atual como meu modelo</h3><p>Guarda os arquivos de agora neste aparelho para reusar depois.</p>";
+  save.addEventListener("click",saveAsMyTemplate);
+  list.appendChild(save);
+}
+async function useTemplate(name,tplFiles){
+  const ok=await showModal({
+    title:"Começar do modelo?",
+    body:"Isso <b>substitui o projeto aberto</b> pelos arquivos do modelo <b>"+esc(name)+"</b>."+
+      (mode==="folder"?"<br><br>Você está numa pasta real: o modelo abre como projeto neste aparelho, <b>sem tocar nos arquivos da pasta</b>.":"<br><br>Se quiser guardar o projeto atual, cancele e salve como meu modelo antes."),
+    okText:"Substituir e começar"});
+  if(!ok)return;
+  folderName="";folderDirHandle=null;fileHandles.clear();
+  setWorkspace(JSON.parse(JSON.stringify(tplFiles)),"device");
+  showPanel("files");setMobileView("editor");
+  toast("Modelo aberto: "+name);
+}
+async function saveAsMyTemplate(){
+  const name=await showModal({title:"Salvar como meu modelo",body:"Nome do modelo (ex.: <b>Site da paróquia</b>, <b>Meu jogo base</b>):",input:"Meu modelo",okText:"Salvar modelo"});
+  if(name===null)return;
+  const n=String(name).trim();if(!n){toast("Digite um nome.");return;}
+  const arr=myTemplates();
+  arr.unshift({name:n,files:JSON.parse(JSON.stringify(files)),createdAt:new Date().toLocaleDateString("pt-BR")});
+  lsSet(LS_TPL,arr);renderTemplates();toast("Modelo salvo ⭐ "+n);
+}
+
+/* ---------- busca nos arquivos ---------- */
+function runSearch(){
+  const q=$("#searchInput").value.trim();
+  const box=$("#searchResults");box.innerHTML="";
+  if(!q){box.innerHTML='<p class="empty-note">Digite algo para procurar em todos os arquivos.</p>';return;}
+  let count=0;
+  for(const f of files){
+    const lines=f.content.split("\n");
+    lines.forEach((ln,i)=>{
+      if(ln.toLowerCase().includes(q.toLowerCase())&&count<200){
+        count++;
+        const b=document.createElement("button");b.className="search-hit";
+        b.innerHTML="<b>"+esc(f.path)+":"+ (i+1) +"</b><span>"+esc(ln.trim().slice(0,120))+"</span>";
+        b.addEventListener("click",()=>{openFile(f.path,i+1);setMobileView("editor");});
+        box.appendChild(b);
+      }
+    });
+  }
+  if(!count)box.innerHTML='<p class="empty-note">Nada encontrado para “'+esc(q)+'”.</p>';
+  else{const p=document.createElement("p");p.className="empty-note";p.textContent=count+" resultado(s)";box.prepend(p);}
+}
+$("#searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch();});
+$("#searchInput").addEventListener("input",()=>{if($("#searchInput").value.trim().length>=2)runSearch();});
+
+/* ---------- prévia + console ---------- */
+function consoleLine(kind,text){
+  const log=$("#consoleLog");
+  if(log.querySelector(".info")&&log.children.length===1)log.innerHTML="";
+  const d=document.createElement("div");d.className=kind;d.textContent=text;
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+window.addEventListener("message",e=>{
+  const d=e.data;
+  if(d&&d.__nossoCodeConsole)consoleLine(d.kind,d.text);
+});
+function buildPreview(){
+  const html=fileByPath("index.html");
+  if(!html)return null;
+  let doc=html.content;
+  const css=fileByPath("style.css");
+  const js=fileByPath("app.js")||fileByPath("jogo.js");
+  const capture="<script>(function(){function send(k,a){try{parent.postMessage({__nossoCodeConsole:true,kind:k,text:[].map.call(a,function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ')},'*');}catch(e){}}['log','warn','error','info'].forEach(function(k){var o=console[k];console[k]=function(){send(k==='info'?'log':k,arguments);o.apply(console,arguments);};});window.addEventListener('error',function(e){send('error',['Erro: '+e.message]);});})();<\/script>";
+  if(doc.includes("</head>"))doc=doc.replace("</head>",capture+"</head>");
+  else doc=capture+doc;
+  if(css){
+    const styleTag="<style>\n"+css.content.replace(/<\/style/gi,"<\\/style")+"\n</style>";
+    if(/<link[^>]*style\.css[^>]*>/i.test(doc))doc=doc.replace(/<link[^>]*style\.css[^>]*>/i,styleTag);
+    else if(doc.includes("</head>"))doc=doc.replace("</head>",styleTag+"</head>");
+    else doc=styleTag+doc;
+  }
+  if(js){
+    const scriptTag="<script>\n"+js.content.replace(/<\/script/gi,"<\\/script")+"\n<\/script>";
+    if(/<script[^>]*src=["'](app|jogo)\.js["'][^>]*>\s*<\/script>/i.test(doc))
+      doc=doc.replace(/<script[^>]*src=["'](app|jogo)\.js["'][^>]*>\s*<\/script>/i,scriptTag);
+    else if(doc.includes("</body>"))doc=doc.replace("</body>",scriptTag+"</body>");
+    else doc+=scriptTag;
+  }
+  return doc;
+}
+function refreshPreview(){
+  const doc=buildPreview();
+  const frame=$("#previewFrame");
+  if(doc===null){
+    frame.srcdoc="<!DOCTYPE html><html lang='pt-BR'><body style='font-family:system-ui;padding:28px;line-height:1.6'><h2>Sem index.html neste projeto</h2><p>A prévia monta <b>index.html + style.css + app.js</b> do projeto. Crie um index.html ou comece de um modelo de site.</p></body></html>";
+    consoleLine("info","Prévia: nenhum index.html no projeto.");
+    return;
+  }
+  frame.srcdoc=doc;
+  consoleLine("info","▶ Prévia atualizada às "+nowTime());
+}
+function setPreview(open){
+  $("#previewPane").classList.toggle("open",open);
+  if(open){refreshPreview();$("#consolePane").classList.add("open");}
+  if(editor)setTimeout(()=>editor.layout(),60);
+}
+$("#btnPreviewTop").addEventListener("click",()=>{
+  if(window.innerWidth<=760){setMobileView("preview");refreshPreview();$("#consolePane").classList.add("open");}
+  else setPreview(!$("#previewPane").classList.contains("open"));
+});
+$("#railPreview").addEventListener("click",()=>setPreview(!$("#previewPane").classList.contains("open")));
+$("#btnRefreshPreview").addEventListener("click",refreshPreview);
+$("#btnClosePreview").addEventListener("click",()=>{setPreview(false);setMobileView("editor");});
+$("#btnClearConsole").addEventListener("click",()=>{$("#consoleLog").innerHTML="";});
+$("#btnCloseConsole").addEventListener("click",()=>{$("#consolePane").classList.remove("open");if(editor)setTimeout(()=>editor.layout(),60);});
+$("#railConsole").addEventListener("click",()=>{$("#consolePane").classList.toggle("open");if(editor)setTimeout(()=>editor.layout(),60);});
+</script>
+<script>
+/* ---------- pasta local real ---------- */
+const TEXT_EXTS=new Set(["html","htm","css","scss","js","mjs","ts","tsx","jsx","json","cs","py","md","txt","xml","sql","sh","yml","yaml","gitignore","env","csproj","sln","razor","cshtml","php","java","go","rs","dart","c","cpp","h","vue"]);
+const SKIP_DIRS=new Set(["node_modules",".git","dist","build",".next","vendor","bin","obj",".vs","__pycache__"]);
+async function walkFolder(dir,prefix,out,depth){
+  if(depth>6||out.length>=400)return;
+  for await(const entry of dir.values()){
+    if(out.length>=400)break;
+    const path=prefix?prefix+"/"+entry.name:entry.name;
+    if(entry.kind==="directory"){
+      if(SKIP_DIRS.has(entry.name)||entry.name.startsWith("."))continue;
+      await walkFolder(entry,path,out,depth+1);
+    }else if(entry.kind==="file"){
+      const ext=extOf(entry.name);
+      if(ext&&!TEXT_EXTS.has(ext))continue;
+      try{
+        const file=await entry.getFile();
+        if(file.size>512*1024)continue;
+        const content=await file.text();
+        if(content.includes("\u0000"))continue;
+        out.push({path,content,handle:entry});
+      }catch(e){/* arquivo ilegível: pula sem travar */}
+    }
+  }
+}
+async function openFolder(){
+  if(!folderSupported()){
+    await showModal({title:"Pasta local neste aparelho",
+      body:"Abrir a pasta real do computador só funciona no <b>Chrome ou Edge do PC</b> — é um limite do navegador, não do Nosso Code.<br><br>Aqui você continua trabalhando no <b>projeto guardado neste aparelho</b>, que salva sozinho. No PC, toque em <b>Abrir pasta</b> e escolha a pasta do projeto.",
+      okText:"Entendi",cancelText:"Fechar"});
+    return;
+  }
+  let dir;
+  try{dir=await window.showDirectoryPicker({mode:"readwrite"});}
+  catch(e){if(e&&e.name!=="AbortError")toast("Não consegui abrir a pasta.");return;}
+  toast("Lendo a pasta "+dir.name+"…");
+  const found=[];
+  try{await walkFolder(dir,"",found,0);}
+  catch(e){toast("Não consegui ler essa pasta.");return;}
+  if(!found.length){toast("Nenhum arquivo de texto encontrado nessa pasta.");return;}
+  folderDirHandle=dir;folderName=dir.name;fileHandles.clear();
+  for(const f of found)fileHandles.set(f.path,f.handle);
+  setWorkspace(found.map(f=>({path:f.path,content:f.content})),"folder");
+  $("#saveStatus").textContent="Pasta aberta ✓ "+nowTime();
+  showPanel("files");setMobileView("editor");
+  toast("Pasta aberta: "+dir.name+" ("+found.length+" arquivos). Salvar grava direto nela.");
+}
+$("#btnFolderTop").addEventListener("click",openFolder);
+$("#btnOpenFolder2").addEventListener("click",openFolder);
+$("#moreFolder").addEventListener("click",openFolder);
+$("#homeFolder").addEventListener("click",async()=>{hideHome();await openFolder();});
+
+/* ---------- navegação / painéis ---------- */
+function showPanel(name){
+  $$(".side-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));
+  $$("#rail button[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));
+  if(name==="templates")renderTemplates();
+}
+$$("#rail button[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
+function setMobileView(view){
+  document.body.dataset.view=view;
+  $$("#mobileNav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  if(view==="files"||view==="search"||view==="templates"||view==="more")showPanel(view);
+  if(view==="preview"){$("#previewPane").classList.add("open");}
+  if(editor)setTimeout(()=>editor.layout(),60);
+}
+$$("#mobileNav button").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.dataset.view;setMobileView(v);
+  if(v==="preview"){refreshPreview();$("#consolePane").classList.add("open");}
+}));
+$("#moreSearch").addEventListener("click",()=>{showPanel("search");setMobileView("search");setTimeout(()=>$("#searchInput").focus(),60);});
+$("#moreConsole").addEventListener("click",()=>{setMobileView("editor");$("#consolePane").classList.add("open");});
+$("#moreSaveTpl").addEventListener("click",saveAsMyTemplate);
+$("#moreHelp").addEventListener("click",showHelp);
+$("#moreHome").addEventListener("click",showHome);
+$("#btnHome").addEventListener("click",showHome);
+$("#btnHelpTop").addEventListener("click",showHelp);
+$("#railHelp").addEventListener("click",showHelp);
+$("#homeHelp").addEventListener("click",showHelp);
+function showHome(){updateHome();$("#home").classList.remove("hidden");}
+function hideHome(){$("#home").classList.add("hidden");if(editor)setTimeout(()=>editor.layout(),60);}
+$("#homeTemplates").addEventListener("click",()=>{hideHome();showPanel("templates");setMobileView("templates");});
+$("#homeContinue").addEventListener("click",()=>{hideHome();setMobileView("editor");});
+function updateHome(){
+  const saved=lsGet(LS_WS);
+  if(saved&&saved.files&&saved.files.length){
+    $("#homeContinueTitle").textContent="Continuar de onde parei";
+    $("#homeContinueHint").textContent="Projeto com "+saved.files.length+" arquivo(s) guardado neste aparelho.";
+  }else{
+    $("#homeContinueTitle").textContent="Ver o projeto de exemplo";
+    $("#homeContinueHint").textContent="Site + C# + JSON para experimentar o autocomplete e a prévia.";
+  }
+  if(!folderSupported()){
+    $("#homeFolderHint").textContent="No Chrome/Edge do PC. Neste aparelho, o projeto fica guardado aqui mesmo.";
+    $("#folderHint").textContent="Só no Chrome/Edge do PC; aqui o projeto fica no aparelho";
+  }else{
+    $("#folderHint").textContent="Editar os arquivos reais de uma pasta, salvando nela";
+  }
+}
+
+/* ---------- ajuda ---------- */
+function showHelp(){
+  showModal({title:"Como faço para…?",okText:"Entendi",cancelText:"Fechar",body:[
+   "<ul>",
+   "<li><b>Ver o site funcionando:</b> toque em <b>▶ Prévia</b>. Ela monta index.html + style.css + app.js e mostra o console embaixo.</li>",
+   "<li><b>Autocomplete:</b> em JavaScript/HTML/CSS/JSON é o IntelliSense de verdade do motor do VS Code — digite <b>document.</b> e veja. Em <b>C# e Python é leve</b>: palavras-chave, atalhos (cw, prop, foreach…), APIs comuns (Console., Math., List&lt;&gt;…) e os nomes do seu próprio código.</li>",
+   "<li><b>Trabalhar na pasta do PC:</b> <b>Abrir pasta</b> no Chrome/Edge do computador. Salvar grava direto nos arquivos reais. O Nosso Code <b>nunca apaga</b> nada da sua pasta.</li>",
+   "<li><b>Não perder nada:</b> tudo salva sozinho neste aparelho, com o horário no topo. Feche e volte que está do mesmo jeito.</li>",
+   "<li><b>Começar rápido:</b> Modelos 🧩 — site, PWA, jogo, console C# — ou salve o seu como meu modelo.</li>",
+   "<li><b>Buscar em tudo:</b> 🔎 procura texto em todos os arquivos e abre na linha certa.</li>",
+   "</ul>",
+   "<b>Limites honestos deste simulador:</b> o motor do editor (Monaco) carrega da internet nesta versão — na final vai embutido e offline. Pasta local só no Chrome/Edge do PC. Terminal real (dotnet, npm) não existe no navegador: para rodar C# de verdade, use o PC. C# completo estilo Visual Studio exigiria o motor Roslyn, que é um passo futuro. <b>Plugins do VS Code:</b> estão no plano (extensões web via Open VSX), ainda não nesta versão."
+  ].join("")});
+}
+
+/* ---------- temas ---------- */
+function applyTheme(id,announce){
+  const t=THEMES.find(x=>x.id===id)||THEMES[0];
+  document.documentElement.setAttribute("data-theme",t.id);
+  try{localStorage.setItem(LS_THEME,t.id);}catch(e){}
+  $("#themeSelect").value=t.id;
+  if(monacoReady)monaco.editor.setTheme(t.monaco);
+  if(announce)toast("Tema: "+t.name);
+}
+(function initThemeSelect(){
+  const sel=$("#themeSelect");
+  for(const t of THEMES){const o=document.createElement("option");o.value=t.id;o.textContent="🎨 "+t.name;sel.appendChild(o);}
+  sel.value=currentTheme().id;
+  sel.addEventListener("change",()=>applyTheme(sel.value,true));
+})();
+
+/* ---------- autocomplete C# leve ---------- */
+const CS_MEMBERS={
+  Console:[["WriteLine","Escreve uma linha no console"],["Write","Escreve sem pular linha"],["ReadLine","Lê uma linha digitada"],["ReadKey","Lê uma tecla"],["Clear","Limpa o console"],["ForegroundColor","Cor do texto"],["BackgroundColor","Cor do fundo"],["Beep","Toca um bip"],["Title","Título da janela"]],
+  Math:[["Abs","Valor absoluto"],["Max","Maior de dois"],["Min","Menor de dois"],["Pow","Potência"],["Sqrt","Raiz quadrada"],["Round","Arredonda"],["Floor","Arredonda para baixo"],["Ceiling","Arredonda para cima"],["PI","π = 3,14159…"],["Random","(use new Random())"]],
+  string:[["Length","Quantidade de caracteres"],["ToUpper","TUDO MAIÚSCULO"],["ToLower","tudo minúsculo"],["Trim","Tira espaços das pontas"],["Contains","Contém o texto?"],["Replace","Troca um trecho"],["Split","Divide em partes"],["Substring","Recorta um pedaço"],["StartsWith","Começa com…"],["EndsWith","Termina com…"],["IsNullOrEmpty","Vazio ou nulo? (estático)"],["Format","Formata texto (estático)"],["Join","Junta partes (estático)"]],
+  String:[["IsNullOrEmpty","Vazio ou nulo?"],["IsNullOrWhiteSpace","Só espaços?"],["Format","Formata texto"],["Join","Junta partes"],["Empty","Texto vazio"]],
+  DateTime:[["Now","Data e hora de agora"],["Today","Hoje à meia-noite"],["UtcNow","Agora em UTC"],["AddDays","Soma dias"],["AddMonths","Soma meses"],["AddYears","Soma anos"],["ToString","Formata como texto"],["Day","Dia"],["Month","Mês"],["Year","Ano"],["Hour","Hora"],["Minute","Minuto"]],
+  List:[["Add","Adiciona um item"],["AddRange","Adiciona vários"],["Remove","Remove um item"],["RemoveAt","Remove pela posição"],["Count","Quantidade de itens"],["Contains","Contém o item?"],["Clear","Esvazia a lista"],["Sort","Ordena"],["Find","Procura um item"],["Where","Filtra (LINQ)"],["Select","Transforma (LINQ)"],["FirstOrDefault","Primeiro ou padrão (LINQ)"],["Any","Tem algum? (LINQ)"],["Sum","Soma (LINQ)"],["OrderBy","Ordena por… (LINQ)"]],
+  Dictionary:[["Add","Adiciona chave e valor"],["Remove","Remove pela chave"],["ContainsKey","Tem a chave?"],["TryGetValue","Tenta pegar o valor"],["Count","Quantidade"],["Keys","Todas as chaves"],["Values","Todos os valores"],["Clear","Esvazia"]],
+  Task:[["Run","Roda em segundo plano"],["Delay","Espera (await Task.Delay)"],["WhenAll","Espera várias tarefas"],["FromResult","Tarefa já pronta"]],
+  File:[["ReadAllText","Lê o arquivo inteiro"],["WriteAllText","Grava texto no arquivo"],["Exists","O arquivo existe?"],["Delete","Apaga o arquivo"],["AppendAllText","Acrescenta texto"],["ReadAllLines","Lê linha a linha"]],
+  Path:[["Combine","Junta partes do caminho"],["GetFileName","Nome do arquivo"],["GetExtension","Extensão"],["GetDirectoryName","Pasta do arquivo"]],
+  Convert:[["ToInt32","Converte para int"],["ToDouble","Converte para double"],["ToString","Converte para texto"],["ToBoolean","Converte para bool"],["ToDateTime","Converte para data"]],
+  int:[["Parse","Texto → número"],["TryParse","Tenta converter"],["MaxValue","Maior valor"],["MinValue","Menor valor"],["ToString","Como texto"]],
+  Random:[["Next","Número aleatório"],["NextDouble","Aleatório entre 0 e 1"]],
+  Enumerable:[["Range","Sequência de números"],["Repeat","Repete um valor"],["Empty","Sequência vazia"]]
+};
+const CS_KEYWORDS=["using","namespace","class","struct","interface","enum","record","public","private","protected","internal","static","void","int","string","bool","double","float","decimal","char","var","new","return","if","else","for","foreach","while","do","switch","case","break","continue","try","catch","finally","throw","async","await","Task","List","Dictionary","Console","Math","DateTime","true","false","null","this","base","get","set","override","virtual","abstract","sealed","readonly","const","in","out","ref","is","as","typeof","nameof"];
+const CS_SNIPPETS=[
+ ["cw","Console.WriteLine","Console.WriteLine($1);$0"],
+ ["prop","Propriedade automática","public ${1:string} ${2:Nome} { get; set; }$0"],
+ ["class","Nova classe","class ${1:MinhaClasse}\n{\n\t$0\n}"],
+ ["foreach","foreach","foreach (var ${1:item} in ${2:lista})\n{\n\t$0\n}"],
+ ["for","for","for (int i = 0; i < ${1:10}; i++)\n{\n\t$0\n}"],
+ ["try","try/catch","try\n{\n\t$1\n}\ncatch (Exception ex)\n{\n\tConsole.WriteLine(ex.Message);\n}$0"],
+ ["if","if","if (${1:condicao})\n{\n\t$0\n}"],
+ ["ctor","Construtor","public ${1:MinhaClasse}()\n{\n\t$0\n}"],
+ ["main","Método Main","static void Main(string[] args)\n{\n\t$0\n}"]
+];
+function csSymbols(){
+  const classes=new Set(),methods=new Set(),vars=new Set(),varTypes={};
+  for(const f of files){
+    if(extOf(f.path)!=="cs")continue;
+    const s=f.content;let m;
+    const reClass=/\b(?:class|struct|interface|enum|record)\s+([A-Za-z_]\w*)/g;
+    while((m=reClass.exec(s)))classes.add(m[1]);
+    const reMethod=/\b(?:public|private|protected|internal|static|async|override|virtual|sealed|\s)+[\w<>\[\]?]+\s+([A-Z]\w*)\s*\(/g;
+    while((m=reMethod.exec(s)))methods.add(m[1]);
+    const reVar=/\b(var|string|int|bool|double|float|decimal|char|DateTime|List<[^>]+>|Dictionary<[^>]+>)\s+([a-z_]\w*)\s*(?=[=;,)])/g;
+    while((m=reVar.exec(s))){vars.add(m[2]);varTypes[m[2]]=m[1].replace(/<.*>/,"");}
+    const reNew=/\bvar\s+([a-z_]\w*)\s*=\s*new\s+([A-Za-z_]\w*)/g;
+    while((m=reNew.exec(s))){vars.add(m[1]);varTypes[m[1]]=m[2];}
+  }
+  return {classes,methods,vars,varTypes};
+}
+function registerCSharp(){
+  monaco.languages.registerCompletionItemProvider("csharp",{
+    triggerCharacters:["."],
+    provideCompletionItems(model,position){
+      const word=model.getWordUntilPosition(position);
+      const range={startLineNumber:position.lineNumber,endLineNumber:position.lineNumber,startColumn:word.startColumn,endColumn:word.endColumn};
+      const line=model.getLineContent(position.lineNumber).slice(0,position.column-1);
+      const K=monaco.languages.CompletionItemKind;
+      const memberMatch=line.match(/([A-Za-z_]\w*)\.(\w*)$/);
+      if(memberMatch){
+        const base=memberMatch[1];
+        const sym=csSymbols();
+        const typeName=CS_MEMBERS[base]?base:(sym.varTypes[base]&&CS_MEMBERS[sym.varTypes[base]]?sym.varTypes[base]:null);
+        let items;
+        if(typeName){
+          items=CS_MEMBERS[typeName].map(([label,detail],i)=>({label,kind:K.Method,detail:detail+" · C# leve",insertText:label,sortText:String(i).padStart(3,"0"),range}));
+        }else{
+          // objeto desconhecido: métodos comuns + LINQ
+          const common=[["ToString","Como texto"],["Equals","Igual a outro?"],["GetHashCode","Código hash"],["GetType","Tipo do objeto"],
+            ["Where","Filtra (LINQ)"],["Select","Transforma (LINQ)"],["FirstOrDefault","Primeiro ou padrão (LINQ)"],["Any","Tem algum? (LINQ)"],["Count","Quantidade (LINQ)"],["OrderBy","Ordena por… (LINQ)"],["ToList","Vira lista (LINQ)"]];
+          items=common.map(([label,detail])=>({label,kind:K.Method,detail:detail+" · C# leve",insertText:label,range}));
+          for(const meth of sym.methods)items.push({label:meth,kind:K.Method,detail:"Método do seu código",insertText:meth,range});
+        }
+        return {suggestions:items};
+      }
+      const sym=csSymbols();
+      const items=[];
+      for(const [label,detail,insert] of CS_SNIPPETS)
+        items.push({label,kind:K.Snippet,detail:detail+" · atalho",insertText:insert,insertTextRules:monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,range});
+      for(const kw of CS_KEYWORDS)items.push({label:kw,kind:K.Keyword,detail:"C# leve",insertText:kw,range});
+      for(const c of sym.classes)items.push({label:c,kind:K.Class,detail:"Classe do seu código",insertText:c,range});
+      for(const meth of sym.methods)items.push({label:meth,kind:K.Method,detail:"Método do seu código",insertText:meth,range});
+      for(const v of sym.vars)items.push({label:v,kind:K.Variable,detail:"Variável do seu código",insertText:v,range});
+      return {suggestions:items};
+    }
+  });
+}
+
+/* ---------- autocomplete Python leve ---------- */
+function registerPython(){
+  const members=[["append","Adiciona no fim (lista)"],["extend","Adiciona vários"],["pop","Tira o último"],["remove","Remove um item"],["len","Use len(x)"],["upper","MAIÚSCULO (texto)"],["lower","minúsculo (texto)"],["strip","Tira espaços"],["split","Divide em partes"],["join","Junta partes"],["replace","Troca um trecho"],["format","Formata texto"],["keys","Chaves (dicionário)"],["values","Valores (dicionário)"],["items","Pares (dicionário)"],["get","Pega com padrão (dicionário)"]];
+  monaco.languages.registerCompletionItemProvider("python",{
+    triggerCharacters:["."],
+    provideCompletionItems(model,position){
+      const word=model.getWordUntilPosition(position);
+      const range={startLineNumber:position.lineNumber,endLineNumber:position.lineNumber,startColumn:word.startColumn,endColumn:word.endColumn};
+      const line=model.getLineContent(position.lineNumber).slice(0,position.column-1);
+      const K=monaco.languages.CompletionItemKind;
+      if(/([A-Za-z_]\w*)\.(\w*)$/.test(line))
+        return {suggestions:members.map(([label,detail],i)=>({label,kind:K.Method,detail:detail+" · Python leve",insertText:label,sortText:String(i).padStart(3,"0"),range}))};
+      const items=[];
+      const snippets=[["def","Nova função","def ${1:nome}(${2}):\n\t$0"],["class","Nova classe","class ${1:MinhaClasse}:\n\t$0"],
+        ["for","for","for ${1:item} in ${2:lista}:\n\t$0"],["if","if","if ${1:condicao}:\n\t$0"],
+        ["try","try/except","try:\n\t$1\nexcept Exception as e:\n\tprint(e)$0"],["with","with open","with open(${1:'arquivo.txt'}) as f:\n\t$0"]];
+      for(const [label,detail,insert] of snippets)
+        items.push({label,kind:K.Snippet,detail:detail+" · atalho",insertText:insert,insertTextRules:monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,range});
+      for(const kw of ["print","len","range","input","str","int","float","list","dict","set","tuple","import","from","return","None","True","False","and","or","not","in","is","lambda","pass","break","continue","while","elif","else","raise","global","assert","enumerate","zip","sorted","sum","min","max","abs","round","type","isinstance"])
+        items.push({label:kw,kind:K.Keyword,detail:"Python leve",insertText:kw,range});
+      for(const f of files){
+        if(extOf(f.path)!=="py")continue;let m;
+        const re=/^\s*(?:def|class)\s+([A-Za-z_]\w*)/gm;
+        while((m=re.exec(f.content)))items.push({label:m[1],kind:K.Function,detail:"Do seu código",insertText:m[1],range});
+      }
+      return {suggestions:items};
+    }
+  });
+}
+</script>
+<script>
+/* ---------- Monaco ---------- */
+function defineMonacoThemes(){
+  for(const t of THEMES){
+    monaco.editor.defineTheme(t.monaco,{
+      base:t.base,inherit:true,rules:[],
+      colors:{
+        "editor.background":t.bg,
+        "editor.foreground":t.fg,
+        "editorLineNumber.foreground":t.base==="vs"?"#94a3b8":"#64748b",
+        "editorCursor.foreground":t.accent,
+        "editor.selectionBackground":t.accent+"55",
+        "editorWidget.background":t.bg,
+        "editorSuggestWidget.background":t.bg,
+        "editorSuggestWidget.selectedBackground":t.accent+"44"
+      }
+    });
+  }
+}
+function initMonaco(){
+  if(typeof require==="undefined"){showEditorFallback();return;}
+  const timeout=setTimeout(()=>{if(!monacoReady)showEditorFallback();},20000);
+  window.MonacoEnvironment={
+    getWorkerUrl:function(){
+      return "data:text/javascript;charset=utf-8,"+encodeURIComponent(
+        "self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};"+
+        "importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');");
+    }
+  };
+  require.config({paths:{vs:"https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs"}});
+  require(["vs/editor/editor.main"],function(){
+    clearTimeout(timeout);
+    monacoReady=true;
+    defineMonacoThemes();
+    // IntelliSense JS/TS de verdade
+    monaco.languages.typescript.javascriptDefaults.setCompilerOptions({
+      target:monaco.languages.typescript.ScriptTarget.ES2020,
+      allowNonTsExtensions:true,allowJs:true,checkJs:false
+    });
+    monaco.languages.typescript.javascriptDefaults.setDiagnosticsOptions({noSemanticValidation:false,noSyntaxValidation:false});
+    monaco.languages.typescript.typescriptDefaults.setCompilerOptions({
+      target:monaco.languages.typescript.ScriptTarget.ES2020,allowNonTsExtensions:true
+    });
+    registerCSharp();
+    registerPython();
+    const mobile=window.innerWidth<=760;
+    editor=monaco.editor.create($("#editor"),{
+      value:"",language:"plaintext",
+      theme:currentTheme().monaco,
+      automaticLayout:true,
+      minimap:{enabled:!mobile},
+      fontSize:mobile?13.5:14,
+      lineHeight:mobile?20:21,
+      wordWrap:mobile?"on":"off",
+      tabSize:2,insertSpaces:true,
+      folding:true,
+      suggestOnTriggerCharacters:true,
+      quickSuggestions:true,
+      parameterHints:{enabled:true},
+      scrollBeyondLastLine:false,
+      padding:{top:10}
+    });
+    editor.onDidChangeCursorPosition(e=>{
+      $("#statusPos").textContent="Ln "+e.position.lineNumber+", Col "+e.position.column;
+    });
+    editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,()=>{persist(activePath);toast("Salvo ✓ "+nowTime());});
+    if(activePath)openFile(activePath);
+    applyTheme(currentTheme().id,false);
+  },function(){clearTimeout(timeout);showEditorFallback();});
+}
+function showEditorFallback(){
+  $("#editorFallback").style.display="flex";
+}
+
+/* ---------- início ---------- */
+(function boot(){
+  const saved=lsGet(LS_WS);
+  if(saved&&Array.isArray(saved.files)&&saved.files.length){
+    files=saved.files;
+    openTabs=(saved.openTabs||[]).filter(p=>fileByPath(p));
+    activePath=(saved.activePath&&fileByPath(saved.activePath))?saved.activePath:(openTabs[0]||files[0].path);
+    if(!openTabs.length)openTabs=[activePath];
+  }else{
+    files=exampleFiles();
+    openTabs=["index.html","app.js","Program.cs"];
+    activePath="index.html";
+    saveWorkspaceMeta();
+  }
+  renderTree();renderTabs();renderTemplates();updateHome();
+  $("#saveStatus").textContent="Salvo ✓ "+nowTime();
+  $("#statusSaved").textContent=$("#saveStatus").textContent;
+  setMobileView("editor");
+  showHome();
+  initMonaco();
+})();
+
+/* ganchos para a bateria de testes (não afetam o uso) */
+window.__nossoCode={
+  get files(){return files;},get activePath(){return activePath;},get mode(){return mode;},
+  get monacoReady(){return monacoReady;},get editor(){return editor;},
+  openFile,refreshPreview,runSearch,applyTheme,hideHome,setMobileView,showPanel,
+  contentOf:p=>{const f=fileByPath(p);return f?f.content:null;}
+};
+</script>
+</body>
+</html>
