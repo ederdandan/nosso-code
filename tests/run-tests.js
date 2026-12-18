@@ -11,11 +11,14 @@ function check(name, cond, detail = '') {
   if (cond) { passed++; console.log('  ✓', name); }
   else { failed++; failures.push(name + (detail ? ' — ' + detail : '')); console.log('  ✗ FALHOU:', name, detail); }
 }
+const MIME = {'.html':'text/html; charset=utf-8','.js':'application/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.png':'image/png','.ico':'image/x-icon','.md':'text/markdown'};
 const server = http.createServer((req, res) => {
-  if (req.url.startsWith('/favicon')) { res.writeHead(204); return res.end(); }
-  const f = path.join(DIR, 'nosso-code-simulador.html');
-  res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-  res.end(fs.readFileSync(f));
+  const urlPath = decodeURIComponent(req.url.split('?')[0]);
+  const rel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\//, '');
+  const file = path.join(DIR, rel);
+  if (!file.startsWith(DIR) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('404'); }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+  res.end(fs.readFileSync(file));
 });
 
 (async () => {
@@ -45,6 +48,34 @@ async function interceptCdn(page) {
   });
 }
 
+  /* O service worker controla a página a partir da 2ª abertura e busca o Monaco
+   por conta própria: interceptamos também as requisições dele (CDP Fetch),
+   servindo os mesmos arquivos oficiais locais. Só o transporte muda. */
+async function interceptServiceWorkerCdn(browser) {
+  browser.on('targetcreated', async target => {
+    if (target.type() !== 'service_worker') return;
+    try {
+      const session = await target.createCDPSession();
+      await session.send('Fetch.enable', { patterns: [{ urlPattern: '*cdn.jsdelivr.net*' }] });
+      session.on('Fetch.requestPaused', async e => {
+        const m = e.request.url.match(/^https:\/\/cdn\.jsdelivr\.net\/npm\/monaco-editor@0\.52\.2\/min\/(.+)$/);
+        const file = m && path.join(MONACO_LOCAL, decodeURIComponent(m[1].split('?')[0]));
+        if (file && fs.existsSync(file)) {
+          const type = file.endsWith('.css') ? 'text/css' : file.endsWith('.json') ? 'application/json' : 'application/javascript';
+          await session.send('Fetch.fulfillRequest', {
+            requestId: e.requestId, responseCode: 200,
+            responseHeaders: [{ name: 'Content-Type', value: type }, { name: 'Access-Control-Allow-Origin', value: '*' }],
+            body: fs.readFileSync(file).toString('base64'),
+          }).catch(() => {});
+        } else {
+          await session.send('Fetch.continueRequest', { requestId: e.requestId }).catch(() => {});
+        }
+      });
+    } catch (err) { /* SW sem interceptação: Monaco vem do cache runtime */ }
+  });
+}
+
+  await interceptServiceWorkerCdn(browser);
   const page = await browser.newPage();
   await interceptCdn(page);
   const consoleErrors = [];
@@ -67,7 +98,7 @@ async function interceptCdn(page) {
   await shot('01-desktop-inicio');
   await page.click('#homeContinue'); await sleep(700);
   check('editor com Monaco visível', await page.evaluate(() => !!document.querySelector('.monaco-editor')));
-  check('workspace de exemplo com 6 arquivos', await page.evaluate(() => window.__nossoCode.files.length) === 6);
+  check('workspace de exemplo com 7 arquivos (incl. Conta.cs)', await page.evaluate(() => window.__nossoCode.files.length) === 7);
   await shot('02-desktop-editor');
 
   // tema persiste

@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nosso Code — o código é nosso</title>
-<meta name="description" content="Nosso Code: editor de código no navegador, com pasta local, modelos e autocomplete. Simulador v0.2.">
+<meta name="description" content="Nosso Code: editor de código no navegador, com pasta local, modelos, autocomplete, Git e plugins. v0.3.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0f19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nosso Code">
 <script>try{var _t=localStorage.getItem("nosso-code-theme");if(_t&&/^[a-z-]+$/.test(_t))document.documentElement.setAttribute("data-theme",_t);}catch(e){}</script>
 <style>
 :root,[data-theme="dark-studio"]{--bg:#0b0f19;--panel:#131926;--panel2:#1b2333;--input:#0e131f;--border:#263147;--text:#f1f5f9;--muted:#9fb0c3;--accent:#6366f1;--accent2:#4f46e5;--soft:rgba(99,102,241,.18);--danger:#fb7185;--ok:#34d399;--on-accent:#fff;--shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -14,6 +22,19 @@
 [data-theme="solar-warm"]{--bg:#1c120d;--panel:#281a13;--panel2:#36231a;--input:#1e130e;--border:#4f3427;--text:#fff7ed;--muted:#f3b98a;--accent:#f97316;--accent2:#ea580c;--soft:rgba(249,115,22,.2);--danger:#fb7185;--ok:#34d399;--on-accent:#2c1202;--shadow:0 24px 60px rgba(0,0,0,.6)}
 [data-theme="oceano"]{--bg:#041e2e;--panel:#082f45;--panel2:#0c405c;--input:#062638;--border:#155e7d;--text:#ecfeff;--muted:#9fd8e8;--accent:#38bdf8;--accent2:#0ea5e9;--soft:rgba(56,189,248,.18);--danger:#fda4af;--ok:#5eead4;--on-accent:#03222f;--shadow:0 24px 60px rgba(0,0,0,.6)}
 [data-theme="grafite"]{--bg:#17181c;--panel:#202228;--panel2:#2a2d36;--input:#1b1d23;--border:#3d414d;--text:#f4f4f5;--muted:#b6bac4;--accent:#fbbf24;--accent2:#f59e0b;--soft:rgba(251,191,36,.16);--danger:#fb7185;--ok:#34d399;--on-accent:#2a1a02;--shadow:0 24px 60px rgba(0,0,0,.6)}
+
+[data-theme="dos-tela-verde"]{--bg:#000;--panel:#020a02;--panel2:#041404;--input:#000;--border:#14532d;--text:#33ff66;--muted:#22c55e;--accent:#33ff66;--accent2:#16a34a;--soft:rgba(51,255,102,.14);--danger:#ff5555;--ok:#33ff66;--on-accent:#000;--shadow:0 0 0 2px #14532d}
+[data-theme="dos-tela-verde"] body,[data-theme="dos-tela-verde"] button,[data-theme="dos-tela-verde"] input,[data-theme="dos-tela-verde"] select,[data-theme="dos-tela-verde"] textarea{font-family:"Cascadia Mono",Consolas,"Courier New",monospace!important}
+[data-theme="dos-tela-verde"] *{border-radius:0!important}
+[data-theme="dos-tela-verde"] .logo-mark{background:#000;color:#33ff66;border:2px solid #33ff66}
+[data-theme="dos-tela-verde"] .hbtn.primary,[data-theme="dos-tela-verde"] .git-btn.primary,[data-theme="dos-tela-verde"] .plug-btn.primary{background:#33ff66;color:#000;border-color:#33ff66}
+[data-theme="dos-tela-verde"] ::selection{background:#33ff66;color:#000}
+[data-theme="dos-tela-verde"] select.hbtn{color:#33ff66;background:#020a02}
+[data-theme="dos-tela-verde"] .tree-row.active,[data-theme="dos-tela-verde"] .palette-item.sel{background:#33ff66;color:#000}
+[data-theme="dos-tela-verde"] .tree-row.active .ext{background:#000;color:#33ff66}
+#crtOverlay{position:fixed;inset:0;pointer-events:none;z-index:90;display:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.38) 100%)}
+body.crt-on #crtOverlay{display:block}
+@media (prefers-reduced-motion:reduce){#crtOverlay{background:radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.3) 100%)}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden}
@@ -194,7 +215,7 @@ select.hbtn{appearance:none}
   header{gap:7px;padding:6px 9px}
   .logo small{display:none}
   .logo h1{font-size:15.5px}
-  #btnFolderTop,#btnHelpTop{display:none}
+  #btnFolderTop,#btnHelpTop,#themeSelect{display:none}
   #rail{display:none}
   #sidebar{display:none;width:100%;border-right:none}
   #center{display:none}
@@ -218,6 +239,93 @@ select.hbtn{appearance:none}
   .home-hero .logo-mark{width:52px;height:52px;font-size:21px}
   .home-card{min-height:0;padding:16px}
 }
+
+/* ===== v0.3: PWA, plugins, profissional ===== */
+#updateBanner{display:none;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(90deg,var(--accent2),var(--accent));color:#fff;font-size:13.5px;flex-wrap:wrap;z-index:40}
+#updateBanner.show{display:flex}
+#updateBanner .grow{flex:1;min-width:180px}
+#updateBanner button{min-height:40px;padding:6px 14px;border-radius:9px;font-weight:700;background:#fff;color:#312e81}
+#updateBanner button.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
+#btnInstall{display:none}
+#btnInstall.show{display:inline-flex}
+#breadcrumbs{display:flex;align-items:center;gap:4px;padding:3px 10px;background:var(--panel);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted);min-height:34px;flex:none;overflow-x:auto;white-space:nowrap}
+#breadcrumbs button{color:var(--muted);padding:5px 7px;border-radius:6px;min-height:28px;font-size:12.5px}
+#breadcrumbs button:hover{background:var(--panel2);color:var(--text)}
+#breadcrumbs .sep{opacity:.55}
+#breadcrumbs .nav-btn{border:1px solid var(--border);background:var(--panel2);min-width:32px}
+#breadcrumbs .nav-btn:disabled{opacity:.35}
+#editorSplit{display:none;flex:1;min-height:0;flex-direction:row}
+#editorSplit.open{display:flex}
+#editorSplit #editorWrap{flex:1}
+#splitWrap{display:none;flex:1;min-width:0;position:relative;border-left:2px solid var(--border);flex-direction:column}
+#splitWrap.open{display:flex}
+#splitHead{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--panel);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+#splitEditor{flex:1;min-height:0;position:relative}
+body.zen header,body.zen #rail,body.zen #sidebar,body.zen #statusbar,body.zen #mobileNav,body.zen #breadcrumbs{display:none!important}
+body.hide-sidebar #sidebar{display:none!important}
+.panel-scroll{overflow:auto;flex:1;padding:0 12px 18px;display:flex;flex-direction:column;gap:11px}
+.plug-card{border:1px solid var(--border);background:var(--panel2);border-radius:12px;padding:12px}
+.plug-card h3{font-size:14px;margin-bottom:4px}
+.plug-card p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.plug-card a{color:var(--accent)}
+.plug-input{width:100%;min-height:44px;border-radius:9px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:9px 11px;font-size:14px}
+.plug-btn{min-height:44px;border-radius:10px;border:1px solid var(--border);background:var(--panel);font-size:13.5px;padding:8px 13px;font-weight:600}
+.plug-btn:hover{border-color:var(--accent)}
+.plug-btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.plug-btn:disabled{opacity:.5;cursor:not-allowed}
+.plug-btn.danger{color:var(--danger)}
+.plug-item{border:1px solid var(--border);background:var(--panel);border-radius:11px;padding:11px}
+.plug-item h4{font-size:13.5px;margin-bottom:2px;word-break:break-word}
+.plug-item p{font-size:12px;color:var(--muted);line-height:1.5}
+.plug-meta{font-size:11.5px;color:var(--muted);margin-top:5px}
+.plug-badge{display:inline-block;font-size:10.5px;font-weight:700;border:1px solid var(--border);border-radius:99px;padding:2px 8px;margin:5px 4px 0 0;color:var(--muted)}
+.plug-badge.ok{color:var(--ok);border-color:var(--ok)}
+.plug-badge.wait{color:#fbbf24;border-color:#fbbf24}
+.plug-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.plug-actions .plug-btn{flex:1}
+.plug-error{display:none;border:1px solid var(--danger);color:var(--danger);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;background:var(--panel2)}
+.plug-error.show{display:block}
+.switch-row{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px}
+.switch-row input{width:20px;height:20px;flex:none}
+.set-row{display:flex;align-items:center;gap:10px;min-height:48px;font-size:13.5px}
+.set-row label{flex:1}
+.set-row select,.set-row input[type=number]{min-height:42px;border-radius:9px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:7px 10px;font-size:14px;max-width:150px}
+.outline-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 9px;border-radius:8px;font-size:13px;min-height:40px}
+.outline-row:hover{background:var(--panel2)}
+.outline-row .kind{font-size:10px;font-weight:800;border:1px solid var(--border);border-radius:5px;padding:1px 5px;color:var(--accent);flex:none;text-transform:uppercase}
+.outline-row .ln{margin-left:auto;color:var(--muted);font-size:11.5px;flex:none}
+.problem-row{display:flex;gap:8px;width:100%;text-align:left;padding:9px;border-radius:9px;font-size:12.5px;align-items:flex-start}
+.problem-row:hover{background:var(--panel2)}
+.problem-row .sev{flex:none;font-weight:800}
+.problem-row .sev.err{color:var(--danger)}.problem-row .sev.warn{color:#fbbf24}.problem-row .sev.info{color:var(--accent)}
+.problem-row small{display:block;color:var(--muted);margin-top:2px}
+.kb-row{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:8px 10px;min-height:52px}
+.kb-row .info{flex:1;min-width:0}
+.kb-row .info b{font-size:13px;display:block}
+.kb-row .info small{color:var(--muted);font-size:11.5px}
+.kb-key{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--input);border:1px solid var(--border);border-bottom-width:2px;border-radius:7px;padding:5px 8px;white-space:nowrap}
+.kb-row .plug-btn{min-height:40px;padding:5px 10px}
+#paletteBackdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:80;padding:9vh 14px 14px}
+#paletteBackdrop.open{display:block}
+#palette{max-width:640px;margin:0 auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+#paletteInput{width:100%;min-height:52px;border:none;border-bottom:1px solid var(--border);background:var(--input);color:var(--text);padding:12px 15px;font-size:16px;outline:none}
+#paletteList{max-height:52vh;overflow:auto;padding:6px}
+.palette-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 11px;border-radius:9px;font-size:14px;min-height:46px}
+.palette-item .grow{flex:1;min-width:0}
+.palette-item small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.palette-item.sel{background:var(--soft)}
+.palette-item .kb-key{flex:none}
+.tree-ico{width:17px;height:17px;flex:none}
+#statusProblems{cursor:pointer;background:none;color:inherit;font-size:12px;min-height:26px;padding:2px 4px}
+@media (max-width:760px){
+  #btnPluginsTop{display:inline-flex}
+  body[data-view="plugins"] #sidebar,body[data-view="problems"] #sidebar,body[data-view="outline"] #sidebar,body[data-view="settings"] #sidebar{display:flex}
+  .plug-btn,.outline-row{min-height:46px}
+  #paletteBackdrop{padding-top:4vh}
+  #splitWrap{border-left:none;border-top:2px solid var(--border)}
+  #editorSplit{flex-direction:column}
+}
+
 </style>
 </head>
 <body data-view="editor">
@@ -226,22 +334,34 @@ select.hbtn{appearance:none}
     <div class="logo-mark">&lt;/&gt;</div>
     <h1>Nosso Code<small>o código é nosso</small></h1>
   </div>
-  <span class="badge">v0.2 · simulador</span>
+  <span class="badge" id="versionBadge">v0.3</span>
   <span id="saveStatus" aria-live="polite"></span>
   <div class="spacer"></div>
   <button class="hbtn" id="btnHome" title="Tela inicial">⌂ Início</button>
   <button class="hbtn" id="btnFolderTop">📁 Abrir pasta</button>
   <button class="hbtn primary" id="btnPreviewTop">▶ Prévia</button>
   <select class="hbtn" id="themeSelect" aria-label="Tema"></select>
+  <button class="hbtn" id="btnPluginsTop" title="Plugins (Ctrl+Shift+X)">🔌 Plugins</button>
+  <button class="hbtn primary" id="btnInstall" title="Instalar o Nosso Code neste aparelho">⬇ Instalar app</button>
   <button class="hbtn" id="btnHelpTop" title="Ajuda">? Ajuda</button>
 </header>
+
+<div id="updateBanner" role="alert">
+  <span class="grow">✨ <b>Nova versão do Nosso Code disponível</b> <span id="updateVersion"></span> — seu trabalho é salvo antes de atualizar.</span>
+  <button id="btnUpdateNow">Atualizar agora</button>
+  <button id="btnUpdateLater" class="ghost">Depois</button>
+</div>
 
 <div id="main">
   <nav id="rail" aria-label="Seções">
     <button data-panel="files" class="active" title="Arquivos">🗂</button>
     <button data-panel="search" title="Buscar em todos os arquivos">🔎</button>
     <button data-panel="templates" title="Modelos de projeto">🧩</button>
-    <button data-panel="git" title="Git local (GitHub)">🌿</button>
+    <button data-panel="git" title="Git local (GitHub) — Ctrl+Shift+G">🌿</button>
+    <button data-panel="plugins" title="Plugins — Ctrl+Shift+X">🔌</button>
+    <button data-panel="outline" title="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O">🏛</button>
+    <button data-panel="problems" title="Problemas do código">⚠</button>
+    <button data-panel="settings" title="Configurações e atalhos — Ctrl+,">⚙</button>
     <button id="railPreview" title="Prévia ao vivo">▶</button>
     <button id="railConsole" title="Console da prévia">⌨</button>
     <div class="spacer"></div>
@@ -277,15 +397,41 @@ select.hbtn{appearance:none}
       <div id="gitBody"></div>
     </section>
 
+    <section class="side-panel" id="panel-plugins">
+      <div class="side-head"><h2>Plugins</h2></div>
+      <div class="panel-scroll" id="pluginsBody"></div>
+    </section>
+
+    <section class="side-panel" id="panel-outline">
+      <div class="side-head"><h2>Estrutura · classes e métodos</h2></div>
+      <div class="panel-scroll" id="outlineBody"></div>
+    </section>
+
+    <section class="side-panel" id="panel-problems">
+      <div class="side-head"><h2>Problemas</h2></div>
+      <div class="panel-scroll" id="problemsBody"></div>
+    </section>
+
+    <section class="side-panel" id="panel-settings">
+      <div class="side-head"><h2>Configurações</h2></div>
+      <div class="panel-scroll" id="settingsBody"></div>
+    </section>
+
     <section class="side-panel" id="panel-more">
       <div class="side-head"><h2>Mais</h2></div>
       <div class="more-list">
         <button class="more-item" id="moreFolder"><span>📁</span><span class="grow">Abrir pasta do PC<small id="folderHint"></small></span></button>
         <button class="more-item" id="moreGit"><span>🌿</span><span class="grow">Git local (GitHub)<small>Clonar, commitar e enviar sem sair do editor</small></span></button>
+        <button class="more-item" id="morePlugins"><span>🔌</span><span class="grow">Plugins<small>Temas, snippets e ícones do Open VSX</small></span></button>
+        <button class="more-item" id="moreOutline"><span>🏛</span><span class="grow">Estrutura do arquivo<small>Classes, métodos e funções — toque para saltar</small></span></button>
+        <button class="more-item" id="moreProblems"><span>⚠</span><span class="grow">Problemas<small>Erros e avisos do código</small></span></button>
+        <button class="more-item" id="moreSettings"><span>⚙</span><span class="grow">Configurações e atalhos<small>Fonte, tabulação, perfil de atalhos VS Code/Nosso</small></span></button>
+        <button class="more-item" id="moreInstall"><span>⬇</span><span class="grow">Instalar app<small id="installHint">Usar como programa, com ícone próprio</small></span></button>
+        <button class="more-item" id="moreUpdate"><span>✨</span><span class="grow">Buscar atualização<small id="updateHint">Versão atual v0.3</small></span></button>
         <button class="more-item" id="moreSearch"><span>🔎</span><span class="grow">Buscar nos arquivos<small>Procurar texto em todo o projeto</small></span></button>
         <button class="more-item" id="moreConsole"><span>⌨</span><span class="grow">Console da prévia<small>Ver console.log e erros</small></span></button>
         <button class="more-item" id="moreSaveTpl"><span>⭐</span><span class="grow">Salvar como meu modelo<small>Guardar o projeto atual para reusar</small></span></button>
-        <button class="more-item" id="moreHelp"><span>?</span><span class="grow">Como faço para…?<small>Ajuda rápida e limites do simulador</small></span></button>
+        <button class="more-item" id="moreHelp"><span>?</span><span class="grow">Como faço para…?<small>Ajuda rápida, atalhos e limites</small></span></button>
         <button class="more-item" id="moreHome"><span>⌂</span><span class="grow">Tela inicial<small>Voltar para “O que você quer fazer?”</small></span></button>
       </div>
     </section>
@@ -293,15 +439,23 @@ select.hbtn{appearance:none}
 
   <div id="center">
     <div id="tabs" role="tablist"></div>
+    <div id="breadcrumbs" aria-label="Você está em"></div>
+    <div id="editorSplit" class="open">
     <div id="editorWrap">
       <div id="editor"></div>
       <div id="editorFallback">
         <div class="box">
           <h2>O editor não carregou 😕</h2>
-          <p id="fallbackMsg">Neste simulador, o motor do editor (Monaco, o mesmo do VS Code) vem da internet. Verifique sua conexão e tente de novo. Na versão final ele vai embutido no aparelho e funciona offline.</p>
+          <p id="fallbackMsg">O motor do editor (Monaco, o mesmo do VS Code) carrega da internet na primeira visita e depois fica guardado para abrir offline. Verifique sua conexão e tente de novo.</p>
           <button class="hbtn primary" onclick="location.reload()">Tentar de novo</button>
         </div>
       </div>
+    </div>
+    <div id="splitWrap">
+      <div id="splitHead"><span id="splitTitle">Editor dividido</span><span class="spacer"></span>
+        <button class="tool-btn" id="btnCloseSplit">Fechar divisão</button></div>
+      <div id="splitEditor"></div>
+    </div>
     </div>
     <div id="consolePane">
       <div class="pane-head"><span>Console da prévia</span><span class="grow"></span>
@@ -325,7 +479,7 @@ select.hbtn{appearance:none}
       <div class="home-hero">
         <div class="logo-mark">&lt;/&gt;</div>
         <h2>Nosso Code</h2>
-        <p>o código é nosso · v0.2 simulador</p>
+        <p>o código é nosso · v0.3</p>
         <p class="q">O que você quer fazer?</p>
       </div>
       <div class="home-cards">
@@ -341,13 +495,17 @@ select.hbtn{appearance:none}
           <span class="ico">🌿</span><h3>Abrir do GitHub</h3>
           <p>Conectar sua conta, clonar um repositório, editar e enviar commit sem sair daqui.</p>
         </button>
+        <button class="home-card" id="homePlugins">
+          <span class="ico">🔌</span><h3>Plugins</h3>
+          <p>Instalar temas, snippets e ícones do Open VSX, como no VS Code.</p>
+        </button>
         <button class="home-card" id="homeContinue">
           <span class="ico">▶</span><h3 id="homeContinueTitle">Continuar de onde parei</h3>
           <p id="homeContinueHint">Seu projeto guardado neste aparelho, do jeitinho que você deixou.</p>
         </button>
       </div>
-      <p class="home-note">Simulador para validar: o motor do editor (Monaco, o mesmo do VS Code) carrega da internet nesta versão; na versão final ele vai embutido e offline. Nada sai do seu aparelho.<br>
-      <button id="homeHelp">Como funciona? Limites do simulador</button></p>
+      <p class="home-note">O motor do editor é o Monaco, o mesmo do VS Code. Instale o app pelo botão <b>Instalar app</b> para usar como programa e abrir offline depois da primeira visita. Nada sai do seu aparelho sem você mandar.<br>
+      <button id="homeHelp">Como funciona? Atalhos e limites</button></p>
     </div>
   </div>
 </div>
@@ -357,6 +515,7 @@ select.hbtn{appearance:none}
   <span id="statusFile"></span>
   <span id="statusLang"></span>
   <span id="statusPos"></span>
+  <button id="statusProblems" title="Problemas do código">⚠ 0</button>
   <span class="spacer"></span>
   <span id="statusSaved" class="ok"></span>
 </div>
@@ -390,14 +549,22 @@ select.hbtn{appearance:none}
     <div id="diffFallback"></div>
   </div>
 </div>
+<div id="paletteBackdrop">
+  <div id="palette" role="dialog" aria-modal="true" aria-label="Paleta de comandos e busca rápida">
+    <input id="paletteInput" type="text" autocomplete="off" spellcheck="false"
+      placeholder="Digite um comando, arquivo, #classe, @símbolo ou :linha…" aria-label="Buscar comando, arquivo ou classe">
+    <div id="paletteList" role="listbox"></div>
+  </div>
+</div>
+<div id="crtOverlay" aria-hidden="true"></div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
 <script>
 "use strict";
-/* ================= Nosso Code v0.2 (simulador) =================
-   Casca própria + Monaco (motor do VS Code) via CDN neste simulador.
-   Na versão PWA o Monaco será embutido e offline. */
+/* ================= Nosso Code v0.3 =================
+   Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
+   service worker para abrir offline depois da primeira visita. */
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -411,7 +578,8 @@ const THEMES=[
  {id:"emerald-pro",name:"Emerald Pro",monaco:"nc-emerald",base:"vs-dark",bg:"#071916",fg:"#ecfdf5",accent:"#10b981"},
  {id:"solar-warm",name:"Solar Warm",monaco:"nc-solar",base:"vs-dark",bg:"#1e130e",fg:"#fff7ed",accent:"#f97316"},
  {id:"oceano",name:"Oceano",monaco:"nc-oceano",base:"vs-dark",bg:"#062638",fg:"#ecfeff",accent:"#38bdf8"},
- {id:"grafite",name:"Grafite",monaco:"nc-grafite",base:"vs-dark",bg:"#1b1d23",fg:"#f4f4f5",accent:"#fbbf24"}
+ {id:"grafite",name:"Grafite",monaco:"nc-grafite",base:"vs-dark",bg:"#1b1d23",fg:"#f4f4f5",accent:"#fbbf24"},
+ {id:"dos-tela-verde",name:"DOS Tela Verde",monaco:"nc-dos",base:"vs-dark",bg:"#000000",fg:"#33ff66",accent:"#33ff66"}
 ];
 function currentTheme(){const id=document.documentElement.getAttribute("data-theme");return THEMES.find(t=>t.id===id)||THEMES[0];}
 
@@ -452,6 +620,12 @@ function exampleFiles(){return [
   "",
   'console.log("app.js carregou ✓");',
   "",
+  "class Saudacao {",
+  "  constructor(nome) { this.nome = nome; }",
+  "  mensagem() { return \"Olá, \" + this.nome + \"!\"; }",
+  "}",
+  'console.log(new Saudacao("Nosso Code").mensagem());',
+  "",
   'btn.addEventListener("click", () => {',
   "  cliques++;",
   '  saida.textContent = "Você clicou " + cliques + " vez(es) 🎉";',
@@ -465,6 +639,10 @@ function exampleFiles(){return [
   "",
   "var pessoa = new Pessoa(\"Eder\", 39);",
   "pessoa.Apresentar();",
+  "",
+  "var conta = new Conta(1500m);",
+  "conta.Depositar(250m);",
+  "Console.WriteLine($\"Saldo: {conta.Saldo:C}\");",
   "",
   "var numeros = new List<int> { 3, 1, 4, 1, 5 };",
   "Console.WriteLine($\"Soma: {numeros.Count} itens\");",
@@ -485,11 +663,35 @@ function exampleFiles(){return [
   "        Console.WriteLine($\"Olá, eu sou {Nome} e tenho {Idade} anos.\");",
   "    }",
   "}"].join("\n")},
- {path:"dados.json",content:JSON.stringify({nome:"Nosso Code",versao:"0.2",simulador:true,linguagens:["JavaScript","HTML","CSS","C#","Python"],salvaNoAparelho:true},null,2)},
+ {path:"Conta.cs",content:[
+  "// Segunda classe do exemplo: use Ctrl+Shift+O ou busque #Conta",
+  "// para navegar entre as classes do projeto.",
+  "class Conta",
+  "{",
+  "    public decimal Saldo { get; private set; }",
+  "",
+  "    public Conta(decimal saldoInicial)",
+  "    {",
+  "        Saldo = saldoInicial;",
+  "    }",
+  "",
+  "    public void Depositar(decimal valor)",
+  "    {",
+  "        Saldo += valor;",
+  "    }",
+  "",
+  "    public bool Sacar(decimal valor)",
+  "    {",
+  "        if (valor > Saldo) return false;",
+  "        Saldo -= valor;",
+  "        return true;",
+  "    }",
+  "}"].join("\n")},
+ {path:"dados.json",content:JSON.stringify({nome:"Nosso Code",versao:"0.3",simulador:false,linguagens:["JavaScript","HTML","CSS","C#","Python"],salvaNoAparelho:true},null,2)},
  {path:"README.md",content:[
   "# Nosso Code — o código é nosso",
   "",
-  "Simulador v0.2 para validar a ideia: editor de código no navegador,",
+  "v0.3: editor de código no navegador, instalável como app,",
   "com o motor do VS Code (Monaco) e a casca da família Nosso PDF / Nossa Arte.",
   "",
   "## Experimente",
@@ -499,7 +701,8 @@ function exampleFiles(){return [
   "- No PC com Chrome/Edge, **Abrir pasta** edita os arquivos reais da pasta.",
   "",
   "## Limites honestos do simulador",
-  "- O Monaco carrega da internet (CDN); na versão final vai embutido e offline.",
+  "- O Monaco carrega da internet na primeira visita e fica em cache para offline.",
+  "- Ctrl+P abre arquivo, Ctrl+Shift+O navega entre classes e métodos, F12 vai à definição.",
   "- Pasta local só no Chrome/Edge do PC (limite do navegador).",
   "- Terminal real não existe no navegador — rodar `dotnet`/`npm` é no PC.",
   "- C# e Python têm autocomplete leve (palavras-chave, APIs comuns e símbolos do seu código)."].join("\n")}
@@ -683,7 +886,8 @@ function renderTree(){
       const b=document.createElement("button");
       b.className="tree-row"+(f.path===activePath?" active":"")+(dirty.has(f.path)?" dirty":"");
       b.dataset.path=f.path;b.style.paddingLeft=(8+depth*16)+"px";
-      b.innerHTML="<span class='ext'>"+esc(extOf(f.path)||"txt")+"</span><span class='fname'>"+esc(f.path.split("/").pop())+"</span><span class='dot'></span>";
+      const plugIco=typeof pluginIconFor==="function"?pluginIconFor(f.path):null;
+      b.innerHTML=(plugIco?"<img class='tree-ico' alt='' src=\""+plugIco+"\">":"<span class='ext'>"+esc(extOf(f.path)||"txt")+"</span>")+"<span class='fname'>"+esc(f.path.split("/").pop())+"</span><span class='dot'></span>";
       b.title=f.path;
       b.addEventListener("click",()=>{openFile(f.path);setMobileView("editor");});
       tree.appendChild(b);
@@ -751,6 +955,8 @@ function openFile(path,line){
     if(line){editor.revealLineInCenter(line);editor.setPosition({lineNumber:line,column:1});}
     editor.focus();
   }
+  if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
+  if(typeof renderOutline==="function"&&$("#panel-outline").classList.contains("active"))renderOutline();
 }
 function setWorkspace(newFiles,newMode){
   // descarta modelos antigos
@@ -1024,12 +1230,16 @@ function showPanel(name){
   $$(".side-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));
   $$("#rail button[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));
   if(name==="templates")renderTemplates();
+  if(name==="plugins"&&typeof renderPlugins==="function")renderPlugins();
+  if(name==="outline"&&typeof renderOutline==="function")renderOutline();
+  if(name==="problems"&&typeof renderProblems==="function")renderProblems();
+  if(name==="settings"&&typeof renderSettings==="function")renderSettings();
 }
 $$("#rail button[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
 function setMobileView(view){
   document.body.dataset.view=view;
   $$("#mobileNav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-  if(view==="files"||view==="search"||view==="templates"||view==="more"||view==="git")showPanel(view);
+  if(["files","search","templates","more","git","plugins","outline","problems","settings"].includes(view))showPanel(view);
   if(view==="preview"){$("#previewPane").classList.add("open");}
   if(editor)setTimeout(()=>editor.layout(),60);
 }
@@ -1038,6 +1248,14 @@ $$("#mobileNav button").forEach(b=>b.addEventListener("click",()=>{
   if(v==="preview"){refreshPreview();$("#consolePane").classList.add("open");}
 }));
 $("#moreGit").addEventListener("click",()=>{showPanel("git");setMobileView("git");});
+$("#morePlugins").addEventListener("click",()=>{showPanel("plugins");setMobileView("plugins");});
+$("#moreOutline").addEventListener("click",()=>{showPanel("outline");setMobileView("outline");});
+$("#moreProblems").addEventListener("click",()=>{showPanel("problems");setMobileView("problems");});
+$("#moreSettings").addEventListener("click",()=>{showPanel("settings");setMobileView("settings");});
+$("#btnPluginsTop").addEventListener("click",()=>{hideHome();showPanel("plugins");setMobileView("plugins");});
+$("#homePlugins").addEventListener("click",()=>{hideHome();showPanel("plugins");setMobileView("plugins");});
+$("#statusProblems").addEventListener("click",()=>{showPanel("problems");setMobileView("problems");});
+$("#btnCloseSplit").addEventListener("click",()=>toggleSplit());
 $("#homeGit").addEventListener("click",()=>{hideHome();showPanel("git");setMobileView("git");});
 $("#moreSearch").addEventListener("click",()=>{showPanel("search");setMobileView("search");setTimeout(()=>$("#searchInput").focus(),60);});
 $("#moreConsole").addEventListener("click",()=>{setMobileView("editor");$("#consolePane").classList.add("open");});
@@ -1071,35 +1289,60 @@ function updateHome(){
 
 /* ---------- ajuda ---------- */
 function showHelp(){
+  const kb=typeof COMMANDS!=="undefined"?COMMANDS.filter(c=>effectiveCombo(c)).slice(0,26)
+    .map(c=>"<li><b>"+esc(comboLabel(effectiveCombo(c)))+"</b> — "+esc(c.title)+"</li>").join(""):"";
   showModal({title:"Como faço para…?",okText:"Entendi",cancelText:"Fechar",body:[
    "<ul>",
+   "<li><b>Instalar como programa:</b> botão <b>⬇ Instalar app</b> no topo, ou no Chrome/Edge o ícone de instalar na barra de endereço / menu ⋮. Instalado, abre com ícone próprio e offline depois da primeira visita. Quando houver <b>nova versão</b>, um aviso aparece no topo: <b>Atualizar agora</b> salva seu trabalho e vai direto à última.</li>",
+   "<li><b>Navegar entre classes:</b> <b>Ctrl+Shift+O</b> lista classes e métodos do arquivo; <b>Ctrl+P</b> e digite <b>#Conta</b> para achar a classe no projeto inteiro; <b>F12</b> (ou Ctrl+clique) vai à definição; a trilha acima do editor mostra <b>arquivo › classe › método</b> e as setas <b>Alt+←/→</b> voltam e avançam. Painel 🏛 mostra a estrutura.</li>",
+   "<li><b>Plugins:</b> 🔌 busca no <b>Open VSX</b> e instala <b>temas, snippets e ícones</b> de verdade (ex.: Dracula, Material Icon Theme), ou importe um arquivo <b>.vsix</b>. Plugins com código (Prettier, GitLens…) aguardam o motor de extensões — próxima etapa, sem fingir.</li>",
    "<li><b>Ver o site funcionando:</b> toque em <b>▶ Prévia</b>. Ela monta index.html + style.css + app.js e mostra o console embaixo.</li>",
-   "<li><b>Autocomplete:</b> em JavaScript/HTML/CSS/JSON é o IntelliSense de verdade do motor do VS Code — digite <b>document.</b> e veja. Em <b>C# e Python é leve</b>: palavras-chave, atalhos (cw, prop, foreach…), APIs comuns (Console., Math., List&lt;&gt;…) e os nomes do seu próprio código.</li>",
-   "<li><b>Trabalhar na pasta do PC:</b> <b>Abrir pasta</b> no Chrome/Edge do computador. Salvar grava direto nos arquivos reais. O Nosso Code <b>nunca apaga</b> nada da sua pasta.</li>",
-   "<li><b>Não perder nada:</b> tudo salva sozinho neste aparelho, com o horário no topo. Feche e volte que está do mesmo jeito.</li>",
-   "<li><b>Começar rápido:</b> Modelos 🧩 — site, PWA, jogo, console C# — ou salve o seu como meu modelo.</li>",
-   "<li><b>Buscar em tudo:</b> 🔎 procura texto em todos os arquivos e abre na linha certa.</li>",
-   "<li><b>Git local (GitHub):</b> 🌿 conecte com um token seu, clone um repositório, edite, veja as diferenças e envie o commit sem sair daqui. Tudo roda no seu navegador, direto com o GitHub — sem servidor nosso. O token fica só neste aparelho (na sessão, ou lembrado se você marcar) e nunca é exportado.</li>",
-   "<li><b>Onde criar o token:</b> no GitHub, em <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>. Escolha só os repositórios que vai usar e as permissões <b>Contents: leitura e escrita</b>, <b>Metadata: leitura</b> e, para pull request, <b>Pull requests: leitura e escrita</b>. Nunca mande o token para ninguém — cole só no campo do painel Git.</li>",
-   "</ul>",
-   "<b>Limites honestos deste simulador:</b> o motor do editor (Monaco) carrega da internet nesta versão — na final vai embutido e offline. Pasta local só no Chrome/Edge do PC. Terminal real (dotnet, npm) não existe no navegador: para rodar C# de verdade, use o PC. C# completo estilo Visual Studio exigiria o motor Roslyn, que é um passo futuro. <b>Git:</b> por enquanto é GitHub; a pasta local continua salvando os arquivos reais, e o commit completo acontece no modo repositório (🌿). Arquivos binários ou maiores que 512 KB não são clonados para edição — eles ficam intactos no repositório. <b>Plugins do VS Code e login Google:</b> estão no plano, ainda não nesta versão."
+   "<li><b>Autocomplete:</b> JavaScript/HTML/CSS/JSON é o IntelliSense de verdade do motor do VS Code. <b>C# e Python são leves</b>: palavras-chave, atalhos (cw, prop, foreach…), APIs comuns e os nomes do seu código.</li>",
+   "<li><b>Trabalhar na pasta do PC:</b> <b>Abrir pasta</b> no Chrome/Edge. Salvar grava direto nos arquivos reais; o Nosso Code <b>nunca apaga</b> nada da sua pasta.</li>",
+   "<li><b>Git local (GitHub):</b> 🌿 conecte com um token seu, clone, edite, veja diferenças e envie o commit. Tudo roda no navegador, direto com o GitHub. Token só neste aparelho, nunca exportado. Crie em <b>Settings → Developer settings → Fine-grained tokens</b> (Contents leitura/escrita, Metadata leitura, Pull requests para PR).</li>",
+   "<li><b>Tema DOS Tela Verde:</b> tela verde de monitor antigo, fósforo sobre preto, cursor bloco. O efeito CRT (scanlines) desliga em <b>Configurações ⚙</b>.</li>",
+   "<li><b>Atalhos:</b> perfil <b>VS Code</b> ou <b>Nosso Code</b> em Configurações ⚙, onde cada atalho pode ser alterado clicando em <b>Alterar</b> e teclando a combinação. Atalhos vigentes agora:</li>",
+   "</ul><ul>"+kb+"</ul>",
+   "<b>Limites honestos:</b> terminal real (npm, dotnet) e depurador nativo não existem sem servidor — estão mapeados no roteiro de paridade do repositório. Pasta local só no Chrome/Edge do PC. Alguns atalhos o Chrome reserva na aba (Ctrl+W, Ctrl+T, Ctrl+Tab); no app instalado parte libera, e há alternativas nossas em Configurações."
   ].join("")});
 }
 
 /* ---------- temas ---------- */
 function applyTheme(id,announce){
-  const t=THEMES.find(x=>x.id===id)||THEMES[0];
-  document.documentElement.setAttribute("data-theme",t.id);
-  try{localStorage.setItem(LS_THEME,t.id);}catch(e){}
-  $("#themeSelect").value=t.id;
-  if(monacoReady)monaco.editor.setTheme(t.monaco);
-  if(announce)toast("Tema: "+t.name);
+  const fam=THEMES.find(x=>x.id===id);
+  const plug=!fam&&typeof pluginThemes==="function"?pluginThemes().find(x=>x.id===id):null;
+  const t=fam||THEMES[0];
+  document.documentElement.setAttribute("data-theme",plug?(plug.theme.monaco.dark?"dark-studio":"light-paper"):t.id);
+  if(plug)document.documentElement.setAttribute("data-plugin-theme",plug.id);
+  else document.documentElement.removeAttribute("data-plugin-theme");
+  try{localStorage.setItem(LS_THEME,plug?plug.id:t.id);}catch(e){}
+  const sel=$("#themeSelect");
+  if(sel&&[...sel.options].some(o=>o.value===(plug?plug.id:t.id)))sel.value=plug?plug.id:t.id;
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute("content",plug?plug.theme.monaco.colors["editor.background"]:t.bg);
+  if(monacoReady){
+    if(plug)applyPluginThemesToMonaco();
+    monaco.editor.setTheme(plug?monacoThemeFor(plug.id):t.monaco);
+    const dos=t.id==="dos-tela-verde"&&!plug;
+    const cursorOpts={cursorStyle:dos?"block":"line",cursorBlinking:dos?"blink":"smooth"};
+    if(editor)editor.updateOptions(cursorOpts);
+    if(typeof splitEditor!=="undefined"&&splitEditor)splitEditor.updateOptions(cursorOpts);
+  }
+  if(typeof applyEditorSettings==="function")applyEditorSettings();
+  if(announce)toast("Tema: "+(plug?plug.name:t.name));
+}
+function cycleTheme(){
+  const all=typeof allThemes==="function"?allThemes():THEMES;
+  const cur=typeof currentThemeId==="function"?currentThemeId():"dark-studio";
+  const i=all.findIndex(t=>t.id===cur);
+  applyTheme(all[(i+1)%all.length].id,true);
 }
 (function initThemeSelect(){
   const sel=$("#themeSelect");
   for(const t of THEMES){const o=document.createElement("option");o.value=t.id;o.textContent="🎨 "+t.name;sel.appendChild(o);}
   sel.value=currentTheme().id;
   sel.addEventListener("change",()=>applyTheme(sel.value,true));
+  if(typeof rebuildThemeSelect==="function")rebuildThemeSelect();
 })();
 
 /* ---------- autocomplete C# leve ---------- */
@@ -1777,9 +2020,1195 @@ function initGit(){
 }
 </script>
 <script>
+/* ================= v0.3: PWA, atualização, plugins, profissional ================= */
+const APP_VERSION="0.3.0";
+function currentThemeId(){return document.documentElement.getAttribute("data-plugin-theme")||document.documentElement.getAttribute("data-theme")||"dark-studio";}
+const LS_PLUGINS="nosso-code-plugins-v1", LS_SETTINGS="nosso-code-settings-v1", LS_KEYBINDS="nosso-code-keybinds-v1";
+
+/* ---------- configurações do editor ---------- */
+const DEFAULT_SETTINGS={fontSize:14,fontFamily:"Consolas, 'Courier New', monospace",tabSize:2,wordWrap:"off",minimap:true,lineNumbers:"on",saveOnBlur:true,crt:true};
+function loadSettings(){return Object.assign({},DEFAULT_SETTINGS,lsGet(LS_SETTINGS)||{});}
+let ncSettings=loadSettings();
+function saveSettings(){lsSet(LS_SETTINGS,ncSettings);applyEditorSettings();}
+function applyEditorSettings(){
+  const opts={fontSize:ncSettings.fontSize,fontFamily:ncSettings.fontFamily,tabSize:ncSettings.tabSize,
+    wordWrap:ncSettings.wordWrap,minimap:{enabled:!!ncSettings.minimap},lineNumbers:ncSettings.lineNumbers};
+  if(editor)editor.updateOptions(opts);
+  if(splitEditor)splitEditor.updateOptions(opts);
+  document.body.classList.toggle("crt-on",!!ncSettings.crt&&document.documentElement.getAttribute("data-theme")==="dos-tela-verde");
+}
+
+/* ---------- PWA: instalar ---------- */
+let deferredInstallPrompt=null;
+function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;}
+function refreshInstallUI(){
+  const btn=$("#btnInstall");
+  if(isStandalone()){btn.classList.remove("show");$("#installHint").textContent="Já instalado neste aparelho ✓";return;}
+  btn.classList.toggle("show",!!deferredInstallPrompt);
+  $("#installHint").textContent=deferredInstallPrompt?"Toque para instalar com ícone próprio":"Usar como programa, com ícone próprio";
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;refreshInstallUI();});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;refreshInstallUI();toast("Nosso Code instalado ✓ Procure o ícone </> no aparelho.");});
+async function installApp(){
+  if(isStandalone()){toast("O Nosso Code já está instalado neste aparelho ✓");return;}
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    try{const r=await deferredInstallPrompt.userChoice;
+      if(r&&r.outcome==="accepted")toast("Instalando… o ícone </> vai aparecer no aparelho.");
+    }catch(e){}
+    deferredInstallPrompt=null;refreshInstallUI();return;
+  }
+  await showModal({title:"Instalar o Nosso Code",okText:"Entendi",cancelText:"Fechar",body:[
+    "<ul>",
+    "<li><b>Chrome/Edge no PC:</b> clique no ícone de instalar na <b>barra de endereço</b> (um monitor com seta) ou no menu <b>⋮ → Instalar Nosso Code</b>.</li>",
+    "<li><b>Chrome no celular:</b> menu <b>⋮ → Adicionar à tela inicial / Instalar app</b>.</li>",
+    "<li><b>Safari (iPhone/iPad):</b> botão <b>Compartilhar → Adicionar à Tela de Início</b>.</li>",
+    "</ul>",
+    "Instalado, o Nosso Code abre como programa, com o ícone <b>&lt;/&gt;</b> próprio, e funciona offline depois da primeira visita. Se o botão <b>Instalar app</b> aparecer no topo, é só tocar nele."
+  ].join("")});
+}
+
+/* ---------- PWA: service worker + atualização ---------- */
+let swRegistration=null,updateDismissedFor=null,pendingUpdateVersion=null,reloadingForUpdate=false;
+function compareVersions(a,b){
+  const pa=String(a).split(".").map(n=>parseInt(n,10)||0),pb=String(b).split(".").map(n=>parseInt(n,10)||0);
+  for(let i=0;i<3;i++){if(pa[i]!==pb[i])return pa[i]-pb[i];}
+  return 0;
+}
+function showUpdateBanner(version){
+  pendingUpdateVersion=version||pendingUpdateVersion;
+  if(updateDismissedFor&&pendingUpdateVersion&&updateDismissedFor===pendingUpdateVersion)return;
+  $("#updateVersion").textContent=pendingUpdateVersion?("(v"+pendingUpdateVersion+")"):"";
+  $("#updateBanner").classList.add("show");
+}
+function hideUpdateBanner(){$("#updateBanner").classList.remove("show");}
+async function checkForUpdates(manual){
+  let latest=null;
+  try{
+    const res=await fetch("version.json?t="+Date.now(),{cache:"no-store"});
+    if(res.ok){const data=await res.json();latest=data&&data.version;}
+  }catch(e){/* offline ou arquivo local: sem drama */}
+  if(swRegistration){try{await swRegistration.update();}catch(e){}}
+  if(latest&&compareVersions(latest,APP_VERSION)>0){
+    showUpdateBanner(latest);
+    if(manual)toast("Nova versão encontrada: v"+latest+" — toque em Atualizar agora.");
+    return {updated:true,latest};
+  }
+  if(swRegistration&&swRegistration.waiting&&navigator.serviceWorker.controller){
+    showUpdateBanner(latest);
+    return {updated:true,latest};
+  }
+  if(manual)toast("Você já está na última versão ✓ (v"+APP_VERSION+")");
+  return {updated:false,latest};
+}
+async function applyUpdate(){
+  hideUpdateBanner();
+  try{saveWorkspaceMeta();await persist(activePath);}catch(e){}
+  toast("Atualizando para a última versão…");
+  const doReload=()=>{if(!reloadingForUpdate){reloadingForUpdate=true;location.reload();}};
+  if(swRegistration){
+    try{await swRegistration.update();}catch(e){}
+    const waiting=swRegistration.waiting;
+    if(waiting){
+      navigator.serviceWorker.addEventListener("controllerchange",doReload,{once:true});
+      waiting.postMessage({type:"SKIP_WAITING"});
+      setTimeout(doReload,2500);
+      return;
+    }
+  }
+  setTimeout(doReload,350);
+}
+async function initPwa(){
+  refreshInstallUI();
+  $("#btnInstall").addEventListener("click",installApp);
+  $("#moreInstall").addEventListener("click",installApp);
+  $("#moreUpdate").addEventListener("click",()=>checkForUpdates(true));
+  $("#btnUpdateNow").addEventListener("click",applyUpdate);
+  $("#btnUpdateLater").addEventListener("click",()=>{updateDismissedFor=pendingUpdateVersion||"sw";hideUpdateBanner();});
+  $("#updateHint").textContent="Versão atual v"+APP_VERSION+" · tocar para conferir";
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+    try{
+      const head=await fetch("sw.js",{method:"HEAD"}).catch(()=>null);
+      const type=head&&head.headers.get("content-type")||"";
+      if(head&&head.ok&&/javascript/.test(type)){
+        swRegistration=await navigator.serviceWorker.register("sw.js");
+        swRegistration.addEventListener("updatefound",()=>{
+          const nw=swRegistration.installing;
+          if(!nw)return;
+          nw.addEventListener("statechange",()=>{
+            if(nw.state==="installed"&&navigator.serviceWorker.controller)showUpdateBanner(null);
+          });
+        });
+      }
+    }catch(e){/* sem SW (arquivo local etc.): app segue normal */}
+  }
+  checkForUpdates(false);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkForUpdates(false);});
+  setInterval(()=>checkForUpdates(false),30*60*1000);
+}
+
+/* ---------- símbolos: classes, métodos, funções ---------- */
+const SYMBOL_KIND_ICON={class:"🏛",interface:"◇",enum:"☰",struct:"▦",record:"▤",method:"ƒ",function:"ƒ",property:"◆",constructor:"⚙"};
+function extractSymbols(path,content){
+  const ext=extOf(path),lines=String(content||"").split("\n"),out=[];
+  const isPy=ext==="py";
+  let depth=0;const classStack=[]; // {name,depth,line,endLine}
+  const push=(name,kind,line,parent)=>{const s={name,kind,line,path,parent:parent||null,endLine:line};out.push(s);return s;};
+  for(let i=0;i<lines.length;i++){
+    const raw=lines[i],line=raw.trim(),ln=i+1;
+    if(!line||line.startsWith("//")||line.startsWith("#")&&!isPy||line.startsWith("*")){depth+=braceDelta(raw);continue;}
+    while(classStack.length&&classStack[classStack.length-1].opened&&depth<=classStack[classStack.length-1].depth&&ln>classStack[classStack.length-1].line){
+      classStack[classStack.length-1].endLine=ln-1;classStack.pop();
+    }
+    const parent=classStack.length?classStack[classStack.length-1].name:null;
+    let m;
+    if(isPy){
+      const indent=raw.length-raw.trimStart().length;
+      while(classStack.length&&indent<=classStack[classStack.length-1].indent&&ln>classStack[classStack.length-1].line){
+        classStack[classStack.length-1].endLine=ln-1;classStack.pop();
+      }
+      const par=classStack.length?classStack[classStack.length-1].name:null;
+      if((m=line.match(/^class\s+([A-Za-z_]\w*)/))){
+        const s=push(m[1],"class",ln,par);s.indent=indent;classStack.push({name:m[1],depth:0,indent,line:ln,endLine:lines.length,ref:s});
+      }else if((m=line.match(/^(?:async\s+)?def\s+([A-Za-z_]\w*)\s*\(/))){
+        push(m[1],par?(m[1]==="__init__"?"constructor":"method"):"function",ln,par);
+      }
+      continue;
+    }
+    if((m=line.match(/\b(class|interface|enum|record|struct)\s+([A-Za-z_]\w*)/))&&!line.includes("=")){
+      const s=push(m[2],m[1],ln,parent);
+      classStack.push({name:m[2],depth,line:ln,endLine:lines.length,ref:s});
+    }else if((m=line.match(/^(?:export\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/))){
+      push(m[1],"function",ln,parent);
+    }else if((m=line.match(/^(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(?:async\s*)?(?:\([^)]*\)|[A-Za-z_$][\w$]*)\s*=>/))){
+      push(m[1],"function",ln,parent);
+    }else if(parent&&(m=line.match(/^(?:public|private|protected|internal)\s+([A-Z]\w*)\s*\([^;{]*\)\s*(\{|$)/))&&m[1]===parent){
+      push(m[1],"constructor",ln,parent);
+    }else if(parent&&(m=line.match(/^(?:public|private|protected|internal|static|async|override|virtual|sealed|abstract|final|readonly|\s)+[\w<>\[\]?.,]+\s+([A-Za-z_]\w*)\s*\([^;{]*\)\s*(\{|=>|$)/))
+      &&!/^(if|for|foreach|while|switch|catch|return)$/.test(m[1])){
+      push(m[1],m[1]===parent?"constructor":"method",ln,parent);
+    }else if(parent&&(m=line.match(/^(?:public|private|protected|internal|static|readonly|\s)+[\w<>\[\]?]+\s+([A-Z]\w*)\s*\{\s*(get|set)/))){
+      push(m[1],"property",ln,parent);
+    }else if(parent&&(m=line.match(/^(?:async\s+)?(?:get\s+|set\s+)?([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{/))
+      &&!/^(if|for|while|switch|catch|else|return|function)$/.test(m[1])&&["js","mjs","ts","tsx","jsx","java","php"].includes(ext)){
+      push(m[1],m[1]==="constructor"?"constructor":"method",ln,parent);
+    }else if(ext==="php"&&(m=line.match(/^(?:public|private|protected|static|\s)*function\s+([A-Za-z_]\w*)\s*\(/))){
+      push(m[1],parent?"method":"function",ln,parent);
+    }
+    depth+=braceDelta(raw);
+    if(depth<0)depth=0;
+    for(const c of classStack)if(depth>c.depth)c.opened=true;
+  }
+  for(const c of classStack){c.ref.endLine=lines.length;}
+  for(const s of out){if(s.endLine<s.line)s.endLine=s.line;}
+  return out;
+}
+function braceDelta(line){
+  let d=0,inStr=null;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(inStr){if(c===inStr&&line[i-1]!=="\\")inStr=null;continue;}
+    if(c==='"'||c==="'"||c==="`"){inStr=c;continue;}
+    if(c==="/"&&line[i+1]==="/")break;
+    if(c==="{")d++;else if(c==="}")d--;
+  }
+  return d;
+}
+function symbolsOfFile(path){const f=fileByPath(path);return f?extractSymbols(path,f.content):[];}
+function workspaceSymbols(){const all=[];for(const f of files)all.push(...extractSymbols(f.path,f.content));return all;}
+
+/* ---------- navegação: histórico voltar/avançar ---------- */
+const navHistory={stack:[],index:-1};
+function currentLocation(){
+  const pos=editor?editor.getPosition():null;
+  return activePath?{path:activePath,line:pos?pos.lineNumber:1}:null;
+}
+function recordNav(loc){
+  if(!loc||!loc.path)return;
+  const cur=navHistory.stack[navHistory.index];
+  if(cur&&cur.path===loc.path&&cur.line===loc.line)return;
+  navHistory.stack=navHistory.stack.slice(0,navHistory.index+1);
+  navHistory.stack.push(loc);navHistory.index=navHistory.stack.length-1;
+  renderBreadcrumbs();
+}
+function jumpTo(path,line,record=true){
+  if(record){const from=currentLocation();if(from)recordNav(from);}
+  hideHome();setMobileView("editor");
+  openFile(path,line||1);
+  if(record)recordNav({path,line:line||1});
+  renderBreadcrumbs();renderOutline();
+}
+function navBack(){
+  if(navHistory.index<=0){toast("Nada para voltar ainda.");return;}
+  navHistory.index--;const loc=navHistory.stack[navHistory.index];
+  openFile(loc.path,loc.line);setMobileView("editor");renderBreadcrumbs();
+}
+function navForward(){
+  if(navHistory.index>=navHistory.stack.length-1){toast("Nada para avançar.");return;}
+  navHistory.index++;const loc=navHistory.stack[navHistory.index];
+  openFile(loc.path,loc.line);setMobileView("editor");renderBreadcrumbs();
+}
+function renderBreadcrumbs(){
+  const bar=$("#breadcrumbs");if(!bar)return;
+  const pos=editor?editor.getPosition():null;
+  const line=pos?pos.lineNumber:1;
+  const syms=activePath?symbolsOfFile(activePath):[];
+  const cls=syms.filter(s=>["class","interface","enum","struct","record"].includes(s.kind)&&s.line<=line&&s.endLine>=line).pop();
+  const meth=syms.filter(s=>["method","function","constructor"].includes(s.kind)&&s.line<=line&&(!cls||s.parent===cls.name||s.line>=cls.line))
+    .filter(s=>s.line<=line).pop();
+  const methOk=meth&&(!cls||meth.line>=cls.line)&&line<=(meth.endLine>meth.line?meth.endLine:line+40)?meth:null;
+  let h='<button class="nav-btn" id="btnNavBack" title="Voltar (Alt+←)"'+(navHistory.index<=0?" disabled":"")+'>←</button>'
+    +'<button class="nav-btn" id="btnNavForward" title="Avançar (Alt+→)"'+(navHistory.index>=navHistory.stack.length-1?" disabled":"")+'>→</button>';
+  if(activePath){
+    h+='<button data-crumb="file" title="'+esc(activePath)+'">📄 '+esc(activePath)+'</button>';
+    if(cls)h+='<span class="sep">›</span><button data-crumb="class" data-line="'+cls.line+'">🏛 '+esc(cls.name)+'</button>';
+    if(methOk&&methOk.line!==(cls&&cls.line))h+='<span class="sep">›</span><button data-crumb="method" data-line="'+methOk.line+'">ƒ '+esc(methOk.name)+'()</button>';
+  }
+  bar.innerHTML=h;
+  const back=$("#btnNavBack"),fwd=$("#btnNavForward");
+  if(back)back.addEventListener("click",navBack);
+  if(fwd)fwd.addEventListener("click",navForward);
+  bar.querySelectorAll("[data-crumb]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.line)jumpTo(activePath,parseInt(b.dataset.line,10));
+    else jumpTo(activePath,1);
+  }));
+}
+
+/* ---------- outline ---------- */
+function renderOutline(){
+  const body=$("#outlineBody");if(!body)return;
+  if(!activePath){body.innerHTML='<p class="empty-note">Abra um arquivo para ver classes e métodos.</p>';return;}
+  const syms=symbolsOfFile(activePath);
+  let h='<div class="plug-card"><h3>'+esc(activePath)+'</h3><p>Toque numa classe ou método para saltar. Atalho: <b>Ctrl+Shift+O</b>. Para buscar classe no projeto inteiro: <b>Ctrl+P</b> e digite <b>#NomeDaClasse</b>.</p></div>';
+  if(!syms.length)h+='<p class="empty-note">Nenhuma classe, método ou função reconhecido neste arquivo ainda.</p>';
+  for(const s of syms){
+    const indent=s.parent?22:0;
+    h+='<button class="outline-row" data-outline-line="'+s.line+'" style="margin-left:'+indent+'px">'
+      +'<span class="kind">'+esc(s.kind)+'</span><span>'+esc(s.name)+(s.kind==="method"||s.kind==="function"||s.kind==="constructor"?"()":"")+'</span>'
+      +'<span class="ln">linha '+s.line+'</span></button>';
+  }
+  body.innerHTML=h;
+  body.querySelectorAll("[data-outline-line]").forEach(b=>b.addEventListener("click",()=>{
+    jumpTo(activePath,parseInt(b.dataset.outlineLine,10));
+  }));
+}
+
+/* ---------- problemas ---------- */
+function currentProblems(){
+  if(!monacoReady||typeof monaco==="undefined")return [];
+  return monaco.editor.getModelMarkers({}).map(mk=>{
+    const uri=mk.resource?mk.resource.path.replace(/^\/workspace\//,""):"";
+    return {path:decodeURIComponent(uri),line:mk.startLineNumber,column:mk.startColumn,
+      severity:mk.severity,message:mk.message,source:mk.source||""};
+  }).sort((a,b)=>b.severity-a.severity||a.path.localeCompare(b.path)||a.line-b.line);
+}
+function renderProblems(){
+  const body=$("#problemsBody");const probs=currentProblems();
+  const errs=probs.filter(p=>p.severity>=8).length,warns=probs.filter(p=>p.severity===4).length;
+  const badge=$("#statusProblems");
+  if(badge)badge.textContent=(errs?"⛔ "+errs+" ":"")+(warns?"⚠ "+warns:"⚠ 0");
+  if(!body)return;
+  if(!probs.length){
+    body.innerHTML='<div class="plug-card"><h3>Nenhum problema ✓</h3><p>Erros e avisos de JavaScript, TypeScript, JSON e CSS aparecem aqui automaticamente. Toque num problema para ir à linha.</p></div>';
+    return;
+  }
+  body.innerHTML=probs.map((p,i)=>{
+    const sev=p.severity>=8?["err","⛔"]:p.severity===4?["warn","⚠"]:["info","ℹ"];
+    return '<button class="problem-row" data-problem="'+i+'"><span class="sev '+sev[0]+'">'+sev[1]+'</span><span>'+esc(p.message)
+      +'<small>'+esc(p.path)+':'+p.line+':'+p.column+(p.source?" · "+esc(p.source):"")+'</small></span></button>';
+  }).join("");
+  body.querySelectorAll("[data-problem]").forEach(b=>b.addEventListener("click",()=>{
+    const p=probs[parseInt(b.dataset.problem,10)];
+    if(p&&fileByPath(p.path))jumpTo(p.path,p.line);
+  }));
+}
+
+/* ---------- ir à definição / referências / renomear ---------- */
+function wordAtCursor(){
+  if(!editor)return null;
+  const model=editor.getModel(),pos=editor.getPosition();
+  if(!model||!pos)return null;
+  const w=model.getWordAtPosition(pos);
+  return w?w.word:null;
+}
+function goToDefinition(word){
+  const target=word||wordAtCursor();
+  if(!target){toast("Coloque o cursor sobre o nome da classe ou método.");return false;}
+  const syms=workspaceSymbols().filter(s=>s.name===target);
+  const pos=editor?editor.getPosition():null;
+  const def=syms.find(s=>!(s.path===activePath&&pos&&s.line===pos.lineNumber))||syms[0];
+  if(!def){toast("Não achei a definição de “"+target+"” neste projeto. Pode ser de biblioteca externa.");return false;}
+  jumpTo(def.path,def.line);
+  toast("🏛 "+def.kind+" "+def.name+" — "+def.path+":"+def.line);
+  return true;
+}
+function findReferences(word){
+  const target=word||wordAtCursor();
+  if(!target){toast("Coloque o cursor sobre um nome para achar referências.");return [];}
+  const re=new RegExp("\\b"+target.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b");
+  const hits=[];
+  for(const f of files){
+    f.content.split("\n").forEach((ln,i)=>{if(re.test(ln))hits.push({path:f.path,line:i+1,text:ln.trim().slice(0,110)});});
+  }
+  if(!hits.length){toast("Nenhuma referência a “"+target+"” no projeto.");return hits;}
+  openPalette("references",target,hits);
+  return hits;
+}
+async function renameSymbol(){
+  const target=wordAtCursor();
+  if(!target){toast("Coloque o cursor sobre o nome que quer renomear.");return;}
+  const ext=activePath?extOf(activePath):"";
+  if(["js","mjs","ts","tsx","jsx"].includes(ext)&&editor){
+    const action=editor.getAction("editor.action.rename");
+    if(action){editor.focus();await action.run();return;}
+  }
+  const novo=await showModal({title:"Renomear símbolo",body:"Renomear <b>"+esc(target)+"</b> em todo o projeto (classes, métodos e usos):",input:target,okText:"Renomear"});
+  if(!novo||String(novo).trim()===target)return;
+  const name=String(novo).trim();
+  if(!/^[A-Za-z_$][\w$]*$/.test(name)){toast("Nome inválido para símbolo.");return;}
+  const re=new RegExp("\\b"+target.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","g");
+  let count=0;
+  for(const f of files){
+    const matches=f.content.match(re);
+    if(matches){count+=matches.length;f.content=f.content.replace(re,name);
+      const m=models.get(f.path);if(m&&m.getValue()!==f.content)m.setValue(f.content);
+      markDirty(f.path);}
+  }
+  renderOutline();renderBreadcrumbs();
+  toast("Renomeado: "+target+" → "+name+" ("+count+" ocorrência(s))");
+}
+function formatDocument(){
+  if(!editor){toast("Editor ainda carregando…");return;}
+  editor.focus();
+  const action=editor.getAction("editor.action.formatDocument");
+  if(action)action.run().then(()=>toast("Documento formatado ✓")).catch(()=>{});
+  else toast("Formatação não disponível para este tipo de arquivo.");
+}
+</script>
+
+<script>
+/* ---------- comandos + atalhos (perfis VS Code / Nosso Code) ---------- */
+let splitEditor=null,splitPath=null;
+function toggleSplit(){
+  const wrap=$("#splitWrap");
+  if(wrap.classList.contains("open")){wrap.classList.remove("open");if(editor)setTimeout(()=>editor.layout(),60);return;}
+  if(!monacoReady||!editor){toast("Editor ainda carregando…");return;}
+  wrap.classList.add("open");
+  splitPath=activePath;
+  $("#splitTitle").textContent="Dividido · "+(splitPath||"");
+  if(!splitEditor){
+    splitEditor=monaco.editor.create($("#splitEditor"),{
+      model:editor.getModel(),theme:monacoThemeFor(currentThemeId()),
+      automaticLayout:true,minimap:{enabled:false},fontSize:ncSettings.fontSize,
+      fontFamily:ncSettings.fontFamily,tabSize:ncSettings.tabSize,wordWrap:ncSettings.wordWrap,
+      scrollBeyondLastLine:false,padding:{top:10}
+    });
+  }else splitEditor.setModel(editor.getModel());
+  applyEditorSettings();
+  setTimeout(()=>{editor.layout();splitEditor.layout();},60);
+}
+function toggleZen(){
+  document.body.classList.toggle("zen");
+  toast(document.body.classList.contains("zen")?"Modo zen: só o código. Esc para sair.":"Modo zen desligado.");
+  if(editor)setTimeout(()=>editor.layout(),60);
+}
+function goToLinePrompt(){
+  openPalette("line",":");
+}
+const COMMANDS=[
+ {id:"quickOpen",title:"Abrir arquivo rápido",cat:"Navegação",vs:"ctrl+p",nc:"ctrl+p",run:()=>openPalette("files")},
+ {id:"palette",title:"Paleta de comandos",cat:"Navegação",vs:"ctrl+shift+p",nc:"ctrl+shift+p",run:()=>openPalette("commands")},
+ {id:"symbolsFile",title:"Ir para classe/método neste arquivo",cat:"Navegação",vs:"ctrl+shift+o",nc:"ctrl+shift+o",run:()=>openPalette("symbols","@")},
+ {id:"symbolsWorkspace",title:"Ir para classe/símbolo no workspace",cat:"Navegação",vs:"ctrl+t",nc:"alt+shift+c",run:()=>openPalette("workspaceSymbols","#")},
+ {id:"goToLine",title:"Ir para a linha…",cat:"Navegação",vs:"ctrl+g",nc:"ctrl+g",run:goToLinePrompt},
+ {id:"definition",title:"Ir à definição",cat:"Navegação",vs:"f12",nc:"f12",run:()=>goToDefinition()},
+ {id:"references",title:"Achar referências",cat:"Navegação",vs:"shift+f12",nc:"shift+f12",run:()=>findReferences()},
+ {id:"renameSymbol",title:"Renomear símbolo",cat:"Edição",vs:"f2",nc:"f2",run:renameSymbol},
+ {id:"navBack",title:"Voltar na navegação",cat:"Navegação",vs:"alt+arrowleft",nc:"alt+arrowleft",run:navBack},
+ {id:"navForward",title:"Avançar na navegação",cat:"Navegação",vs:"alt+arrowright",nc:"alt+arrowright",run:navForward},
+ {id:"search",title:"Buscar em todos os arquivos",cat:"Navegação",vs:"ctrl+shift+f",nc:"ctrl+shift+f",run:()=>{hideHome();showPanel("search");setMobileView("search");setTimeout(()=>$("#searchInput").focus(),60);}},
+ {id:"explorer",title:"Explorador de arquivos",cat:"Painéis",vs:"ctrl+shift+e",nc:"ctrl+shift+e",run:()=>{hideHome();showPanel("files");setMobileView("files");}},
+ {id:"git",title:"Git local (GitHub)",cat:"Painéis",vs:"ctrl+shift+g",nc:"alt+g",run:()=>{hideHome();showPanel("git");setMobileView("git");}},
+ {id:"plugins",title:"Plugins",cat:"Painéis",vs:"ctrl+shift+x",nc:"alt+p",run:()=>{hideHome();showPanel("plugins");setMobileView("plugins");}},
+ {id:"templates",title:"Modelos de projeto",cat:"Painéis",vs:"ctrl+shift+m",nc:"alt+m",run:()=>{hideHome();showPanel("templates");setMobileView("templates");}},
+ {id:"outline",title:"Estrutura: classes e métodos",cat:"Painéis",vs:"ctrl+shift+u",nc:"alt+o",run:()=>{hideHome();renderOutline();showPanel("outline");setMobileView("outline");}},
+ {id:"problems",title:"Problemas do código",cat:"Painéis",vs:"ctrl+shift+ç",nc:"alt+shift+p",run:()=>{hideHome();renderProblems();showPanel("problems");setMobileView("problems");}},
+ {id:"settings",title:"Configurações e atalhos",cat:"Painéis",vs:"ctrl+,",nc:"ctrl+,",run:()=>{hideHome();renderSettings();showPanel("settings");setMobileView("settings");}},
+ {id:"save",title:"Salvar",cat:"Arquivo",vs:"ctrl+s",nc:"ctrl+s",run:()=>{persist(activePath);toast("Salvo ✓ "+nowTime());}},
+ {id:"newFile",title:"Novo arquivo",cat:"Arquivo",vs:"ctrl+alt+n",nc:"alt+n",run:newFile},
+ {id:"openFolder",title:"Abrir pasta do PC",cat:"Arquivo",vs:"ctrl+k ctrl+o",nc:"alt+shift+a",run:openFolder},
+ {id:"closeTab",title:"Fechar aba",cat:"Arquivo",vs:"ctrl+w",nc:"alt+w",run:()=>{if(activePath)closeTab(activePath);},reserved:"O Chrome usa Ctrl+W para fechar a aba do navegador; no app instalado ele pode funcionar. Alternativa nossa: Alt+W."},
+ {id:"nextTab",title:"Próxima aba",cat:"Arquivo",vs:"ctrl+tab",nc:"alt+tab",run:()=>{if(openTabs.length<2)return;const i=openTabs.indexOf(activePath);openFile(openTabs[(i+1)%openTabs.length]);},reserved:"Ctrl+Tab troca de aba no Chrome; alternativa nossa: Alt+Tab aqui dentro pode trocar de janela — use a paleta ou clique na aba."},
+ {id:"toggleSidebar",title:"Mostrar/ocultar barra lateral",cat:"Painéis",vs:"ctrl+b",nc:"ctrl+b",run:()=>{document.body.classList.toggle("hide-sidebar");if(editor)setTimeout(()=>editor.layout(),60);}},
+ {id:"togglePanel",title:"Painel inferior (console)",cat:"Painéis",vs:"ctrl+j",nc:"ctrl+j",run:()=>{$("#consolePane").classList.toggle("open");if(editor)setTimeout(()=>editor.layout(),60);}},
+ {id:"toggleConsole",title:"Console da prévia",cat:"Painéis",vs:"ctrl+`",nc:"ctrl+`",run:()=>{$("#consolePane").classList.toggle("open");if(editor)setTimeout(()=>editor.layout(),60);}},
+ {id:"preview",title:"Prévia ao vivo",cat:"Nosso Code",vs:"alt+shift+v",nc:"alt+v",run:()=>$("#btnPreviewTop").click()},
+ {id:"format",title:"Formatar documento",cat:"Edição",vs:"shift+alt+f",nc:"shift+alt+f",run:formatDocument},
+ {id:"comment",title:"Comentar/descomentar linha",cat:"Edição",vs:"ctrl+/",nc:"ctrl+/",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.commentLine",null);}}},
+ {id:"moveLineUp",title:"Mover linha para cima",cat:"Edição",vs:"alt+arrowup",nc:"alt+arrowup",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.moveLinesUpAction",null);}}},
+ {id:"moveLineDown",title:"Mover linha para baixo",cat:"Edição",vs:"alt+arrowdown",nc:"alt+arrowdown",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.moveLinesDownAction",null);}}},
+ {id:"dupLineUp",title:"Duplicar linha para cima",cat:"Edição",vs:"shift+alt+arrowup",nc:"shift+alt+arrowup",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.copyLinesUpAction",null);}}},
+ {id:"dupLineDown",title:"Duplicar linha para baixo",cat:"Edição",vs:"shift+alt+arrowdown",nc:"shift+alt+arrowdown",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.copyLinesDownAction",null);}}},
+ {id:"nextOccurrence",title:"Selecionar próxima ocorrência",cat:"Edição",vs:"ctrl+d",nc:"ctrl+d",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.addSelectionToNextFindMatch",null);}}},
+ {id:"allOccurrences",title:"Selecionar todas as ocorrências",cat:"Edição",vs:"ctrl+shift+l",nc:"ctrl+shift+l",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.selectHighlights",null);}}},
+ {id:"suggest",title:"Sugestões (autocomplete)",cat:"Edição",vs:"ctrl+space",nc:"ctrl+space",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","editor.action.triggerSuggest",{});}}},
+ {id:"undo",title:"Desfazer",cat:"Edição",vs:"ctrl+z",nc:"ctrl+z",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","undo",null);}}},
+ {id:"redo",title:"Refazer",cat:"Edição",vs:"ctrl+y",nc:"ctrl+y",native:true,run:()=>{if(editor){editor.focus();editor.trigger("kb","redo",null);}}},
+ {id:"split",title:"Dividir editor",cat:"Painéis",vs:"ctrl+\\",nc:"alt+d",run:toggleSplit},
+ {id:"zen",title:"Modo zen (só o código)",cat:"Painéis",vs:"ctrl+k z",nc:"alt+z",run:toggleZen},
+ {id:"home",title:"Tela inicial",cat:"Nosso Code",vs:"alt+shift+h",nc:"alt+h",run:showHome},
+ {id:"install",title:"Instalar app",cat:"Nosso Code",vs:"alt+shift+i",nc:"alt+i",run:installApp},
+ {id:"checkUpdate",title:"Buscar atualização",cat:"Nosso Code",vs:"alt+shift+u",nc:"alt+u",run:()=>checkForUpdates(true)},
+ {id:"cycleTheme",title:"Trocar tema (próximo)",cat:"Nosso Code",vs:"ctrl+k ctrl+t",nc:"alt+t",run:cycleTheme},
+ {id:"themeDos",title:"Tema: DOS Tela Verde",cat:"Temas",vs:"",nc:"",run:()=>applyTheme("dos-tela-verde",true)},
+ {id:"keybindProfile",title:"Atalhos: alternar perfil VS Code / Nosso Code",cat:"Configurações",vs:"",nc:"",run:()=>setKeybindProfile(keybindState.profile==="vscode"?"nosso":"vscode",true)},
+ {id:"help",title:"Ajuda: como faço para…?",cat:"Nosso Code",vs:"f1",nc:"alt+shift+?",run:showHelp}
+];
+let keybindState=Object.assign({profile:"vscode",custom:{}},lsGet(LS_KEYBINDS)||{});
+function saveKeybinds(){lsSet(LS_KEYBINDS,keybindState);}
+function commandById(id){return COMMANDS.find(c=>c.id===id);}
+function normalizeCombo(combo){
+  if(!combo||combo==="__none__")return combo||"";
+  return combo.split(" ").map(part=>{
+    const keys=part.split("+");
+    const mods=["ctrl","alt","shift"].filter(m=>keys.includes(m));
+    const rest=keys.filter(k=>!["ctrl","alt","shift"].includes(k));
+    return mods.concat(rest).join("+");
+  }).join(" ");
+}
+function comboFor(cmd){
+  if(keybindState.custom[cmd.id])return normalizeCombo(keybindState.custom[cmd.id]);
+  return normalizeCombo(keybindState.profile==="vscode"?cmd.vs:cmd.nc);
+}
+function comboOrigin(cmd){
+  if(keybindState.custom[cmd.id])return "personalizado";
+  return keybindState.profile==="vscode"?"VS Code":"Nosso Code";
+}
+function comboLabel(combo){
+  if(!combo)return "—";
+  return combo.split(" ").map(part=>part.split("+").map(k=>{
+    const map={ctrl:"Ctrl",shift:"Shift",alt:"Alt",arrowleft:"←",arrowright:"→",arrowup:"↑",arrowdown:"↓",space:"Espaço",tab:"Tab","`":"`",",":",","\\":"\\"};
+    return map[k]||k.toUpperCase();
+  }).join("+")).join(" ");
+}
+function eventCombo(e){
+  const parts=[];
+  if(e.ctrlKey||e.metaKey)parts.push("ctrl");
+  if(e.altKey)parts.push("alt");
+  if(e.shiftKey)parts.push("shift");
+  let key=e.key.toLowerCase();
+  if(key===" ")key="space";
+  if(key==="dead")key=e.code.replace("Key","").toLowerCase();
+  if(["control","alt","shift","meta"].includes(key))return null;
+  parts.push(key);
+  return parts.join("+");
+}
+let chordPending=null,chordTimer=null;
+let capturingKeybind=null;
+document.addEventListener("keydown",e=>{
+  if(capturingKeybind){
+    e.preventDefault();e.stopPropagation();
+    if(e.key==="Escape"){capturingKeybind=null;renderSettings();return;}
+    const combo=eventCombo(e);
+    if(combo)finishCapture(combo);
+    return;
+  }
+  const paletteOpen=$("#paletteBackdrop").classList.contains("open");
+  if(paletteOpen)return; // a paleta trata as próprias teclas
+  const combo=eventCombo(e);
+  if(!combo)return;
+  // acorde de duas teclas (ex.: Ctrl+K Ctrl+O / Ctrl+K Z)
+  if(chordPending){
+    const full=chordPending+" "+combo;
+    const cmd=COMMANDS.find(c=>comboFor(c)===full);
+    clearTimeout(chordTimer);chordPending=null;
+    if(cmd){e.preventDefault();cmd.run();return;}
+  }
+  const chordStart=COMMANDS.some(c=>(comboFor(c)||"").startsWith(combo+" "));
+  if(chordStart){chordPending=combo;clearTimeout(chordTimer);chordTimer=setTimeout(()=>chordPending=null,1200);e.preventDefault();return;}
+  const cmd=COMMANDS.find(c=>comboFor(c)===combo);
+  if(!cmd)return;
+  const inEditor=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".monaco-editor");
+  const inInput=/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||"")&&!inEditor;
+  if(cmd.native&&inEditor){e.preventDefault();e.stopPropagation();cmd.run();return;}
+  if(inInput&&!["ctrl+p","ctrl+shift+p","ctrl+s","escape"].includes(combo)&&!combo.startsWith("ctrl+shift+"))return;
+  e.preventDefault();e.stopPropagation();
+  try{const r=cmd.run();if(r&&r.catch)r.catch(()=>{});}catch(err){}
+},true);
+function setKeybindProfile(profile,announce){
+  keybindState.profile=profile;saveKeybinds();
+  if(announce)toast("Perfil de atalhos: "+(profile==="vscode"?"VS Code":"Nosso Code"));
+  renderSettings();
+}
+async function finishCapture(combo){
+  const id=capturingKeybind;capturingKeybind=null;
+  const conflict=COMMANDS.find(c=>c.id!==id&&comboFor(c)===combo);
+  if(conflict){
+    const ok=await showModal({title:"Atalho já usado",
+      body:"<b>"+esc(comboLabel(combo))+"</b> já é o atalho de <b>"+esc(conflict.title)+"</b>. Substituir? O outro comando fica sem atalho até você definir outro.",
+      okText:"Substituir",cancelText:"Cancelar"});
+    if(!ok){renderSettings();return;}
+    keybindState.custom[conflict.id]="__none__";
+  }
+  keybindState.custom[id]=combo;saveKeybinds();renderSettings();
+  toast("Atalho salvo: "+comboLabel(combo)+" → "+commandById(id).title);
+}
+function effectiveCombo(cmd){
+  const c=comboFor(cmd);
+  return c==="__none__"?"":c;
+}
+
+/* ---------- paleta / abertura rápida ---------- */
+let paletteMode="commands",paletteItems=[],paletteSel=0,paletteExtra=null;
+function fuzzyScore(query,text){
+  query=query.toLowerCase();text=text.toLowerCase();
+  if(!query)return 1;
+  if(text.includes(query))return 100-text.indexOf(query);
+  let qi=0,score=0;
+  for(let i=0;i<text.length&&qi<query.length;i++)if(text[i]===query[qi]){qi++;score+=2;}
+  return qi===query.length?score:-1;
+}
+function openPalette(mode,prefix,extra){
+  paletteMode=mode||"commands";paletteExtra=extra||null;
+  const input=$("#paletteInput");
+  input.value=prefix||(paletteMode==="commands"?">":paletteMode==="symbols"?"@":paletteMode==="workspaceSymbols"?"#":paletteMode==="line"?":":"");
+  $("#paletteBackdrop").classList.add("open");
+  renderPalette();
+  setTimeout(()=>{input.focus();input.setSelectionRange(input.value.length,input.value.length);},30);
+}
+function closePalette(){$("#paletteBackdrop").classList.remove("open");if(editor)editor.focus();}
+function paletteQuery(){
+  const v=$("#paletteInput").value;
+  if(v.startsWith(">"))return {mode:"commands",q:v.slice(1).trim()};
+  if(v.startsWith("@"))return {mode:"symbols",q:v.slice(1).trim()};
+  if(v.startsWith("#"))return {mode:"workspaceSymbols",q:v.slice(1).trim()};
+  if(v.startsWith(":"))return {mode:"line",q:v.slice(1).trim()};
+  if(paletteMode==="references")return {mode:"references",q:v.trim()};
+  return {mode:"files",q:v.trim()};
+}
+function renderPalette(){
+  const {mode,q}=paletteQuery();
+  let items=[];
+  if(mode==="commands"){
+    items=COMMANDS.map(c=>({title:c.title,sub:c.cat,shortcut:comboLabel(effectiveCombo(c)),score:fuzzyScore(q,c.title+" "+c.cat),run:c.run}))
+      .filter(i=>i.score>=0).sort((a,b)=>b.score-a.score);
+    // temas da família e de plugin também são comandos
+    for(const t of allThemes()){
+      const title="Tema: "+t.name;
+      const sc=fuzzyScore(q,title);
+      if(sc>=0)items.push({title,sub:"Temas",shortcut:"",score:sc-1,run:()=>applyTheme(t.id,true)});
+    }
+    items.sort((a,b)=>b.score-a.score);
+  }else if(mode==="files"){
+    items=files.map(f=>({title:f.path,sub:langLabel(f.path),score:fuzzyScore(q,f.path),run:()=>jumpTo(f.path,1)}))
+      .filter(i=>i.score>=0).sort((a,b)=>b.score-a.score);
+  }else if(mode==="symbols"){
+    items=symbolsOfFile(activePath).map(s=>({title:(SYMBOL_KIND_ICON[s.kind]||"")+" "+s.name+(s.parent?"  ·  "+s.parent:""),
+      sub:s.kind+" · "+activePath+":"+s.line,score:fuzzyScore(q,s.name),run:()=>jumpTo(s.path,s.line)}))
+      .filter(i=>i.score>=0).sort((a,b)=>b.score-a.score);
+  }else if(mode==="workspaceSymbols"){
+    items=workspaceSymbols().map(s=>({title:(SYMBOL_KIND_ICON[s.kind]||"")+" "+s.name+(s.parent?"  ·  "+s.parent:""),
+      sub:s.kind+" · "+s.path+":"+s.line,score:fuzzyScore(q,s.name),run:()=>jumpTo(s.path,s.line)}))
+      .filter(i=>i.score>=0).sort((a,b)=>b.score-a.score).slice(0,60);
+  }else if(mode==="line"){
+    const n=parseInt(q,10);
+    const total=activePath&&fileByPath(activePath)?fileByPath(activePath).content.split("\n").length:0;
+    items=n>0?[{title:"Ir para a linha "+Math.min(n,total),sub:activePath+" · "+total+" linhas",score:1,run:()=>jumpTo(activePath,Math.min(n,total))}]
+      :[{title:"Digite o número da linha",sub:activePath||"",score:1,run:()=>{}}];
+  }else if(mode==="references"){
+    items=(paletteExtra||[]).map(h=>({title:h.path+":"+h.line,sub:h.text,score:fuzzyScore(q,h.path+" "+h.text),run:()=>jumpTo(h.path,h.line)}))
+      .filter(i=>i.score>=0);
+  }
+  paletteItems=items.slice(0,80);paletteSel=0;
+  const list=$("#paletteList");
+  list.innerHTML=paletteItems.length?paletteItems.map((it,i)=>
+    '<button class="palette-item'+(i===paletteSel?" sel":"")+'" data-pal="'+i+'" role="option">'
+    +'<span class="grow">'+esc(it.title)+(it.sub?'<small>'+esc(it.sub)+'</small>':"")+'</span>'
+    +(it.shortcut?'<span class="kb-key">'+esc(it.shortcut)+'</span>':"")+'</button>').join("")
+    :'<p class="empty-note">Nada encontrado. Dicas: <b>&gt;</b> comandos · <b>@</b> classes deste arquivo · <b>#</b> classe no projeto · <b>:</b> linha.</p>';
+  list.querySelectorAll("[data-pal]").forEach(b=>b.addEventListener("click",()=>{
+    const it=paletteItems[parseInt(b.dataset.pal,10)];closePalette();if(it)it.run();
+  }));
+}
+function paletteMove(delta){
+  if(!paletteItems.length)return;
+  paletteSel=(paletteSel+delta+paletteItems.length)%paletteItems.length;
+  $$("#paletteList .palette-item").forEach((el,i)=>el.classList.toggle("sel",i===paletteSel));
+  const sel=$("#paletteList .palette-item.sel");
+  if(sel)sel.scrollIntoView({block:"nearest"});
+}
+function initPalette(){
+  const input=$("#paletteInput");
+  input.addEventListener("input",renderPalette);
+  input.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"){e.preventDefault();paletteMove(1);}
+    else if(e.key==="ArrowUp"){e.preventDefault();paletteMove(-1);}
+    else if(e.key==="Enter"){e.preventDefault();const it=paletteItems[paletteSel];closePalette();if(it)it.run();}
+    else if(e.key==="Escape"){e.preventDefault();closePalette();}
+  });
+  $("#paletteBackdrop").addEventListener("click",e=>{if(e.target.id==="paletteBackdrop")closePalette();});
+}
+
+/* ---------- configurações + editor de atalhos ---------- */
+let kbSearch="";
+function renderSettings(){
+  const body=$("#settingsBody");if(!body)return;
+  const s=ncSettings;
+  let h='<div class="plug-card"><h3>Editor</h3>'
+    +'<div class="set-row"><label for="setFontSize">Tamanho da fonte</label><input type="number" id="setFontSize" min="10" max="28" value="'+s.fontSize+'"></div>'
+    +'<div class="set-row"><label for="setFontFamily">Fonte do código</label><select id="setFontFamily">'
+    +["Consolas, 'Courier New', monospace","'Cascadia Code', Consolas, monospace","'JetBrains Mono', Consolas, monospace","ui-monospace, Menlo, monospace"]
+      .map(f=>'<option value="'+esc(f)+'"'+(s.fontFamily===f?" selected":"")+'>'+esc(f.split(",")[0].replace(/'/g,""))+'</option>').join("")
+    +'</select></div>'
+    +'<div class="set-row"><label for="setTabSize">Tabulação (espaços)</label><select id="setTabSize">'
+    +[2,4,8].map(n=>'<option value="'+n+'"'+(s.tabSize===n?" selected":"")+'>'+n+'</option>').join("")+'</select></div>'
+    +'<div class="set-row"><label for="setWrap">Quebra de linha</label><select id="setWrap">'
+    +'<option value="off"'+(s.wordWrap==="off"?" selected":"")+'>Desligada</option><option value="on"'+(s.wordWrap==="on"?" selected":"")+'>Ligada</option></select></div>'
+    +'<div class="set-row"><label for="setLineNumbers">Números de linha</label><select id="setLineNumbers">'
+    +'<option value="on"'+(s.lineNumbers==="on"?" selected":"")+'>Mostrar</option><option value="off"'+(s.lineNumbers==="off"?" selected":"")+'>Esconder</option>'
+    +'<option value="relative"'+(s.lineNumbers==="relative"?" selected":"")+'>Relativos</option></select></div>'
+    +'<label class="switch-row"><input type="checkbox" id="setMinimap"'+(s.minimap?" checked":"")+'> Minimapa (mapa do código)</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setSaveBlur"'+(s.saveOnBlur?" checked":"")+'> Salvar ao sair do editor</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setCrt"'+(s.crt?" checked":"")+'> Efeito CRT no tema DOS Tela Verde (scanlines suaves)</label>'
+    +'</div>';
+  h+='<div class="plug-card"><h3>App</h3><p>Versão atual: <b>v'+APP_VERSION+'</b>'
+    +(isStandalone()?" · instalado neste aparelho ✓":"")+'</p>'
+    +'<div class="plug-actions"><button class="plug-btn" id="setInstall">⬇ Instalar app</button>'
+    +'<button class="plug-btn" id="setCheckUpdate">✨ Buscar atualização</button></div></div>';
+  h+='<div class="plug-card"><h3>Perfil de atalhos</h3>'
+    +'<p>Use os atalhos que você já conhece do <b>VS Code</b> ou os <b>nossos</b>, pensados para o Nosso Code. Personalizações valem nos dois.</p>'
+    +'<div class="set-row"><label for="kbProfile">Perfil</label><select id="kbProfile">'
+    +'<option value="vscode"'+(keybindState.profile==="vscode"?" selected":"")+'>VS Code</option>'
+    +'<option value="nosso"'+(keybindState.profile==="nosso"?" selected":"")+'>Nosso Code</option></select></div>'
+    +'<p>Alguns atalhos o Chrome reserva (Ctrl+W fechar aba, Ctrl+T nova aba, Ctrl+Tab): na aba do navegador eles não chegam ao app; no app instalado, parte deles libera. Cada comando abaixo mostra a alternativa quando existe.</p></div>';
+  h+='<div class="plug-card"><h3>Atalhos</h3>'
+    +'<input class="plug-input" id="kbSearch" type="search" placeholder="Buscar comando…" value="'+esc(kbSearch)+'" aria-label="Buscar comando">'
+    +'<div class="plug-actions"><button class="plug-btn danger" id="kbResetAll">Restaurar todos os padrões</button></div></div>';
+  const q=kbSearch.toLowerCase();
+  for(const c of COMMANDS){
+    if(q&&!(c.title+" "+c.cat).toLowerCase().includes(q))continue;
+    const combo=effectiveCombo(c);
+    h+='<div class="kb-row" data-kb="'+c.id+'"><div class="info"><b>'+esc(c.title)+'</b><small>'+esc(c.cat)+' · '+esc(comboOrigin(c))
+      +(c.reserved?" · ⚠ "+esc(c.reserved):"")+'</small></div>'
+      +'<span class="kb-key">'+esc(capturingKeybind===c.id?"tecle…":comboLabel(combo))+'</span>'
+      +'<button class="plug-btn" data-kb-change="'+c.id+'">Alterar</button>'
+      +(keybindState.custom[c.id]?'<button class="plug-btn" data-kb-reset="'+c.id+'" title="Restaurar padrão">↺</button>':"")
+      +'</div>';
+  }
+  body.innerHTML=h;
+  const bind=(id,fn)=>{const el=$(id);if(el)el.addEventListener("change",fn);};
+  bind("#setFontSize",e=>{ncSettings.fontSize=Math.min(28,Math.max(10,parseInt(e.target.value,10)||14));saveSettings();});
+  bind("#setFontFamily",e=>{ncSettings.fontFamily=e.target.value;saveSettings();});
+  bind("#setTabSize",e=>{ncSettings.tabSize=parseInt(e.target.value,10);saveSettings();});
+  bind("#setWrap",e=>{ncSettings.wordWrap=e.target.value;saveSettings();});
+  bind("#setLineNumbers",e=>{ncSettings.lineNumbers=e.target.value;saveSettings();});
+  bind("#setMinimap",e=>{ncSettings.minimap=e.target.checked;saveSettings();});
+  bind("#setSaveBlur",e=>{ncSettings.saveOnBlur=e.target.checked;saveSettings();});
+  bind("#setCrt",e=>{ncSettings.crt=e.target.checked;saveSettings();});
+  bind("#kbProfile",e=>setKeybindProfile(e.target.value,true));
+  $("#setInstall").addEventListener("click",installApp);
+  $("#setCheckUpdate").addEventListener("click",()=>checkForUpdates(true));
+  const search=$("#kbSearch");
+  search.addEventListener("input",()=>{kbSearch=search.value;const pos=search.selectionStart;renderSettings();
+    const again=$("#kbSearch");again.focus();again.setSelectionRange(pos,pos);});
+  $("#kbResetAll").addEventListener("click",async()=>{
+    const ok=await showModal({title:"Restaurar atalhos",body:"Apagar todas as personalizações e voltar aos padrões do perfil <b>"+(keybindState.profile==="vscode"?"VS Code":"Nosso Code")+"</b>?",okText:"Restaurar tudo"});
+    if(!ok)return;
+    keybindState.custom={};saveKeybinds();renderSettings();toast("Atalhos restaurados ✓");
+  });
+  body.querySelectorAll("[data-kb-change]").forEach(b=>b.addEventListener("click",()=>{
+    capturingKeybind=b.dataset.kbChange;renderSettings();
+    toast("Tecle a nova combinação para “"+commandById(capturingKeybind).title+"” (Esc cancela).");
+  }));
+  body.querySelectorAll("[data-kb-reset]").forEach(b=>b.addEventListener("click",()=>{
+    delete keybindState.custom[b.dataset.kbReset];saveKeybinds();renderSettings();
+  }));
+}
+</script>
+
+<script>
+/* ---------- plugins (Open VSX, camada declarativa) ---------- */
+const OPENVSX_API="https://open-vsx.org/api";
+const PLUGIN_TEST_LIST=[
+ {ns:"esbenp",name:"prettier-vscode",label:"Prettier",what:"Formatação de código",state:"motor"},
+ {ns:"PKief",name:"material-icon-theme",label:"Material Icon Theme",what:"Ícones de arquivos e pastas",state:"agora"},
+ {ns:"usernamehw",name:"errorlens",label:"Error Lens",what:"Erros escritos no fim da linha",state:"motor"},
+ {ns:"streetsidesoftware",name:"code-spell-checker",label:"Code Spell Checker",what:"Corretor ortográfico do código",state:"motor"},
+ {ns:"eamodio",name:"gitlens",label:"GitLens",what:"Histórico e blame do Git",state:"motor"},
+ {ns:"dracula-theme",name:"theme-dracula",label:"Dracula Theme",what:"Tema escuro popular",state:"agora"}
+];
+let pluginState={installed:[],results:[],searching:false,error:"",query:""};
+function loadPlugins(){pluginState.installed=lsGet(LS_PLUGINS)||[];}
+function savePlugins(){
+  const ok=lsSet(LS_PLUGINS,pluginState.installed);
+  if(!ok)toast("⚠ Sem espaço neste aparelho para guardar o plugin.");
+  return ok;
+}
+function installedPlugin(id){return pluginState.installed.find(p=>p.id===id);}
+
+/* --- zip mínimo (.vsix): lê só as entradas pedidas --- */
+async function unzipEntries(buffer,wanted){
+  const view=new DataView(buffer),bytes=new Uint8Array(buffer);
+  let eocd=-1;
+  for(let i=bytes.length-22;i>=Math.max(0,bytes.length-66000);i--){
+    if(view.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0)throw new Error("arquivo .vsix inválido (não é um zip)");
+  const count=view.getUint16(eocd+10,true);
+  let off=view.getUint32(eocd+16,true);
+  const entries=new Map();
+  const dec=new TextDecoder();
+  for(let n=0;n<count;n++){
+    if(view.getUint32(off,true)!==0x02014b50)break;
+    const method=view.getUint16(off+10,true);
+    const compSize=view.getUint32(off+20,true);
+    const nameLen=view.getUint16(off+28,true);
+    const extraLen=view.getUint16(off+30,true);
+    const commentLen=view.getUint16(off+32,true);
+    const localOff=view.getUint32(off+42,true);
+    const name=dec.decode(bytes.subarray(off+46,off+46+nameLen));
+    entries.set(name,{method,compSize,localOff});
+    off+=46+nameLen+extraLen+commentLen;
+  }
+  async function read(name){
+    const e=entries.get(name);
+    if(!e)return null;
+    const lNameLen=view.getUint16(e.localOff+26,true);
+    const lExtraLen=view.getUint16(e.localOff+28,true);
+    const start=e.localOff+30+lNameLen+lExtraLen;
+    const comp=bytes.subarray(start,start+e.compSize);
+    if(e.method===0)return comp.slice();
+    if(e.method===8){
+      const stream=new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    throw new Error("compressão não suportada no .vsix");
+  }
+  return {names:[...entries.keys()],read,
+    readText:async name=>{const b=await read(name);return b?new TextDecoder().decode(b):null;}};
+}
+function parseJsonLoose(text){
+  if(!text)return null;
+  try{return JSON.parse(text);}catch(e){}
+  const cleaned=text.replace(/\/\*[\s\S]*?\*\//g,"").replace(/(^|[^:])\/\/.*$/gm,"$1").replace(/,\s*([}\]])/g,"$1");
+  try{return JSON.parse(cleaned);}catch(e){return null;}
+}
+function sanitizeSvg(svg){
+  return String(svg).replace(/<script[\s\S]*?<\/script>/gi,"").replace(/\son\w+="[^"]*"/gi,"").replace(/href="javascript:[^"]*"/gi,"");
+}
+
+/* --- converter tema VS Code -> Monaco --- */
+const SCOPE_MAP=[
+ [/comment/,"comment"],[/string/,"string"],[/keyword|storage|operator\.word/,"keyword"],
+ [/constant\.numeric|number/,"number"],[/constant/,"constant"],[/entity\.name\.type|support\.type|entity\.name\.class/,"type"],
+ [/entity\.name\.function|support\.function|meta\.function-call/,"function"],[/variable\.parameter/,"parameter"],
+ [/variable/,"variable"],[/entity\.name\.tag/,"tag"],[/entity\.other\.attribute/,"attribute.name"],
+ [/support\.class|entity\.name\.namespace/,"namespace"],[/markup\.heading/,"keyword"],
+ [/markup\.bold/,"strong"],[/markup\.italic/,"emphasis"],[/invalid|error/,"invalid"]
+];
+function validHex(c){return typeof c==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(c)?c:null;}
+function luminance(hex){
+  const h=hex.replace("#","");const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h.slice(0,6),16);
+  const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  return (0.299*r+0.587*g+0.114*b)/255;
+}
+function convertVsCodeTheme(themeJson,uiTheme){
+  const colorsIn=themeJson.colors||{};
+  const bg=validHex(colorsIn["editor.background"])||"#1e1e1e";
+  const fg=validHex(colorsIn["editor.foreground"])||"#d4d4d4";
+  const dark=uiTheme?/dark|black/i.test(uiTheme):luminance(bg)<0.5;
+  const rules=[];
+  for(const tc of themeJson.tokenColors||[]){
+    const settings=tc.settings||{};
+    const color=validHex(settings.foreground);
+    if(!color&&!settings.fontStyle)continue;
+    const scopes=Array.isArray(tc.scope)?tc.scope:String(tc.scope||"").split(",").map(x=>x.trim());
+    for(const scope of scopes){
+      const mapped=SCOPE_MAP.find(([re])=>re.test(scope));
+      if(!mapped)continue;
+      const rule={token:mapped[1]};
+      if(color)rule.foreground=color.replace("#","");
+      if(settings.fontStyle)rule.fontStyle=settings.fontStyle;
+      rules.push(rule);
+    }
+  }
+  const colors={"editor.background":bg,"editor.foreground":fg};
+  for(const key of ["editorCursor.foreground","editor.selectionBackground","editorLineNumber.foreground",
+    "editorWidget.background","editorSuggestWidget.background","editorSuggestWidget.selectedBackground",
+    "editor.lineHighlightBackground","editorIndentGuide.background1","editorWhitespace.foreground"]){
+    const v=validHex(colorsIn[key]);if(v)colors[key]=v;
+  }
+  return {base:dark?"vs-dark":"vs",inherit:true,rules,colors,dark};
+}
+
+/* --- aplicar plugins instalados --- */
+const snippetProviders={};
+function pluginThemes(){
+  const out=[];
+  for(const p of pluginState.installed){
+    if(!p.enabled)continue;
+    for(const t of p.themes||[])out.push({id:"plugin:"+p.id+":"+t.label,name:t.label+" · "+p.displayName,plugin:p,theme:t});
+  }
+  return out;
+}
+function allThemes(){return THEMES.concat(pluginThemes());}
+function monacoThemeFor(id){
+  const fam=THEMES.find(t=>t.id===id);
+  if(fam)return fam.monaco;
+  return "nc-"+id.replace(/[^a-zA-Z0-9]+/g,"-");
+}
+function applyPluginThemesToMonaco(){
+  if(!monacoReady)return;
+  for(const pt of pluginThemes()){
+    try{monaco.editor.defineTheme(monacoThemeFor(pt.id),pt.theme.monaco);}catch(e){}
+  }
+}
+function rebuildThemeSelect(){
+  const sel=$("#themeSelect");if(!sel)return;
+  const current=currentThemeId();
+  sel.innerHTML="";
+  const g1=document.createElement("optgroup");g1.label="Temas Nosso Code";
+  for(const t of THEMES){const o=document.createElement("option");o.value=t.id;o.textContent="🎨 "+t.name;g1.appendChild(o);}
+  sel.appendChild(g1);
+  const pts=pluginThemes();
+  if(pts.length){
+    const g2=document.createElement("optgroup");g2.label="Temas de plugins";
+    for(const t of pts){const o=document.createElement("option");o.value=t.id;o.textContent="🔌 "+t.name;g2.appendChild(o);}
+    sel.appendChild(g2);
+  }
+  sel.value=[...sel.options].some(o=>o.value===current)?current:"dark-studio";
+}
+function registerPluginSnippets(){
+  if(!monacoReady)return;
+  const byLang={};
+  for(const p of pluginState.installed){
+    if(!p.enabled)continue;
+    for(const sn of p.snippets||[]){
+      byLang[sn.language]=byLang[sn.language]||[];
+      byLang[sn.language].push(...sn.items);
+    }
+  }
+  for(const lang of Object.keys(byLang)){
+    if(snippetProviders[lang])continue;
+    snippetProviders[lang]=monaco.languages.registerCompletionItemProvider(lang,{
+      provideCompletionItems(model,position){
+        const items=[];
+        for(const p of pluginState.installed){
+          if(!p.enabled)continue;
+          for(const sn of p.snippets||[]){
+            if(sn.language!==lang)continue;
+            for(const it of sn.items)items.push(it);
+          }
+        }
+        const word=model.getWordUntilPosition(position);
+        const range={startLineNumber:position.lineNumber,endLineNumber:position.lineNumber,startColumn:word.startColumn,endColumn:word.endColumn};
+        return {suggestions:items.map(it=>({
+          label:it.prefix,kind:monaco.languages.CompletionItemKind.Snippet,
+          insertText:it.body,insertTextRules:monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+          detail:it.description||"snippet de plugin",range
+        }))};
+      }
+    });
+  }
+}
+function activeIconTheme(){
+  for(const p of pluginState.installed){
+    if(p.enabled&&p.iconTheme)return p.iconTheme;
+  }
+  return null;
+}
+function pluginIconFor(path){
+  const theme=activeIconTheme();
+  if(!theme)return null;
+  const name=path.split("/").pop().toLowerCase();
+  const ext=extOf(path);
+  const defId=(theme.fileNames&&theme.fileNames[name])||(theme.fileExtensions&&theme.fileExtensions[ext])||theme.file;
+  return defId&&theme.icons&&theme.icons[defId]?theme.icons[defId]:null;
+}
+function refreshPluginEffects(){
+  applyPluginThemesToMonaco();
+  registerPluginSnippets();
+  rebuildThemeSelect();
+  renderTree();
+  const cur=currentThemeId();
+  if(cur.startsWith("plugin:")&&!pluginThemes().some(t=>t.id===cur))applyTheme("dark-studio",false);
+  else if(monacoReady)monaco.editor.setTheme(monacoThemeFor(cur));
+}
+
+/* --- instalar a partir do .vsix (bytes) --- */
+const MAX_VSIX_BYTES=25*1024*1024;
+async function installVsixBytes(buffer,sourceLabel){
+  if(buffer.byteLength>MAX_VSIX_BYTES)throw new Error("Plugin grande demais ("+Math.round(buffer.byteLength/1048576)+" MB; limite de 25 MB).");
+  const zip=await unzipEntries(buffer);
+  const pkgText=await zip.readText("extension/package.json");
+  if(!pkgText)throw new Error("Pacote inválido: não achei extension/package.json dentro do .vsix.");
+  const pkg=parseJsonLoose(pkgText);
+  if(!pkg||!pkg.name)throw new Error("Pacote inválido: package.json ilegível.");
+  const contributes=pkg.contributes||{};
+  const id=(pkg.publisher||"local")+"."+pkg.name;
+  const displayName=pkg.displayName||pkg.name;
+  const themes=[],snippets=[];let iconTheme=null;
+  for(const t of contributes.themes||[]){
+    const text=await zip.readText("extension/"+String(t.path||"").replace(/^\.\//,""));
+    const json=parseJsonLoose(text);
+    if(json)themes.push({label:t.label||displayName,monaco:convertVsCodeTheme(json,t.uiTheme)});
+  }
+  for(const sn of contributes.snippets||[]){
+    const text=await zip.readText("extension/"+String(sn.path||"").replace(/^\.\//,""));
+    const json=parseJsonLoose(text);
+    if(!json)continue;
+    const items=[];
+    for(const [name,def] of Object.entries(json)){
+      if(!def||!def.prefix)continue;
+      const prefixes=Array.isArray(def.prefix)?def.prefix:[def.prefix];
+      const body=Array.isArray(def.body)?def.body.join("\n"):String(def.body||"");
+      for(const prefix of prefixes)items.push({prefix,body,description:def.description||name});
+    }
+    if(items.length)snippets.push({language:sn.language,items:items.slice(0,400)});
+  }
+  for(const it of contributes.iconThemes||[]){
+    const text=await zip.readText("extension/"+String(it.path||"").replace(/^\.\//,""));
+    const json=parseJsonLoose(text);
+    if(!json)continue;
+    const icons={};let total=0;
+    const wanted=new Set();
+    const commonExts=["js","ts","html","css","json","cs","py","md","png","jpg","svg","txt","xml","yml","yaml","sh","php","java","go","rs","gitignore","lock","env"];
+    if(json.file)wanted.add(json.file);
+    if(json.folder)wanted.add(json.folder);
+    for(const ext of commonExts){
+      const def=json.fileExtensions&&json.fileExtensions[ext];
+      if(def)wanted.add(def);
+    }
+    for(const name of ["package.json","readme.md",".gitignore","dockerfile","tsconfig.json"]){
+      const def=json.fileNames&&json.fileNames[name];
+      if(def)wanted.add(def);
+    }
+    for(const defId of wanted){
+      const def=json.iconDefinitions&&json.iconDefinitions[defId];
+      if(!def||!def.iconPath)continue;
+      const svg=await zip.readText("extension/"+String(def.iconPath).replace(/^\.\//,""));
+      if(svg&&svg.length<60000&&total<900000){
+        icons[defId]="data:image/svg+xml;utf8,"+encodeURIComponent(sanitizeSvg(svg));
+        total+=svg.length;
+      }
+    }
+    iconTheme={label:it.label||displayName,file:json.file||null,folder:json.folder||null,
+      fileExtensions:json.fileExtensions||{},fileNames:json.fileNames||{},icons};
+    break;
+  }
+  const hasCode=!!(pkg.main||pkg.browser);
+  if(!themes.length&&!snippets.length&&!iconTheme){
+    throw new Error("“"+displayName+"” é um plugin com código"+(hasCode?"":"")+" e não traz tema, snippets nem ícones. Plugins com código precisam do motor de extensões, que é a próxima etapa — nada foi instalado e nenhum código foi executado.");
+  }
+  const record={id,displayName,publisher:pkg.publisher||"local",version:pkg.version||"",description:pkg.description||"",
+    enabled:true,themes,snippets,iconTheme,hasCode,source:sourceLabel||"arquivo .vsix",installedAt:new Date().toISOString()};
+  pluginState.installed=pluginState.installed.filter(p=>p.id!==id);
+  pluginState.installed.unshift(record);
+  savePlugins();refreshPluginEffects();renderPlugins();
+  return record;
+}
+async function confirmAndInstall(displayName,publisher,extra){
+  return showModal({title:"Instalar plugin?",
+    body:"<b>"+esc(displayName)+"</b><br>Publicador: <b>"+esc(publisher)+"</b>"+(extra?"<br>"+extra:"")
+      +"<br><br>Nesta etapa o Nosso Code instala <b>temas, snippets e ícones</b> — conteúdo declarativo, sem executar código do plugin. Você pode desativar ou remover em um toque, no painel Plugins.",
+    okText:"Instalar",cancelText:"Cancelar"});
+}
+async function installFromOpenVsx(ext){
+  const ok=await confirmAndInstall(ext.displayName||ext.name,ext.namespace,"Versão "+esc(ext.version||"")+" · Open VSX");
+  if(!ok)return;
+  pluginState.error="";renderPlugins();
+  try{
+    toast("Baixando "+(ext.displayName||ext.name)+" do Open VSX…");
+    const url=(ext.files&&ext.files.download)||(OPENVSX_API+"/"+ext.namespace+"/"+ext.name+"/"+ext.version+"/file/"+ext.namespace+"."+ext.name+"-"+ext.version+".vsix");
+    const res=await fetch(url);
+    if(!res.ok)throw new Error("O Open VSX respondeu "+res.status+" ao baixar o plugin.");
+    const buffer=await res.arrayBuffer();
+    const rec=await installVsixBytes(buffer,"Open VSX");
+    toast("Plugin instalado ✓ "+rec.displayName);
+    if(rec.themes.length)applyTheme("plugin:"+rec.id+":"+rec.themes[0].label,true);
+  }catch(e){
+    pluginState.error=e.message||"Não consegui instalar esse plugin.";
+    renderPlugins();
+  }
+}
+async function searchOpenVsx(query){
+  pluginState.searching=true;pluginState.error="";pluginState.query=query;renderPlugins();
+  try{
+    const res=await fetch(OPENVSX_API+"/-/search?query="+encodeURIComponent(query)+"&size=12");
+    if(!res.ok)throw new Error("O Open VSX respondeu "+res.status+". Tente de novo em instantes.");
+    const data=await res.json();
+    const exts=data.extensions||[];
+    // categorias para o selo (tema/snippets x código)
+    await Promise.all(exts.slice(0,12).map(async ext=>{
+      try{
+        const r=await fetch(OPENVSX_API+"/"+ext.namespace+"/"+ext.name);
+        if(r.ok){const d=await r.json();ext.categories=d.categories||[];}
+      }catch(e){}
+    }));
+    pluginState.results=exts;
+  }catch(e){
+    pluginState.results=[];
+    pluginState.error="Não consegui buscar no Open VSX ("+(e.message||"sem rede")+"). Confira a internet ou importe um arquivo .vsix do aparelho, aqui embaixo.";
+  }
+  pluginState.searching=false;renderPlugins();
+}
+function extKindBadge(ext){
+  const cats=(ext.categories||[]).join(" ").toLowerCase();
+  if(/theme|snippet/.test(cats))return '<span class="plug-badge ok">🎨 tema/snippets · instala agora</span>';
+  if(cats)return '<span class="plug-badge wait">⚙ requer motor de extensões</span>';
+  return '<span class="plug-badge">conferir ao instalar</span>';
+}
+function renderPlugins(){
+  const body=$("#pluginsBody");if(!body)return;
+  let h='<div class="plug-card"><h3>🔌 Plugins</h3>'
+    +'<p>Busque no <b>Open VSX</b> (a loja aberta das extensões do VS Code). Nesta etapa instalam de verdade <b>temas, snippets e ícones</b>; plugins com código (Prettier, GitLens…) aguardam o motor de extensões, próxima etapa. Nada instala escondido.</p>'
+    +'<div class="plug-actions"><input class="plug-input" id="plugSearch" type="search" placeholder="Buscar plugin… ex.: dracula, ícones, snippets" value="'+esc(pluginState.query)+'" aria-label="Buscar plugin" style="flex:2">'
+    +'<button class="plug-btn primary" id="btnPlugSearch" style="flex:1">'+(pluginState.searching?"Buscando…":"Buscar")+'</button></div>'
+    +'<div class="plug-actions"><label class="plug-btn" style="text-align:center;cursor:pointer">📦 Importar arquivo .vsix'
+    +'<input type="file" id="plugFile" accept=".vsix" style="display:none"></label></div></div>';
+  if(pluginState.error)h+='<div class="plug-error show" role="alert">'+esc(pluginState.error)+'</div>';
+  if(pluginState.results.length){
+    h+='<div class="plug-card"><h3>Resultados no Open VSX</h3></div>';
+    for(const ext of pluginState.results){
+      const already=installedPlugin(ext.namespace+"."+ext.name);
+      h+='<div class="plug-item"><h4>'+esc(ext.displayName||ext.name)+'</h4><p>'+esc(ext.description||"")+'</p>'
+        +'<div class="plug-meta">'+esc(ext.namespace)+' · v'+esc(ext.version||"")+' · '+(ext.downloadCount?ext.downloadCount.toLocaleString("pt-BR")+" downloads":"")+'</div>'
+        +extKindBadge(ext)+(already?'<span class="plug-badge ok">instalado ✓</span>':"")
+        +'<div class="plug-actions"><button class="plug-btn primary" data-plug-install="'+esc(ext.namespace)+'/'+esc(ext.name)+'">'+(already?"Reinstalar":"Instalar")+'</button></div></div>';
+    }
+  }
+  h+='<div class="plug-card"><h3>⭐ Lista de teste (mais usados)</h3><p>O conjunto que combinamos testar, com o estado honesto de cada um:</p></div>';
+  for(const t of PLUGIN_TEST_LIST){
+    const already=installedPlugin(t.ns+"."+t.name);
+    h+='<div class="plug-item"><h4>'+esc(t.label)+'</h4><p>'+esc(t.what)+'</p>'
+      +(t.state==="agora"?'<span class="plug-badge ok">instala agora (declarativo)</span>':'<span class="plug-badge wait">aguarda motor de extensões</span>')
+      +(already?'<span class="plug-badge ok">instalado ✓</span>':"")
+      +(t.state==="agora"?'<div class="plug-actions"><button class="plug-btn primary" data-plug-curated="'+esc(t.ns)+'/'+esc(t.name)+'">'+(already?"Reinstalar":"Instalar")+'</button></div>':"")
+      +'</div>';
+  }
+  h+='<div class="plug-card"><h3>Instalados neste aparelho ('+pluginState.installed.length+')</h3>'
+    +(pluginState.installed.length?"":'<p>Nenhum ainda. Busque um tema acima ou instale o Dracula da lista de teste.</p>')+'</div>';
+  for(const p of pluginState.installed){
+    const parts=[];
+    if(p.themes&&p.themes.length)parts.push(p.themes.length+" tema(s)");
+    if(p.snippets&&p.snippets.length)parts.push(p.snippets.reduce((n,s)=>n+s.items.length,0)+" snippet(s)");
+    if(p.iconTheme)parts.push("ícones");
+    h+='<div class="plug-item"><h4>'+esc(p.displayName)+'</h4><p>'+esc(p.description||"")+'</p>'
+      +'<div class="plug-meta">'+esc(p.publisher)+' · v'+esc(p.version)+' · '+esc(parts.join(" · "))+(p.hasCode?" · parte com código não executada":"")+'</div>'
+      +'<label class="switch-row"><input type="checkbox" data-plug-toggle="'+esc(p.id)+'"'+(p.enabled?" checked":"")+'> Ativado</label>'
+      +'<div class="plug-actions">'
+      +(p.themes&&p.themes.length?'<button class="plug-btn" data-plug-theme="'+esc(p.id)+'">Usar tema</button>':"")
+      +'<button class="plug-btn danger" data-plug-remove="'+esc(p.id)+'">Remover</button></div></div>';
+  }
+  body.innerHTML=h;
+  const doSearch=()=>{const q=$("#plugSearch").value.trim();if(q)searchOpenVsx(q);};
+  $("#btnPlugSearch").addEventListener("click",doSearch);
+  $("#plugSearch").addEventListener("keydown",e=>{if(e.key==="Enter")doSearch();});
+  $("#plugFile").addEventListener("change",async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try{
+      const buffer=await file.arrayBuffer();
+      // confirmação com publicador exige ler o pacote; mostramos o nome do arquivo antes
+      const ok=await confirmAndInstall(file.name,"arquivo do seu aparelho");
+      if(!ok)return;
+      const rec=await installVsixBytes(buffer,"arquivo .vsix");
+      toast("Plugin instalado ✓ "+rec.displayName);
+      if(rec.themes.length)applyTheme("plugin:"+rec.id+":"+rec.themes[0].label,true);
+    }catch(err){
+      pluginState.error=err.message||"Não consegui instalar esse .vsix.";
+      renderPlugins();
+    }
+    e.target.value="";
+  });
+  body.querySelectorAll("[data-plug-install]").forEach(b=>b.addEventListener("click",()=>{
+    const [ns,name]=b.dataset.plugInstall.split("/");
+    const ext=pluginState.results.find(x=>x.namespace===ns&&x.name===name);
+    if(ext)installFromOpenVsx(ext);
+  }));
+  body.querySelectorAll("[data-plug-curated]").forEach(b=>b.addEventListener("click",async()=>{
+    const [ns,name]=b.dataset.plugCurated.split("/");
+    try{
+      toast("Buscando no Open VSX…");
+      const res=await fetch(OPENVSX_API+"/"+ns+"/"+name);
+      if(!res.ok)throw new Error("O Open VSX respondeu "+res.status+".");
+      const ext=await res.json();
+      ext.namespace=ns;ext.name=name;
+      installFromOpenVsx(ext);
+    }catch(e){pluginState.error=e.message;renderPlugins();}
+  }));
+  body.querySelectorAll("[data-plug-toggle]").forEach(cb=>cb.addEventListener("change",()=>{
+    const p=installedPlugin(cb.dataset.plugToggle);
+    if(p){p.enabled=cb.checked;savePlugins();refreshPluginEffects();renderPlugins();}
+  }));
+  body.querySelectorAll("[data-plug-theme]").forEach(b=>b.addEventListener("click",()=>{
+    const p=installedPlugin(b.dataset.plugTheme);
+    if(p&&p.themes.length)applyTheme("plugin:"+p.id+":"+p.themes[0].label,true);
+  }));
+  body.querySelectorAll("[data-plug-remove]").forEach(b=>b.addEventListener("click",async()=>{
+    const p=installedPlugin(b.dataset.plugRemove);
+    if(!p)return;
+    const ok=await showModal({title:"Remover plugin",body:"Remover <b>"+esc(p.displayName)+"</b> deste aparelho?",okText:"Remover",danger:true});
+    if(!ok)return;
+    pluginState.installed=pluginState.installed.filter(x=>x.id!==p.id);
+    savePlugins();refreshPluginEffects();renderPlugins();
+    toast("Plugin removido.");
+  }));
+}
+</script>
+
+<script>
 /* ---------- Monaco ---------- */
 function defineMonacoThemes(){
+  monaco.editor.defineTheme("nc-dos",{
+    base:"vs-dark",inherit:true,
+    rules:[
+      {token:"comment",foreground:"1f9d4d",fontStyle:"italic"},
+      {token:"string",foreground:"7dff9a"},
+      {token:"keyword",foreground:"33ff66",fontStyle:"bold"},
+      {token:"number",foreground:"a7f3c7"},
+      {token:"constant",foreground:"a7f3c7"},
+      {token:"type",foreground:"4ade80"},
+      {token:"class",foreground:"4ade80"},
+      {token:"function",foreground:"86efac"},
+      {token:"variable",foreground:"33ff66"},
+      {token:"parameter",foreground:"22c55e"},
+      {token:"tag",foreground:"33ff66",fontStyle:"bold"},
+      {token:"attribute.name",foreground:"4ade80"},
+      {token:"attribute.value",foreground:"7dff9a"},
+      {token:"delimiter",foreground:"22c55e"},
+      {token:"operator",foreground:"4ade80"},
+      {token:"invalid",foreground:"ff5555"},
+      {token:"identifier",foreground:"33ff66"},
+      {token:"type.identifier",foreground:"4ade80"},
+      {token:"variable.name",foreground:"33ff66"},
+      {token:"delimiter.bracket",foreground:"22c55e"},
+      {token:"delimiter.parenthesis",foreground:"22c55e"},
+      {token:"delimiter.square",foreground:"22c55e"},
+      {token:"delimiter.angle",foreground:"22c55e"},
+      {token:"meta",foreground:"22c55e"},
+      {token:"annotation",foreground:"4ade80"},
+      {token:"regexp",foreground:"7dff9a"},
+      {token:"entity",foreground:"4ade80"},
+      {token:"support",foreground:"4ade80"},
+      {token:"storage",foreground:"33ff66",fontStyle:"bold"},
+      {token:"strong",foreground:"33ff66",fontStyle:"bold"},
+      {token:"emphasis",foreground:"7dff9a",fontStyle:"italic"}
+    ],
+    colors:{
+      "editor.background":"#000000","editor.foreground":"#33ff66",
+      "editorLineNumber.foreground":"#14532d","editorLineNumber.activeForeground":"#33ff66",
+      "editorCursor.foreground":"#33ff66","editor.selectionBackground":"#14532d",
+      "editor.lineHighlightBackground":"#041a04","editorWidget.background":"#020a02",
+      "editorSuggestWidget.background":"#020a02","editorSuggestWidget.selectedBackground":"#14532d",
+      "editorSuggestWidget.foreground":"#33ff66","editorHoverWidget.background":"#020a02",
+      "editorIndentGuide.background1":"#0a2e12","editorWhitespace.foreground":"#14532d",
+      "diffEditor.insertedTextBackground":"#052e16","diffEditor.removedTextBackground":"#3f0d0d",
+      "minimap.background":"#000000","editorGutter.background":"#000000",
+      "editorError.foreground":"#ff5555","editorWarning.foreground":"#a7f3c7"
+    }
+  });
   for(const t of THEMES){
+    if(t.id==="dos-tela-verde")continue;
     monaco.editor.defineTheme(t.monaco,{
       base:t.base,inherit:true,rules:[],
       colors:{
@@ -1821,16 +3250,20 @@ function initMonaco(){
     });
     registerCSharp();
     registerPython();
+    if(typeof registerPluginSnippets==="function")registerPluginSnippets();
+    if(typeof applyPluginThemesToMonaco==="function")applyPluginThemesToMonaco();
     const mobile=window.innerWidth<=760;
     editor=monaco.editor.create($("#editor"),{
       value:"",language:"plaintext",
-      theme:currentTheme().monaco,
+      theme:typeof monacoThemeFor==="function"?monacoThemeFor(currentThemeId()):currentTheme().monaco,
       automaticLayout:true,
-      minimap:{enabled:!mobile},
-      fontSize:mobile?13.5:14,
+      minimap:{enabled:ncSettings.minimap&&!mobile},
+      fontSize:mobile?Math.min(ncSettings.fontSize,14):ncSettings.fontSize,
+      fontFamily:ncSettings.fontFamily,
       lineHeight:mobile?20:21,
-      wordWrap:mobile?"on":"off",
-      tabSize:2,insertSpaces:true,
+      wordWrap:mobile&&ncSettings.wordWrap==="off"?"on":ncSettings.wordWrap,
+      tabSize:ncSettings.tabSize,insertSpaces:true,
+      lineNumbers:ncSettings.lineNumbers,
       folding:true,
       suggestOnTriggerCharacters:true,
       quickSuggestions:true,
@@ -1840,10 +3273,26 @@ function initMonaco(){
     });
     editor.onDidChangeCursorPosition(e=>{
       $("#statusPos").textContent="Ln "+e.position.lineNumber+", Col "+e.position.column;
+      if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
     });
+    editor.onDidBlurEditorText(()=>{if(ncSettings.saveOnBlur)persist(activePath);});
+    editor.onMouseDown(e=>{
+      if((e.event.ctrlKey||e.event.metaKey)&&e.target&&e.target.position){
+        const model=editor.getModel();
+        const w=model&&model.getWordAtPosition(e.target.position);
+        if(w)goToDefinition(w.word);
+      }
+    });
+    monaco.editor.onDidChangeMarkers(()=>{if(typeof renderProblems==="function")renderProblems();});
     editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,()=>{persist(activePath);toast("Salvo ✓ "+nowTime());});
+    editor.addCommand(monaco.KeyCode.F12,()=>goToDefinition());
+    editor.addCommand(monaco.KeyMod.Shift|monaco.KeyCode.F12,()=>findReferences());
+    editor.addCommand(monaco.KeyMod.Alt|monaco.KeyCode.LeftArrow,()=>navBack());
+    editor.addCommand(monaco.KeyMod.Alt|monaco.KeyCode.RightArrow,()=>navForward());
     if(activePath)openFile(activePath);
-    applyTheme(currentTheme().id,false);
+    applyTheme(typeof currentThemeId==="function"?currentThemeId():currentTheme().id,false);
+    if(typeof renderProblems==="function")renderProblems();
+    if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
   },function(){clearTimeout(timeout);showEditorFallback();});
 }
 function showEditorFallback(){
@@ -1865,7 +3314,16 @@ function showEditorFallback(){
     activePath="index.html";
     saveWorkspaceMeta();
   }
+  if(typeof loadPlugins==="function")loadPlugins();
   renderTree();renderTabs();renderTemplates();updateHome();initGit();
+  if(typeof rebuildThemeSelect==="function")rebuildThemeSelect();
+  if(typeof initPalette==="function")initPalette();
+  if(typeof initPwa==="function")initPwa();
+  if(typeof renderPlugins==="function")renderPlugins();
+  if(typeof renderSettings==="function")renderSettings();
+  if(typeof renderOutline==="function")renderOutline();
+  if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
+  try{const savedTheme=localStorage.getItem(LS_THEME);if(savedTheme)applyTheme(savedTheme,false);}catch(e){}
   $("#saveStatus").textContent="Salvo ✓ "+nowTime();
   $("#statusSaved").textContent=$("#saveStatus").textContent;
   setMobileView("editor");
@@ -1878,6 +3336,13 @@ window.__nossoCode={
   get files(){return files;},get activePath(){return activePath;},get mode(){return mode;},
   get monacoReady(){return monacoReady;},get editor(){return editor;},
   openFile,refreshPreview,runSearch,applyTheme,hideHome,setMobileView,showPanel,
+  version:APP_VERSION,checkForUpdates,installApp,openPalette,jumpTo,navBack,navForward,
+  symbolsOfFile,workspaceSymbols,goToDefinition,findReferences,extractSymbols,
+  get plugins(){return pluginState.installed;},installVsixBytes,searchOpenVsx,
+  get keybinds(){return keybindState;},setKeybindProfile,comboLabel,effectiveCombo,COMMANDS,
+  get settings(){return ncSettings;},get problems(){return currentProblems();},
+  get navHistory(){return navHistory;},toggleSplit,toggleZen,
+  refreshPluginEffects,renderPlugins,get splitOpen(){return $("#splitWrap").classList.contains("open");},
   contentOf:p=>{const f=fileByPath(p);return f?f.content:null;},
   get git(){return {connected:!!gitState.user,login:gitState.user?gitState.user.login:null,
     repo:gitState.repo?gitState.repo.full_name:null,branch:gitState.branch,baseSha:gitState.baseSha,

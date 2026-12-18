@@ -32,18 +32,41 @@ Limites: GitHub primeiro (GitLab/Bitbucket depois); pasta local continua
 salvando arquivos reais e o commit completo é no modo repositório; login de um
 clique (OAuth) exigiria Worker mínimo — por enquanto, token colado uma vez.
 
-## Próxima — plugins do VS Code
+## v0.3 — PWA, plugins declarativos e pacote profissional (18/12/2026)
+
+A partir do teste do Eder no PC (sem opção de instalar, sem aviso de
+atualização, plugins não encontrados, sem ícone na aba) e do pedido de
+"tudo que o VSCode tem" para uso profissional:
+
+- **PWA instalável**: manifest, ícones próprios, favicon, service worker
+  (shell + Monaco em cache runtime, HTML/version.json network-first),
+  botão Instalar app e **banner de nova versão** (salva antes, um clique
+  direto à última, "Depois" volta a avisar na próxima abertura).
+- **Plugins**: painel visível (topo, trilho, Mais, tela inicial), busca no
+  Open VSX com selo por tipo, instalar **temas/snippets/ícones** de verdade
+  (download .vsix, descompactação no navegador, tema convertido para o
+  Monaco, snippets no autocomplete, ícones no explorador), importar .vsix,
+  ativar/desativar/remover, persistência. Plugin só-código é recusado com
+  explicação. Lista de teste com estado honesto de cada um.
+- **Profissional**: paleta de comandos, Ctrl+P fuzzy (com `#classe`,
+  `@símbolo`, `:linha`), Problemas, Outline hierárquico de classes/métodos,
+  breadcrumbs, voltar/avançar, F12 definição, Shift+F12 referências,
+  F2 renomear, formatar, split editor, zen, configurações persistidas.
+- **Atalhos**: perfis VS Code e Nosso Code, editor de atalhos com captura,
+  conflito e restaurar; paleta mostra o atalho vigente.
+- **Tema DOS Tela Verde**: fósforo verde sobre preto, cursor bloco, CRT
+  opcional (scanlines, sem flicker, respeita prefers-reduced-motion).
+- Matriz honesta de paridade em `docs/PARIDADE-VSCODE.md`.
+
+## Próxima — motor de extensões e linguagens completas
 
 - Ligar `monaco-vscode-api` e instalar extensões **web** do **Open VSX**
-  (nunca o Marketplace da Microsoft, proibido para não-oficiais).
-- Conjunto de teste (plugins mais usados): Prettier, Material Icon Theme,
-  Error Lens, Code Spell Checker, GitLens e um tema popular
-  (One Dark Pro/Dracula).
-- Critérios: instalar de dentro do app, funcionar no workspace, desligar/
-  remover em um toque, persistir ao reabrir, continuar leve no celular.
-- Segurança: mostrar publicador, confirmar antes de instalar, nada escondido.
-- Perfil exportável/importável em arquivo (tema, configurações, snippets,
-  modelos, lista de plugins) — base da sincronização.
+  (nunca o Marketplace da Microsoft, proibido para não-oficiais): Prettier,
+  Error Lens, Code Spell Checker, GitLens.
+- Roslyn (C#) e Pyright (Python) em WebAssembly sob demanda.
+- Terminal web + execução/depuração JS no navegador; tarefas e testes.
+- Perfil exportável/importável em arquivo (tema, configurações, atalhos,
+  snippets, modelos, lista de plugins) — base da sincronização.
 
 ## Login Google opcional (sincronização de perfil)
 
@@ -88,7 +111,5 @@ confirmação; nada de force-push escondido.
 
 ## Depois
 
-- PWA instalável e offline (Monaco embutido), aviso de atualização em um
-  clique, versão visível — padrão da família.
-- Roslyn (C#) e Pyright (Python) em WebAssembly sob demanda.
 - Programar junto (P2P, reaproveitando o motor-salas-p2p).
+- Monaco embutido no pacote (hoje CDN + cache do service worker).
