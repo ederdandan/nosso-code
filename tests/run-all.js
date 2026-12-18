@@ -1,0 +1,23 @@
+/* Roda tudo em sequência: versão consistente + todas as suítes.
+   Sai com erro se qualquer uma falhar. */
+const { spawnSync } = require('child_process');
+const path = require('path');
+const steps = [
+  ['versão consistente', ['tools/versao.js']],
+  ['básico', ['tests/run-tests.js']],
+  ['Git', ['tests/run-git-tests.js']],
+  ['PWA e plugins', ['tests/run-pwa-plugins-tests.js']],
+  ['v0.3.1', ['tests/run-v031-tests.js']],
+  ['v0.3.2', ['tests/run-v032-tests.js']],
+  ['auditoria de UX', ['tests/run-audit-v031.js']],
+];
+const only = process.argv.slice(2);
+let bad = [];
+for (const [name, args] of steps) {
+  if (only.length && !only.some(o => name.includes(o) || args[0].includes(o))) continue;
+  console.log(`\n######## ${name} ########`);
+  const r = spawnSync(process.execPath, args, { cwd: path.join(__dirname, '..'), stdio: 'inherit' });
+  if (r.status !== 0) bad.push(name);
+}
+console.log(bad.length ? `\nFALHARAM: ${bad.join(', ')}` : '\nTudo passou ✓');
+process.exit(bad.length ? 1 : 0);

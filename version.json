@@ -1,1 +1,1 @@
-{"name":"v0.3.1","notes":"Auditoria de UX aplicada: cópia de segurança ao trocar de projeto, lixeira, instalar sempre visível, reabre no editor, modo simples, busca com substituir, erros em português e celular com teclado melhor.","version":"0.3.1"}
+{"name":"v0.3.2","notes":"Auditoria técnica: modo pasta grava todos os arquivos editados, encoding (Latin-1/BOM) preservado, prévia não altera código com $, projeto guardado no IndexedDB (muito mais espaço), cópia de segurança honesta, reabrir a pasta do PC e correções no Git.","version":"0.3.2"}

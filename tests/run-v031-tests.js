@@ -1,6 +1,6 @@
 /* Playtest v0.3.1 — correções da auditoria de UX (18/12/2026).
    Desktop 1280 + celular 390, Monaco real (arquivos oficiais locais via interceptação). */
-const puppeteer = require('/home/hatch/workspace/nossa-arte/node_modules/puppeteer-core');
+const { puppeteer, CHROME_PATH, MONACO_LOCAL } = require('./env');
 const fs = require('fs'); const path = require('path'); const http = require('http');
 const DIR = path.join(__dirname, '..');
 const SHOTS = path.join(DIR, 'test-screenshots');
@@ -20,7 +20,6 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
   res.end(fs.readFileSync(file));
 });
-const MONACO_LOCAL = '/tmp/monaco-pkg/package/min';
 async function interceptCdn(page) {
   await page.setRequestInterception(true);
   page.on('request', req => {
@@ -40,7 +39,7 @@ async function interceptCdn(page) {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const URL = `http://127.0.0.1:${server.address().port}/nosso-code-simulador.html`;
   const browser = await puppeteer.launch({
-    executablePath: '/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
+    executablePath: CHROME_PATH,
     headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
   // SW busca o Monaco por conta própria: interceptar também as requisições dele
@@ -81,7 +80,8 @@ async function interceptCdn(page) {
   });
   await page.goto(URL, { waitUntil: 'domcontentloaded' });
   await waitMonaco(); await sleep(500);
-  check('badge v0.3.1', await ev(() => document.querySelector('#versionBadge').textContent.includes('v0.3.1')));
+  const VER = JSON.parse(fs.readFileSync(path.join(DIR, 'version.json'), 'utf8')).version;
+  check('selo da versão = version.json', await ev(() => document.querySelector('#versionBadge').textContent) === 'v' + VER);
   check('home visível na primeira visita', await ev(() => !document.querySelector('#home').classList.contains('hidden')));
   check('primeira visita: "Começar com o exemplo"', await ev(() =>
     document.querySelector('#homeContinueTitle').textContent.includes('Começar com o exemplo')));
@@ -233,10 +233,10 @@ async function interceptCdn(page) {
 
   console.log('\n== suspeita S-1: storage cheio avisa e não finge ==');
   await ev(() => {
-    window.__origSetItem = localStorage.setItem.bind(localStorage);
-    localStorage.setItem = (k, v) => {
+    if (!window.__origPut) window.__origPut = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (v, k) {
       if (k === 'nosso-code-workspace-v1') throw new DOMException('quota', 'QuotaExceededError');
-      return window.__origSetItem(k, v);
+      return window.__origPut.call(this, v, k);
     };
   });
   await page.click('.monaco-editor');
@@ -245,7 +245,7 @@ async function interceptCdn(page) {
   check('storage cheio: status diz NÃO salvou', await ev(() =>
     document.querySelector('#saveStatus').textContent.includes('NÃO salvou')),
     await ev(() => document.querySelector('#saveStatus').textContent));
-  await ev(() => { localStorage.setItem = window.__origSetItem; });
+  await ev(() => { IDBObjectStore.prototype.put = window.__origPut; });
   await page.keyboard.type('// voltou\n', { delay: 10 }); await sleep(1300);
   check('com espaço de novo, salva', await ev(() =>
     document.querySelector('#saveStatus').textContent.includes('Salvo')));

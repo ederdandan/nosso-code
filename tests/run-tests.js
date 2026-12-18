@@ -1,6 +1,6 @@
 /* Playtest como usuário final — Nosso Code simulador v0.1
    Desktop 1280 + celular 390, Monaco real via CDN, pasta local com mock. */
-const puppeteer = require('/home/hatch/workspace/nossa-arte/node_modules/puppeteer-core');
+const { puppeteer, CHROME_PATH, MONACO_LOCAL } = require('./env');
 const fs = require('fs'); const path = require('path'); const http = require('http');
 const DIR = path.join(__dirname, '..');
 const SHOTS = path.join(DIR, 'test-screenshots');
@@ -25,13 +25,12 @@ const server = http.createServer((req, res) => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const URL = `http://127.0.0.1:${server.address().port}/nosso-code-simulador.html`;
   const browser = await puppeteer.launch({
-    executablePath: '/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
+    executablePath: CHROME_PATH,
     headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
 
 /* A VM só sai pela proxy com senha, que o Chromium não aceita: interceptamos o CDN
    e servimos os MESMOS arquivos oficiais do Monaco baixados em /tmp. Só o transporte muda. */
-const MONACO_LOCAL = '/tmp/monaco-pkg/package/min';
 async function interceptCdn(page) {
   await page.setRequestInterception(true);
   page.on('request', req => {
@@ -206,11 +205,18 @@ async function interceptServiceWorkerCdn(browser) {
   // pasta local com mock de handles
   await page.evaluate(() => {
     window.__writes = {};
-    const mkFile = (name, content) => ({
-      kind: 'file', name,
-      getFile: async () => ({ size: content.length, text: async () => content }),
-      createWritable: async () => ({ write: async t => { window.__writes[name] = t; }, close: async () => {} }),
-    });
+    /* arquivo falso com estado: File de verdade, lastModified muda a cada gravação */
+    const mkFile = (name, content) => {
+      let data = content, mtime = 1000;
+      return {
+        kind: 'file', name,
+        getFile: async () => new File([data], name, { lastModified: mtime }),
+        createWritable: async () => ({
+          write: async t => { data = t; window.__writes[name] = typeof t === 'string' ? t : new TextDecoder().decode(t); },
+          close: async () => { mtime++; },
+        }),
+      };
+    };
     const mkDir = (name, entries) => ({ kind: 'directory', name, values: async function* () { for (const e of entries) yield e; } });
     const fake = mkDir('meu-projeto', [
       mkFile('ola.txt', 'Olá da pasta real!'),

@@ -2,7 +2,7 @@
    Mock stateful da api.github.com via interceptação; nenhum token real,
    nenhuma escrita real no GitHub. Monaco real servido de /tmp (mesmos
    arquivos oficiais do CDN; só o transporte muda por causa da proxy da VM). */
-const puppeteer = require('/home/hatch/workspace/nossa-arte/node_modules/puppeteer-core');
+const { puppeteer, CHROME_PATH, MONACO_LOCAL } = require('./env');
 const fs = require('fs'); const path = require('path'); const http = require('http');
 const DIR = path.join(__dirname, '..');
 const SHOTS = path.join(DIR, 'test-screenshots');
@@ -22,7 +22,6 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
   res.end(fs.readFileSync(file));
 });
-const MONACO_LOCAL = '/tmp/monaco-pkg/package/min';
 const TOKEN = 'token-falso-de-teste-123456';
 
 /* ---------- mock stateful do GitHub ---------- */
@@ -143,7 +142,7 @@ function makeMock() {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const URL = `http://127.0.0.1:${server.address().port}/nosso-code-simulador.html`;
   const browser = await puppeteer.launch({
-    executablePath: '/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
+    executablePath: CHROME_PATH,
     headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
   const mock = makeMock();
@@ -258,7 +257,7 @@ async function interceptServiceWorkerCdn(browser) {
     !window.__nossoCode.files.some(f => f.path === 'foto.png')) &&
     (await gitText()).includes('não editável'));
   check('snapshot base guardado sem token', await page.evaluate(() => {
-    const raw = localStorage.getItem('nosso-code-git-v1') || '';
+    const raw = JSON.stringify(window.__nossoCode.storeGet('nosso-code-git-v1') || '');
     return raw.includes('commit-base-1') && !raw.includes('token-falso');
   }));
   await shot('16-desktop-git-clonado');

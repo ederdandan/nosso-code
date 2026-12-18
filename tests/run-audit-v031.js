@@ -2,7 +2,7 @@
    adaptada: serve a raiz do repo, intercepta o Monaco também no service worker).
    50+ cenários de trabalho em Chromium headless, desktop 1280 + celular 390.
    Monaco real servido de arquivos oficiais locais (proxy da VM); GitHub com mock. */
-const puppeteer = require('/home/hatch/workspace/nossa-arte/node_modules/puppeteer-core');
+const { puppeteer, CHROME_PATH, MONACO_LOCAL } = require('./env');
 const fs = require('fs'); const path = require('path'); const http = require('http');
 const DIR = path.join(__dirname, '..');
 const SHOTS = path.join(__dirname, '..', 'test-screenshots', 'audit-v031');
@@ -21,7 +21,6 @@ const server = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
   res.end(fs.readFileSync(file));
 });
-const MONACO_LOCAL = '/tmp/monaco-pkg/package/min';
 let gitMode = 'ok'; // ok | badtoken | advanced
 const gitRepo = { files: { 'README.md': '# Repo teste\nlinha 2\n', 'src/app.js': 'console.log("oi");\n' }, head: 'aaa111' };
 let blockCdnGlobal = false;
@@ -82,8 +81,14 @@ async function enterEditor(page) {
   await page.waitForSelector('.monaco-editor', { timeout: 20000 });
   await sleep(700);
 }
-const wsFiles = page => page.evaluate(() => { try { const w = JSON.parse(localStorage.getItem('nosso-code-workspace-v1')); return (w.files || w).map(f => f.path); } catch (e) { return null; } });
-const wsContent = (page, p) => page.evaluate(path => { const w = JSON.parse(localStorage.getItem('nosso-code-workspace-v1')); const f = (w.files || w).find(x => x.path === path); return f ? f.content : null; }, p);
+/* o projeto mora no IndexedDB desde a v0.3.2: lê o que foi de fato gravado */
+const readStoredWs = () => new Promise(res => {
+  const o = indexedDB.open('nosso-code');
+  o.onsuccess = () => { try { const r = o.result.transaction('kv').objectStore('kv').get('nosso-code-workspace-v1'); r.onsuccess = () => res(r.result || null); r.onerror = () => res(null); } catch (e) { res(null); } };
+  o.onerror = () => res(null);
+});
+const wsFiles = page => page.evaluate(async rd => { try { const w = await eval(rd)(); return (w.files || w).map(f => f.path); } catch (e) { return null; } }, '(' + readStoredWs.toString() + ')');
+const wsContent = (page, p) => page.evaluate(async (path, rd) => { const w = await eval(rd)(); if (!w) return null; const f = (w.files || w).find(x => x.path === path); return f ? f.content : null; }, p, '(' + readStoredWs.toString() + ')');
 async function clickText(page, sel, text) {
   const ok = await page.evaluate((sel, text) => { const el = [...document.querySelectorAll(sel)].find(e => e.textContent.includes(text) && e.offsetParent !== null); if (el) { el.click(); return true; } return false; }, sel, text);
   await sleep(450); return ok;
@@ -95,7 +100,7 @@ async function shot(page, name) { await page.screenshot({ path: path.join(SHOTS,
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   BASE = `http://127.0.0.1:${server.address().port}`;
-  browser = await puppeteer.launch({ executablePath: '/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome', headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
+  browser = await puppeteer.launch({ executablePath: CHROME_PATH, headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   browser.on('targetcreated', async target => {
     if (target.type() !== 'service_worker') return;
     try {
@@ -452,11 +457,11 @@ async function shot(page, name) { await page.screenshot({ path: path.join(SHOTS,
     const { ctx, page } = await newPage();
     await openApp(page); await enterEditor(page);
     const big = Array.from({ length: 4000 }, (_, i) => `function f${i}(){ return ${i}; } // linha ${i}`).join('\n');
-    await page.evaluate(content => {
-      const w = JSON.parse(localStorage.getItem('nosso-code-workspace-v1'));
+    await page.evaluate(async content => {
+      const w = JSON.parse(JSON.stringify(window.__nossoCode.storeGet('nosso-code-workspace-v1')));
       w.files.push({ path: 'grande.js', content });
       for (let i = 0; i < 60; i++) w.files.push({ path: `arquivo-${i}.txt`, content: 'conteúdo ' + i });
-      localStorage.setItem('nosso-code-workspace-v1', JSON.stringify(w));
+      await window.__nossoCode.storeSet('nosso-code-workspace-v1', w);
     }, big);
     const t0 = Date.now();
     await page.reload({ waitUntil: 'domcontentloaded' }); await sleep(800); await enterEditor(page);
@@ -495,9 +500,14 @@ async function shot(page, name) { await page.screenshot({ path: path.join(SHOTS,
   {
     const { ctx, page } = await newPage();
     await openApp(page); await enterEditor(page);
+    /* storage cheio: o IndexedDB recusa a gravação do projeto (QuotaExceededError) */
     const filled = await page.evaluate(() => {
-      try { const chunk = 'x'.repeat(512 * 1024); for (let i = 0; i < 24; i++) localStorage.setItem('enche-' + i, chunk); } catch (e) {}
-      return Object.keys(localStorage).filter(k => k.startsWith('enche-')).length;
+    if (!window.__origPut) window.__origPut = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (v, k) {
+      if (k === 'nosso-code-workspace-v1') throw new DOMException('quota', 'QuotaExceededError');
+      return window.__origPut.call(this, v, k);
+    };
+      return 1;
     });
     await openFile(page, 'app.js');
     await page.keyboard.down('Control'); await page.keyboard.press('End'); await page.keyboard.up('Control');
@@ -506,7 +516,7 @@ async function shot(page, name) { await page.screenshot({ path: path.join(SHOTS,
     const toast = await page.evaluate(() => document.querySelector('#toast')?.innerText || '');
     const saved = (await wsContent(page, 'app.js') || '').includes('storage cheio');
     await shot(page, '20-storage-cheio');
-    rec('M3', 'localStorage cheio: avisa que NÃO salvou?', saved ? 'atrito' : (/não|erro|cheio|falha/i.test(status + toast) ? 'passou' : 'falhou'),
+    rec('M3', 'Armazenamento cheio: avisa que NÃO salvou?', saved ? 'atrito' : (/não|erro|cheio|falha/i.test(status + toast) ? 'passou' : 'falhou'),
       `enchidos ${filled} blocos; salvou=${saved}; status="${status.slice(0, 140)}" toast="${toast}"`);
     await ctx.close();
   }

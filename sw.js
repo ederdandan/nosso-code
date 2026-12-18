@@ -1,15 +1,20 @@
-/* Nosso Code — service worker v0.3.1
+/* Nosso Code — service worker
    HTML e version.json: network-first (nunca servir versão velha para sempre).
    Assets próprios e Monaco (CDN): cache-first com cache runtime, para abrir
    offline depois da primeira visita. Atualização só ativa quando a pessoa
    toca em "Atualizar agora" (mensagem SKIP_WAITING) — nunca no meio do trabalho. */
-const VERSION = "0.3.1";
+const VERSION = "0.3.2";
 const SHELL_CACHE = "nosso-code-shell-" + VERSION;
 const RUNTIME_CACHE = "nosso-code-runtime-v1";
-const SHELL = [
+/* sem estes o app não abre offline: se um falhar, a instalação falha (e tenta
+   de novo depois) em vez de instalar um service worker com cache vazio */
+const CRITICAL = [
   "./",
-  "./index.html",
   "./nosso-code-simulador.html",
+  "./monaco-worker.js"
+];
+const SHELL = [
+  "./index.html",
   "./manifest.webmanifest",
   "./version.json",
   "./favicon.ico",
@@ -22,9 +27,10 @@ const SHELL = [
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(SHELL_CACHE)
-      .then(cache => cache.addAll(SHELL))
-      .catch(() => {})
+    caches.open(SHELL_CACHE).then(async cache => {
+      await cache.addAll(CRITICAL);
+      await Promise.allSettled(SHELL.map(u => cache.add(u)));
+    })
   );
 });
 

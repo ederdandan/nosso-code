@@ -1,7 +1,7 @@
 /* Playtest v0.3 — PWA instalável, atualização, plugins (Open VSX mock),
    pacote profissional, navegação entre classes, atalhos e tema DOS.
    Desktop 1280 + celular 390, Monaco real (arquivos oficiais locais). */
-const puppeteer = require('/home/hatch/workspace/nossa-arte/node_modules/puppeteer-core');
+const { puppeteer, CHROME_PATH, MONACO_LOCAL } = require('./env');
 const fs = require('fs'); const path = require('path'); const http = require('http'); const zlib = require('zlib');
 const DIR = path.join(__dirname, '..');
 const SHOTS = path.join(DIR, 'test-screenshots');
@@ -75,9 +75,9 @@ const CODE_VSIX = makeZip({
   }),
   'extension/out/main.js': 'exports.activate=()=>{}'
 });
-fs.writeFileSync('/tmp/tema-teste.vsix', THEME_VSIX);
-fs.writeFileSync('/tmp/so-codigo.vsix', CODE_VSIX);
-fs.writeFileSync('/tmp/invalido.vsix', Buffer.from('isto nao e zip'));
+fs.writeFileSync(path.join(require('os').tmpdir(), 'tema-teste.vsix'), THEME_VSIX);
+fs.writeFileSync(path.join(require('os').tmpdir(), 'so-codigo.vsix'), CODE_VSIX);
+fs.writeFileSync(path.join(require('os').tmpdir(), 'invalido.vsix'), Buffer.from('isto nao e zip'));
 
 /* ---------- servidor estático + version.json dinâmico ---------- */
 let serverVersion = '0.3.1';
@@ -95,7 +95,6 @@ const server = http.createServer((req, res) => {
   res.end(fs.readFileSync(file));
 });
 
-const MONACO_LOCAL = '/tmp/monaco-pkg/package/min';
 async function interceptAll(page) {
   await page.setRequestInterception(true);
   page.on('request', req => {
@@ -153,7 +152,7 @@ async function interceptServiceWorkerCdn(browser) {
   const BASE = `http://127.0.0.1:${server.address().port}`;
   const URL = BASE + '/nosso-code-simulador.html';
   const browser = await puppeteer.launch({
-    executablePath: '/home/hatch/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome',
+    executablePath: CHROME_PATH,
     headless: 'new', args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
   await interceptServiceWorkerCdn(browser);
@@ -519,13 +518,13 @@ async function interceptServiceWorkerCdn(browser) {
 
   // importar .vsix só-código e inválido
   const fileInput = await page.$('#plugFile');
-  await fileInput.uploadFile('/tmp/so-codigo.vsix');
+  await fileInput.uploadFile(path.join(require('os').tmpdir(), 'so-codigo.vsix'));
   await sleep(500);
   await page.click('#modalOk'); await sleep(800);
   check('plugin só-código recusado com explicação', await ev(() =>
     document.querySelector('#pluginsBody').innerText.includes('motor de extensões')));
   const fileInput2 = await page.$('#plugFile');
-  await fileInput2.uploadFile('/tmp/invalido.vsix');
+  await fileInput2.uploadFile(path.join(require('os').tmpdir(), 'invalido.vsix'));
   await sleep(500);
   await page.click('#modalOk'); await sleep(800);
   check('.vsix inválido recusado sem quebrar', await ev(() =>

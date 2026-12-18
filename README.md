@@ -13,7 +13,26 @@ sem login obrigatório e sem depender de ferramenta alheia.
 (sem prompt do navegador, ele mostra o caminho), e use offline depois da
 primeira visita. Recarregar volta direto ao código, onde você estava.
 
-## Estado atual — v0.3.1 (auditoria de UX aplicada)
+## Estado atual — v0.3.2 (auditoria técnica aplicada)
+
+- **Modo pasta confiável**: grava *todos* os arquivos editados (antes, só o
+  último ia para o disco), não sobrescreve arquivo que outro programa mudou
+  (pergunta; a sua versão vai para a lixeira), avisa o que ficou de fora
+  (limite de 400 arquivos, maiores que 512 KB) e oferece **reabrir a pasta**
+  depois de recarregar.
+- **Encoding preservado**: UTF-8 com/sem BOM e Windows-1252/Latin-1 são
+  gravados de volta como vieram (na pasta e no commit). Nada de `a��o`.
+- **Prévia fiel**: código com `$` (`` `R$${valor}` ``, `"$&"`) roda intacto,
+  e todos os `.css`/`.js` locais referenciados pelo `index.html` entram, com
+  erro apontando `arquivo:linha` certo.
+- **Projeto no IndexedDB** (centenas de MB, migração automática do
+  localStorage), cópia de segurança que nunca diz "guardado" sem guardar e
+  "Desfazer troca" que volta para o projeto certo.
+- Ctrl+S só diz "Salvo" depois de salvar; Esc/botão saem do modo zen; Git
+  lista mais de 100 repositórios/branches; IntelliSense offline (worker na
+  mesma origem); loader do Monaco com SRI.
+
+### v0.3.1 (auditoria de UX)
 
 - **Não perder trabalho**: trocar de modelo, baixar do GitHub ou abrir pasta
   guarda o projeto anterior como **cópia de segurança** (painel Arquivos 🛟,
@@ -63,11 +82,16 @@ sem servidor (terminal real, depurador nativo, extensões desktop, Remote) —
 está mapeado com alternativas em
 [docs/PARIDADE-VSCODE.md](docs/PARIDADE-VSCODE.md).
 
-Testes (Chromium headless, desktop e celular):
+Testes (Chrome/Edge headless, desktop e celular) — `npm install` e
+`npm test` (roda tudo; também no GitHub Actions a cada push/PR):
 `tests/run-tests.js` (35), `tests/run-git-tests.js` (43),
-`tests/run-pwa-plugins-tests.js` (72), `tests/run-v031-tests.js` (48, as
-correções da auditoria) e `tests/run-audit-v031.js` (os 75 cenários da
-auditoria de UX reexecutados).
+`tests/run-pwa-plugins-tests.js` (72), `tests/run-v031-tests.js` (48),
+`tests/run-v032-tests.js` (41, a auditoria técnica) e
+`tests/run-audit-v031.js` (os 75 cenários da auditoria de UX). O Chrome é
+achado sozinho (ou `CHROME_PATH`); o Monaco vem do `node_modules`.
+
+Nova versão: `node tools/versao.js 0.3.3 "notas"` troca a versão no app, no
+service worker, no `version.json` e no `package.json` de uma vez.
 
 ## Roteiro
 

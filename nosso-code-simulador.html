@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nosso Code — o código é nosso</title>
-<meta name="description" content="Nosso Code: editor de código no navegador, com pasta local, modelos, autocomplete, Git e plugins. v0.3.1.">
+<meta name="description" content="Nosso Code: editor de código no navegador, com pasta local, modelos, autocomplete, Git e plugins.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -267,6 +267,9 @@ select.hbtn{appearance:none}
 #splitEditor{flex:1;min-height:0;position:relative}
 body.zen header,body.zen #rail,body.zen #sidebar,body.zen #statusbar,body.zen #mobileNav,body.zen #breadcrumbs{display:none!important}
 body.hide-sidebar #sidebar{display:none!important}
+#zenExit{display:none;position:fixed;top:8px;right:10px;z-index:75;min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:13px;opacity:.75}
+#zenExit:hover,#zenExit:focus-visible{opacity:1}
+body.zen #zenExit{display:inline-flex;align-items:center}
 .panel-scroll{overflow:auto;flex:1;padding:0 12px 18px;display:flex;flex-direction:column;gap:11px}
 .plug-card{border:1px solid var(--border);background:var(--panel2);border-radius:12px;padding:12px}
 .plug-card h3{font-size:14px;margin-bottom:4px}
@@ -377,7 +380,7 @@ body.simple #simpleBadge{display:inline-block}
     <div class="logo-mark">&lt;/&gt;</div>
     <h1>Nosso Code<small>o código é nosso</small></h1>
   </div>
-  <span class="badge" id="versionBadge">v0.3.1</span>
+  <span class="badge" id="versionBadge"></span>
   <span class="badge" id="simpleBadge">modo simples</span>
   <span id="saveStatus" aria-live="polite"></span>
   <div class="spacer"></div>
@@ -477,7 +480,7 @@ body.simple #simpleBadge{display:inline-block}
         <button class="more-item" id="moreProblems" data-simple-hide><span>⚠</span><span class="grow">Problemas<small>Erros e avisos do código</small></span></button>
         <button class="more-item" id="moreSettings" data-simple-hide><span>⚙</span><span class="grow">Configurações e atalhos<small>Fonte, tabulação, perfil de atalhos VS Code/Nosso</small></span></button>
         <button class="more-item" id="moreInstall"><span>⬇</span><span class="grow">Instalar app<small id="installHint">Usar como programa, com ícone próprio</small></span></button>
-        <button class="more-item" id="moreUpdate"><span>✨</span><span class="grow">Buscar atualização<small id="updateHint">Versão atual v0.3.1</small></span></button>
+        <button class="more-item" id="moreUpdate"><span>✨</span><span class="grow">Buscar atualização<small id="updateHint"></small></span></button>
         <button class="more-item" id="moreSearch"><span>🔎</span><span class="grow">Buscar nos arquivos<small>Procurar texto em todo o projeto</small></span></button>
         <button class="more-item" id="moreConsole"><span>⌨</span><span class="grow">Console da prévia<small>Ver console.log e erros</small></span></button>
         <button class="more-item" id="moreSaveTpl"><span>⭐</span><span class="grow">Salvar como meu modelo<small>Guardar o projeto atual para reusar</small></span></button>
@@ -530,7 +533,7 @@ body.simple #simpleBadge{display:inline-block}
       <div class="home-hero">
         <div class="logo-mark">&lt;/&gt;</div>
         <h2>Nosso Code</h2>
-        <p>o código é nosso · v0.3.1</p>
+        <p id="heroVersion">o código é nosso</p>
         <p class="q">O que você quer fazer?</p>
       </div>
       <div class="home-cards">
@@ -549,6 +552,10 @@ body.simple #simpleBadge{display:inline-block}
         <button class="home-card" id="homePlugins" data-simple-hide>
           <span class="ico">🔌</span><h3>Plugins</h3>
           <p>Instalar temas, atalhos de código prontos e ícones da loja aberta Open VSX, como no VS Code.</p>
+        </button>
+        <button class="home-card" id="homeReopenFolder" style="display:none">
+          <span class="ico">📂</span><h3 id="homeReopenTitle">Reabrir a pasta</h3>
+          <p>Voltar para a pasta do PC em que você estava, com as mesmas abas. O navegador pede a permissão de novo.</p>
         </button>
         <button class="home-card" id="homeContinue">
           <span class="ico">▶</span><h3 id="homeContinueTitle">Continuar de onde parei</h3>
@@ -609,18 +616,21 @@ body.simple #simpleBadge{display:inline-block}
   </div>
 </div>
 <div id="crtOverlay" aria-hidden="true"></div>
+<button id="zenExit" title="Sair do modo zen (Esc)" aria-label="Sair do modo zen">✕ Sair do zen</button>
 <div id="toast" role="status"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js" integrity="sha384-pHG02SG8pId94Np3AbPmBEJ1yPqaH0IkJGLSNGXYmuGhkazT8Lr/57WYpbkGjJtu" crossorigin="anonymous"></script>
 <script>
 "use strict";
-/* ================= Nosso Code v0.3.1 =================
+/* ================= Nosso Code =================
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
+/* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
+const APP_VERSION="0.3.2";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
-const LS_UI="nosso-code-ui-v1", LS_BACKUP="nosso-code-backup-v1", LS_TRASH="nosso-code-trash-v1";
+const LS_UI="nosso-code-ui-v1", LS_BACKUP="nosso-code-backup-v1", LS_TRASH="nosso-code-trash-v1", LS_FOLDER_TABS="nosso-code-folder-tabs-v1";
 let uiState=Object.assign({started:false,edited:false},lsGetSafe(LS_UI)||{});
 function lsGetSafe(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
 function saveUiState(){try{localStorage.setItem(LS_UI,JSON.stringify(uiState));}catch(e){}}
@@ -747,11 +757,11 @@ function exampleFiles(){return [
   "        return true;",
   "    }",
   "}"].join("\n")},
- {path:"dados.json",content:JSON.stringify({nome:"Nosso Code",versao:"0.3.1",simulador:false,linguagens:["JavaScript","HTML","CSS","C#","Python"],salvaNoAparelho:true},null,2)},
+ {path:"dados.json",content:JSON.stringify({nome:"Nosso Code",versao:APP_VERSION,simulador:false,linguagens:["JavaScript","HTML","CSS","C#","Python"],salvaNoAparelho:true},null,2)},
  {path:"README.md",content:[
   "# Nosso Code — o código é nosso",
   "",
-  "v0.3.1: editor de código no navegador, instalável como app,",
+  "v"+APP_VERSION+": editor de código no navegador, instalável como app,",
   "com o motor do VS Code (Monaco) e a casca da família Nosso PDF / Nossa Arte.",
   "",
   "## Experimente",
@@ -838,8 +848,75 @@ let editor=null, monacoReady=false;
 const models=new Map();      // path -> monaco model
 let saveTimer=null;
 
-function lsGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
-function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
+/* ---------- armazenamento ----------
+   Dados grandes (projeto, Git, cópias, lixeira, modelos, plugins) ficam no
+   IndexedDB: cota de centenas de MB em vez dos ~5 MB do localStorage (que,
+   no GitHub Pages, ainda é dividido com os outros apps do mesmo endereço).
+   Leitura: cache em memória carregado no início (síncrona para o resto do app).
+   Escrita: assíncrona, em fila por chave, com resultado honesto (true/false).
+   Sem IndexedDB (navegador antigo/privado), cai para o localStorage. */
+const BIG_KEYS=new Set([LS_WS,LS_BACKUP,LS_TRASH,LS_TPL,LS_GIT,"nosso-code-plugins-v1"]);
+const bigCache=new Map();
+let idb=null, lastStoreError=null;
+function idbReq(r){return new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function idbTx(mode,fn,storeName){
+  return new Promise((res,rej)=>{
+    const name=storeName||"kv";
+    const tx=idb.transaction(name,mode);const st=tx.objectStore(name);
+    let out;Promise.resolve(fn(st)).then(v=>{out=v;});
+    tx.oncomplete=()=>res(out);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error("abort"));
+  });
+}
+async function storeInit(){
+  try{
+    if(!("indexedDB" in window))throw new Error("sem IndexedDB");
+    const open=indexedDB.open("nosso-code",1);
+    open.onupgradeneeded=()=>{const db=open.result;if(!db.objectStoreNames.contains("kv"))db.createObjectStore("kv");if(!db.objectStoreNames.contains("handles"))db.createObjectStore("handles");};
+    idb=await Promise.race([idbReq(open),new Promise((_,rej)=>setTimeout(()=>rej(new Error("IndexedDB não respondeu")),4000))]);
+    for(const k of BIG_KEYS){
+      let v=await idbTx("readonly",st=>idbReq(st.get(k)));
+      if(v===undefined){
+        /* migração única do localStorage (versões até 0.3.1) */
+        let raw=null;try{raw=localStorage.getItem(k);}catch(e){}
+        if(raw){try{v=JSON.parse(raw);await idbTx("readwrite",st=>idbReq(st.put(v,k)));try{localStorage.removeItem(k);}catch(e){}}catch(e){v=undefined;}}
+      }
+      if(v!==undefined&&v!==null)bigCache.set(k,v);
+    }
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  }catch(e){idb=null;bigCache.clear();}
+}
+const storeQueue=new Map();
+function storeSet(k,v){
+  if(!BIG_KEYS.has(k)||!idb){
+    try{localStorage.setItem(k,JSON.stringify(v));return Promise.resolve(true);}
+    catch(e){lastStoreError=e;return Promise.resolve(false);}
+  }
+  const prev=bigCache.get(k);bigCache.set(k,v);
+  const prior=storeQueue.get(k)||Promise.resolve(true);
+  const p=prior.catch(()=>{}).then(()=>idbTx("readwrite",st=>idbReq(st.put(v,k)))).then(()=>true,e=>{
+    lastStoreError=e;if(bigCache.get(k)===v)bigCache.set(k,prev);return false;
+  });
+  storeQueue.set(k,p);
+  return p;
+}
+function lsGet(k){
+  if(BIG_KEYS.has(k)&&idb)return bigCache.has(k)?bigCache.get(k):null;
+  try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}
+}
+/* escrita "dispara e esquece" para dados pequenos; avisa se falhar */
+function lsSet(k,v){
+  const p=storeSet(k,v);
+  p.then(ok=>{if(!ok&&typeof toast==="function")toast("⚠ Não consegui guardar neste aparelho (sem espaço?). O que está aberto continua aqui.");});
+  return true;
+}
+function storeRemove(k){
+  bigCache.delete(k);
+  try{localStorage.removeItem(k);}catch(e){}
+  if(idb)idbTx("readwrite",st=>idbReq(st.delete(k))).catch(()=>{});
+}
+/* identificadores de pasta (File System Access) também moram no IndexedDB */
+async function handleGet(k){if(!idb)return null;try{return (await idbTx("readonly",st=>idbReq(st.get(k)),"handles"))||null;}catch(e){return null;}}
+async function handleSet(k,v){if(!idb)return false;try{await idbTx("readwrite",st=>idbReq(v?st.put(v,k):st.delete(k)),"handles");return true;}catch(e){return false;}}
 function fileByPath(p){return files.find(f=>f.path===p);}
 function extOf(p){const m=p.toLowerCase().match(/\.([a-z0-9]+)$/);return m?m[1]:"";}
 function langOf(p){return {js:"javascript",mjs:"javascript",ts:"typescript",html:"html",htm:"html",css:"css",scss:"scss",json:"json",cs:"csharp",py:"python",md:"markdown",xml:"xml",sql:"sql",sh:"shell",yml:"yaml",yaml:"yaml",txt:"plaintext"}[extOf(p)]||"plaintext";}
@@ -880,43 +957,177 @@ function toast(msg,actionLabel,actionFn){
 function hideToast(){$("#toast").classList.remove("show");}
 </script>
 <script>
+/* ---------- encoding: nunca estragar o arquivo de ninguém ----------
+   UTF-8 (com ou sem BOM) e Windows-1252/Latin-1 (comum em projeto antigo)
+   são lidos e gravados de volta do MESMO jeito. Antes, todo arquivo virava
+   UTF-8 sem BOM ao salvar, e "ação" em Latin-1 virava "a��o" para sempre. */
+const CP1252_DEC=new TextDecoder("windows-1252");
+let CP1252_ENC=null;
+function cp1252Map(){
+  if(!CP1252_ENC){
+    CP1252_ENC=new Map();
+    const b=new Uint8Array(256);for(let i=0;i<256;i++)b[i]=i;
+    const chars=CP1252_DEC.decode(b);
+    for(let i=0;i<256;i++)CP1252_ENC.set(chars[i],i);
+  }
+  return CP1252_ENC;
+}
+function decodeBytes(bytes){
+  const bom=bytes.length>=3&&bytes[0]===0xEF&&bytes[1]===0xBB&&bytes[2]===0xBF;
+  try{
+    const content=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(bom?bytes.subarray(3):bytes);
+    return bom?{content,bom:true}:{content};
+  }catch(e){
+    return {content:CP1252_DEC.decode(bytes),encoding:"windows-1252"};
+  }
+}
+function encodingLabel(f){
+  if(!f)return "";
+  if(f.encoding==="windows-1252")return "Windows-1252";
+  return f.bom?"UTF-8 com BOM":"UTF-8";
+}
+function encodeFile(f){
+  if(f.encoding==="windows-1252"){
+    const map=cp1252Map(),out=new Uint8Array(f.content.length);
+    for(let i=0;i<f.content.length;i++){
+      const b=map.get(f.content[i]);
+      if(b===undefined){
+        /* caractere que não existe em Windows-1252 (ex.: emoji): gravar em UTF-8 é a única forma de não perder */
+        delete f.encoding;
+        toast("“"+f.path+"” ganhou caracteres que o Windows-1252 não tem; agora ele é gravado em UTF-8.");
+        return encodeFile(f);
+      }
+      out[i]=b;
+    }
+    return out;
+  }
+  const body=new TextEncoder().encode(f.content);
+  if(!f.bom)return body;
+  const out=new Uint8Array(body.length+3);out.set([0xEF,0xBB,0xBF]);out.set(body,3);
+  return out;
+}
+function bytesToB64(bytes){
+  let bin="";
+  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function b64ToBytes(b64){
+  const bin=atob(String(b64||"").replace(/\s/g,""));
+  const bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return bytes;
+}
+
 /* ---------- salvar sempre ---------- */
 function markDirty(path){
   markEdited();
-  dirty.add(path);renderTabs();renderTreeDots();
+  const fresh=!dirty.has(path);
+  dirty.add(path);
+  if(fresh){renderTabs();renderTreeDots();}
   $("#saveStatus").textContent="● salvando…";$("#saveStatus").style.color="var(--muted)";
-  clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist(path),550);
+  clearTimeout(saveTimer);saveTimer=setTimeout(()=>persist(),550);
 }
-async function persist(changedPath){
-  const t=nowTime();
+/* Gravações em fila: nunca duas ao mesmo tempo (salvar automático, Ctrl+S e
+   sair do editor podiam se atropelar). Grava TODOS os arquivos pendentes —
+   antes, no modo pasta, só o último editado ia para o disco. */
+let persistChain=Promise.resolve(true);
+function persist(){
+  const run=persistChain.catch(()=>false).then(persistNow);
+  persistChain=run;
+  return run;
+}
+function workspaceSnapshot(){
+  const snap={files,openTabs,activePath,savedAt:Date.now()};
+  if(mode==="git")snap.mode="git";
+  if(mode==="folder"){snap.mode="folder";snap.folderName=folderName;}
+  return snap;
+}
+async function persistNow(){
+  clearTimeout(saveTimer);
+  const t=nowTime();let ok=true;
   if(mode==="folder"){
-    const paths=changedPath?[changedPath]:[...dirty];
-    for(const p of paths){
+    const failed=[],conflicts=[];
+    for(const p of [...dirty]){
       const h=fileHandles.get(p),f=fileByPath(p);
-      if(!h||!f)continue;
-      try{const w=await h.createWritable();await w.write(f.content);await w.close();dirty.delete(p);}
-      catch(e){toast("Não consegui salvar "+p+" na pasta. Verifique a permissão.");}
+      if(!h||!f){dirty.delete(p);continue;}
+      const r=await writeFolderFile(p,f,h);
+      if(r==="ok")dirty.delete(p);
+      else if(r==="conflict")conflicts.push(p);
+      else failed.push(p);
     }
-    $("#saveStatus").textContent="Salvo na pasta ✓ "+t;
-  }else if(mode==="git"){
-    const ok=lsSet(LS_WS,{files,openTabs,activePath,mode:"git",savedAt:Date.now()});
-    persistGitState();
-    const n=computeGitChanges().length;
-    if(ok){dirty.clear();$("#saveStatus").textContent="Salvo neste aparelho ✓ "+t+(n?" · "+alteracoes(n)+" para enviar":"");}
-    else{$("#saveStatus").textContent="⚠ NÃO salvou: aparelho sem espaço";toast("⚠ Não consegui salvar: o aparelho está sem espaço. Libere espaço ou copie seu código — ele continua aberto aqui, mas não guardado.");}
-    renderGitPanel(true);
+    if(failed.length||conflicts.length){
+      ok=false;
+      $("#saveStatus").textContent="⚠ NÃO salvou na pasta: "+failed.concat(conflicts).join(", ");
+      if(failed.length)toast("⚠ Não consegui gravar "+failed.join(", ")+" na pasta. Verifique a permissão — o texto continua aberto aqui.");
+    }else $("#saveStatus").textContent="Salvo na pasta ✓ "+t;
   }else{
-    const ok=lsSet(LS_WS,{files,openTabs,activePath,savedAt:Date.now()});
-    if(ok){dirty.clear();$("#saveStatus").textContent="Salvo ✓ "+t;}
-    else{$("#saveStatus").textContent="⚠ NÃO salvou: aparelho sem espaço";toast("⚠ Não consegui salvar: o aparelho está sem espaço. Libere espaço ou copie seu código — ele continua aberto aqui, mas não guardado.");}
+    const pending=[...dirty];
+    ok=await storeSet(LS_WS,workspaceSnapshot());
+    if(ok){
+      pending.forEach(p=>dirty.delete(p));
+      const n=mode==="git"?computeGitChanges().length:0;
+      $("#saveStatus").textContent=(mode==="git"?"Salvo neste aparelho ✓ ":"Salvo ✓ ")+t+(n?" · "+alteracoes(n)+" para enviar":"");
+    }else{
+      $("#saveStatus").textContent="⚠ NÃO salvou: aparelho sem espaço";
+      toast("⚠ Não consegui salvar: o aparelho está sem espaço. Libere espaço ou copie seu código — ele continua aberto aqui, mas não guardado.");
+    }
+    if(mode==="git")renderGitPanel(true);
   }
   $("#saveStatus").style.color=$("#saveStatus").textContent.startsWith("⚠")?"var(--danger)":"var(--ok)";
   renderTabs();renderTreeDots();
+  return ok;
 }
+/* tabs/arquivo ativo mudaram: guarda (no modo pasta, só a lista de abas) */
 function saveWorkspaceMeta(){
-  if(mode==="device")return lsSet(LS_WS,{files,openTabs,activePath,savedAt:Date.now()});
-  if(mode==="git"){const ok=lsSet(LS_WS,{files,openTabs,activePath,mode:"git",savedAt:Date.now()});persistGitState();return ok;}
-  return true;
+  if(mode==="device"||mode==="git")return storeSet(LS_WS,workspaceSnapshot());
+  if(mode==="folder")return storeSet(LS_FOLDER_TABS,{folderName,openTabs,activePath});
+  return Promise.resolve(true);
+}
+
+/* ---------- modo pasta: gravar sem atropelar outro programa ---------- */
+const folderMeta=new Map();      // path -> lastModified conhecido do disco
+const conflictOverride=new Set(); // a pessoa mandou gravar por cima
+const conflictAsking=new Set();
+let suppressDirty=false;
+function setModelContent(path,content){
+  const m=models.get(path);
+  if(m&&m.getValue()!==content){suppressDirty=true;try{m.setValue(content);}finally{suppressDirty=false;}}
+}
+async function writeFolderFile(p,f,h){
+  try{
+    const known=folderMeta.get(p);
+    if(known!==undefined&&!conflictOverride.has(p)){
+      const disk=await h.getFile();
+      if(disk.lastModified!==known){askFolderConflict(p);return "conflict";}
+    }
+    const w=await h.createWritable();await w.write(encodeFile(f));await w.close();
+    try{folderMeta.set(p,(await h.getFile()).lastModified);}catch(e){}
+    conflictOverride.delete(p);
+    return "ok";
+  }catch(e){return "error";}
+}
+async function askFolderConflict(p){
+  if(conflictAsking.has(p))return;
+  conflictAsking.add(p);
+  const ok=await showModal({title:"Arquivo mudou fora do Nosso Code",
+    body:"<b>"+esc(p)+"</b> foi alterado no disco por outro programa depois que você abriu a pasta.<br><br>Para não apagar o trabalho de ninguém, o Nosso Code <b>não gravou por cima</b>. Escolha:<ul><li><b>Gravar a minha versão</b>: o disco fica com o que está aqui.</li><li><b>Usar a do disco</b>: abre a versão do disco; a sua vai para a lixeira do projeto, para recuperar se precisar.</li></ul>",
+    okText:"Gravar a minha versão",cancelText:"Usar a do disco"});
+  conflictAsking.delete(p);
+  const f=fileByPath(p),h=fileHandles.get(p);
+  if(!f||!h)return;
+  if(ok===true){conflictOverride.add(p);dirty.add(p);persist();return;}
+  try{
+    const disk=await h.getFile();
+    const dec=decodeBytes(new Uint8Array(await disk.arrayBuffer()));
+    const trash=trashItems();
+    trash.unshift({path:p,content:f.content,deletedAt:new Date().toLocaleString("pt-BR")+" (versão trocada pela do disco)"});
+    await storeSet(LS_TRASH,trash.slice(0,20));
+    f.content=dec.content;delete f.encoding;delete f.bom;Object.assign(f,dec);
+    folderMeta.set(p,disk.lastModified);dirty.delete(p);
+    setModelContent(p,f.content);
+    renderTabs();renderTreeDots();renderSafetyBox();
+    toast("Aberta a versão do disco de "+p+". A sua ficou na lixeira do projeto 🗑");
+  }catch(e){toast("Não consegui ler "+p+" do disco.");}
 }
 
 /* ---------- árvore e abas ---------- */
@@ -972,7 +1183,7 @@ function renderTabs(){
     tabs.appendChild(d);
   }
   $("#statusFile").textContent=activePath||"";
-  $("#statusLang").textContent=activePath?langLabel(activePath):"";
+  $("#statusLang").textContent=activePath?langLabel(activePath)+" · "+encodingLabel(fileByPath(activePath)):"";
   $("#statusMode").textContent=mode==="folder"?("📁 Pasta: "+folderName)
     :mode==="git"&&gitState.repo?("🌿 Git: "+gitState.repo.full_name+" @ "+gitState.branch)
     :"📱 Projeto neste aparelho";
@@ -986,7 +1197,11 @@ function updateFileTools(){
 }
 function closeTab(p){
   openTabs=openTabs.filter(x=>x!==p);
-  if(activePath===p){activePath=openTabs[openTabs.length-1]||null;if(activePath)openFile(activePath);}
+  if(activePath===p){
+    activePath=openTabs[openTabs.length-1]||null;
+    if(activePath)openFile(activePath);
+    else if(editor){try{editor.setModel(null);}catch(e){}if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();}
+  }
   renderTabs();renderTree();saveWorkspaceMeta();
 }
 
@@ -999,7 +1214,8 @@ function ensureModel(f){
   if(!m)m=monaco.editor.createModel(f.content,langOf(f.path),uri);
   m.onDidChangeContent(()=>{
     const file=fileByPath(f.path);if(!file)return;
-    file.content=m.getValue();markDirty(f.path);
+    file.content=m.getValue();
+    if(!suppressDirty)markDirty(f.path);
   });
   models.set(f.path,m);
   return m;
@@ -1020,9 +1236,22 @@ function openFile(path,line){
   if(typeof renderOutline==="function"&&$("#panel-outline").classList.contains("active"))renderOutline();
   if(typeof refreshMinimap==="function")refreshMinimap();
 }
+/* nenhum editor (principal ou dividido) pode ficar com modelo descartado */
+function detachModel(m){
+  if(typeof splitEditor!=="undefined"&&splitEditor&&(!m||splitEditor.getModel()===m)){
+    try{splitEditor.setModel(null);}catch(e){}
+    const wrap=$("#splitWrap");if(wrap&&wrap.classList.contains("open")){wrap.classList.remove("open");if(editor)setTimeout(()=>editor.layout(),60);}
+  }
+  if(editor&&(!m||editor.getModel()===m)){try{editor.setModel(null);}catch(e){}}
+}
+function disposeModel(path){
+  const m=models.get(path);
+  if(m){detachModel(m);models.delete(path);try{m.dispose();}catch(e){}}
+}
 function setWorkspace(newFiles,newMode){
-  // desanexa o editor antes de descartar modelos (evita erro "Canceled" do Monaco)
-  if(editor){try{editor.setModel(null);}catch(e){}}
+  // desanexa os editores antes de descartar modelos (evita erro "Canceled" do Monaco)
+  detachModel(null);
+  folderMeta.clear();conflictOverride.clear();
   for(const m of models.values()){try{m.dispose();}catch(e){}}
   models.clear();dirty.clear();
   files=newFiles;mode=newMode||"device";
@@ -1032,22 +1261,48 @@ function setWorkspace(newFiles,newMode){
   activePath=openTabs[0]||null;
   renderTree();renderTabs();
   if(activePath)openFile(activePath);
-  if(mode==="device"||mode==="git"){saveWorkspaceMeta();$("#saveStatus").textContent="Salvo ✓ "+nowTime();}
+  uiState.lastFolder=mode==="folder"?folderName:null;saveUiState();
+  if(mode==="device"||mode==="git"){
+    saveWorkspaceMeta().then(ok=>{
+      $("#saveStatus").textContent=ok?"Salvo ✓ "+nowTime():"⚠ NÃO salvou: aparelho sem espaço";
+      $("#saveStatus").style.color=ok?"var(--ok)":"var(--danger)";
+    });
+  }
 }
 
 /* ---------- rede de segurança: backup do projeto + lixeira (auditoria UX) ---------- */
 function projectBackups(){return lsGet(LS_BACKUP)||[];}
 function trashItems(){return lsGet(LS_TRASH)||[];}
-function backupProject(reason){
+/* Cópia de segurança antes de trocar de projeto. Devolve a entrada gravada ou
+   null — e quem chama NUNCA diz "guardado" sem ter guardado de fato. */
+async function backupProject(reason){
   if(!files.length)return null;
-  const entry={name:reason,createdAt:new Date().toLocaleString("pt-BR"),
+  const entry={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    name:reason,createdAt:new Date().toLocaleString("pt-BR"),
     files:JSON.parse(JSON.stringify(files)),openTabs:openTabs.slice(),activePath,
     mode:mode==="git"?"git":"device",git:mode==="git"?lsGet(LS_GIT):null};
-  const arr=projectBackups();
-  arr.unshift(entry);
-  const ok=lsSet(LS_BACKUP,arr.slice(0,3));
+  const old=projectBackups();
+  /* sem espaço para 3? tenta guardar só as mais novas, até só esta */
+  for(let keep=2;keep>=0;keep--){
+    if(await storeSet(LS_BACKUP,[entry].concat(old.slice(0,keep)))){renderSafetyBox();return entry;}
+  }
   renderSafetyBox();
-  return ok?entry:null;
+  return null;
+}
+/* backup + confirmação honesta quando não deu para guardar */
+async function backupBeforeReplacing(reason){
+  if(!files.length)return {ok:true,entry:null};
+  const entry=await backupProject(reason);
+  if(entry)return {ok:true,entry};
+  const go=await showModal({title:"Não consegui guardar a cópia de segurança",
+    body:"O aparelho está <b>sem espaço</b> para guardar o projeto aberto antes de trocar.<br><br>Se continuar, o projeto atual <b>será substituído sem cópia</b>. Para ficar seguro, cancele e salve seus arquivos antes (ou libere espaço).",
+    okText:"Continuar sem cópia",cancelText:"Cancelar",danger:true});
+  return {ok:go===true,entry:null};
+}
+async function restoreBackupById(id){
+  const i=projectBackups().findIndex(b=>b.id===id);
+  if(i<0){toast("Essa cópia de segurança não existe mais.");return;}
+  return restoreBackup(i);
 }
 async function restoreBackup(index){
   const arr=projectBackups();const b=arr[index];if(!b)return;
@@ -1055,8 +1310,9 @@ async function restoreBackup(index){
     body:"Voltar para <b>"+esc(b.name)+"</b> ("+esc(b.createdAt)+", "+b.files.length+" arquivo(s))?<br><br>O projeto aberto agora também fica guardado como cópia de segurança, então dá para voltar de novo.",
     okText:"Restaurar"});
   if(!ok)return;
-  backupProject("Antes de restaurar ("+nowTime()+")");
-  if(b.mode==="git"&&b.git){lsSet(LS_GIT,b.git);restoreGitState();}
+  const safe=await backupBeforeReplacing("Antes de restaurar ("+nowTime()+")");
+  if(!safe.ok)return;
+  if(b.mode==="git"&&b.git){await storeSet(LS_GIT,b.git);restoreGitState();}
   folderName="";folderDirHandle=null;fileHandles.clear();
   setWorkspace(JSON.parse(JSON.stringify(b.files)),b.mode==="git"?"git":"device");
   if(b.openTabs&&b.openTabs.length){openTabs=b.openTabs.filter(p=>fileByPath(p));if(b.activePath&&fileByPath(b.activePath))openFile(b.activePath);}
@@ -1146,7 +1402,7 @@ async function renameFile(){
   const err=validPath(p);if(err){toast(err);return;}
   const f=fileByPath(old);f.path=p;
   openTabs=openTabs.map(x=>x===old?p:x);
-  const m=models.get(old);if(m){models.delete(old);try{m.dispose();}catch(e){}}
+  disposeModel(old);
   activePath=p;renderTree();openFile(p);markDirty(p);
   toast("Renomeado para "+p);
 }
@@ -1155,7 +1411,7 @@ function deleteFile(){
   const p=activePath;const f=fileByPath(p);const idx=files.indexOf(f);
   files=files.filter(x=>x!==f);
   openTabs=openTabs.filter(x=>x!==p);
-  const m=models.get(p);if(m){models.delete(p);try{m.dispose();}catch(e){}}
+  disposeModel(p);
   activePath=openTabs[openTabs.length-1]||(files[0]&&files[0].path)||null;
   const trash=trashItems();
   trash.unshift({path:p,content:f.content,deletedAt:new Date().toLocaleString("pt-BR")});
@@ -1218,12 +1474,14 @@ async function useTemplate(name,tplFiles){
       (mode==="folder"?"<br><br>Você está numa pasta real: o modelo abre como projeto neste aparelho, <b>sem tocar nos arquivos da pasta</b>.":"<br><br>Não se preocupe: o projeto atual fica guardado como <b>cópia de segurança</b> em Arquivos, para restaurar quando quiser."),
     okText:"Substituir e começar"});
   if(!ok)return;
-  backupProject("Antes do modelo "+name+" ("+nowTime()+")");
+  const safe=await backupBeforeReplacing("Antes do modelo "+name+" ("+nowTime()+")");
+  if(!safe.ok)return;
   folderName="";folderDirHandle=null;fileHandles.clear();
   setWorkspace(JSON.parse(JSON.stringify(tplFiles)),"device");
   markEdited();
   showPanel("files");setMobileView("editor");
-  toast("Modelo aberto: "+name+" · projeto anterior guardado em Arquivos 🛟","Desfazer troca",()=>restoreBackup(0));
+  if(safe.entry)toast("Modelo aberto: "+name+" · projeto anterior guardado em Arquivos 🛟","Desfazer troca",()=>restoreBackupById(safe.entry.id));
+  else toast("Modelo aberto: "+name);
 }
 async function saveAsMyTemplate(){
   const name=await showModal({title:"Salvar como meu modelo",body:"Nome do modelo (ex.: <b>Site da paróquia</b>, <b>Meu jogo base</b>):",input:"Meu modelo",okText:"Salvar modelo"});
@@ -1285,14 +1543,14 @@ async function replaceAllInFiles(){
     body:"Trocar <b>"+esc(q)+"</b> por <b>"+esc(replacement||"(vazio)")+"</b> em <b>"+plural(c.total,"ocorrência","ocorrências")+"</b> de <b>"+plural(c.files,"arquivo","arquivos")+"</b>?<br><br>Dá para desfazer logo depois, e o projeto anterior fica como cópia de segurança.",
     okText:"Substituir todos"});
   if(!ok)return;
-  backupProject("Antes de substituir “"+q+"” ("+nowTime()+")");
+  await backupProject("Antes de substituir “"+q+"” ("+nowTime()+")");
   lastReplaceBackup=JSON.parse(JSON.stringify(files));
   const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
   let changed=0;
   for(const f of files){
     if(re.test(f.content)){
       re.lastIndex=0;
-      f.content=f.content.replace(re,replacement);
+      f.content=f.content.replace(re,()=>replacement); // função: "$&", "$$" etc. entram literais
       changed++;
       const m=models.get(f.path);if(m&&m.getValue()!==f.content)m.setValue(f.content);
       markDirty(f.path);
@@ -1313,52 +1571,95 @@ $("#btnReplaceAll").addEventListener("click",replaceAllInFiles);
 $("#replaceInput").addEventListener("keydown",e=>{if(e.key==="Enter")replaceAllInFiles();});
 
 /* ---------- prévia + console ---------- */
-let previewJsFile="app.js",previewLineOffset=0;
+/* mapa da prévia: linhas do documento montado -> arquivo:linha do projeto */
+let previewScriptMap=[];
 function consoleLine(kind,text){
   const log=$("#consoleLog");
   if(log.querySelector(".info")&&log.children.length===1)log.innerHTML="";
   const d=document.createElement("div");d.className=kind;
-  const m=String(text).match(/\b(app\.js|jogo\.js):(\d+)\b/);
+  const str=String(text);
+  const m=str.match(/([\w.\/-]+\.(?:m?js|css|html)):(\d+)\b/);
   if(m&&fileByPath(m[1])){
-    const before=String(text).slice(0,m.index),after=String(text).slice(m.index+m[0].length);
+    const before=str.slice(0,m.index),after=str.slice(m.index+m[0].length);
     d.appendChild(document.createTextNode(before));
     const b=document.createElement("button");b.className="console-link";b.textContent=m[0];
     b.title="Ir para a linha do erro";
     b.addEventListener("click",()=>jumpTo(m[1],parseInt(m[2],10)));
     d.appendChild(b);d.appendChild(document.createTextNode(after+"  ← toque para ir à linha"));
-  }else d.textContent=text;
+  }else d.textContent=str;
   log.appendChild(d);log.scrollTop=log.scrollHeight;
 }
 window.addEventListener("message",e=>{
+  /* só a prévia fala com o console */
+  const frame=document.getElementById("previewFrame");
+  if(!frame||e.source!==frame.contentWindow)return;
   const d=e.data;
-  if(d&&d.__nossoCodeConsole)consoleLine(d.kind,d.text);
+  if(d&&d.__nossoCodeConsole)consoleLine(["log","warn","error","info"].includes(d.kind)?d.kind:"log",d.text);
 });
+/* resolve "css/a.css", "./a.css" relativo ao index.html; ignora URL externa */
+function previewLocalPath(ref,baseDir){
+  if(!ref||/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref))return null;
+  const clean=ref.split(/[?#]/)[0];
+  const parts=(clean.startsWith("/")?[]:baseDir.split("/").filter(Boolean)).concat(clean.split("/"));
+  const out=[];
+  for(const part of parts){if(!part||part===".")continue;if(part==="..")out.pop();else out.push(part);}
+  return out.join("/");
+}
+/* Monta a prévia: index.html com TODOS os .css (link) e .js (script src)
+   locais do projeto embutidos — não só style.css/app.js. Substituições usam
+   função, nunca texto: "$$", "$&" e "R$${valor}" do código ficam intactos. */
 function buildPreview(){
-  const html=fileByPath("index.html");
+  const html=fileByPath("index.html")||files.find(f=>/(^|\/)index\.html?$/i.test(f.path));
   if(!html)return null;
+  const baseDir=html.path.includes("/")?html.path.slice(0,html.path.lastIndexOf("/")):"";
   let doc=html.content;
+  const capture="<script>(function(){function where(ln){var m=window.__ncMap||[];for(var i=0;i<m.length;i++){if(ln>m[i].start&&ln<=m[i].end)return ' ('+m[i].file+':'+(ln-m[i].start)+')';}return '';}function send(k,a){try{parent.postMessage({__nossoCodeConsole:true,kind:k,text:[].map.call(a,function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ')},'*');}catch(e){}}['log','warn','error','info'].forEach(function(k){var o=console[k];console[k]=function(){send(k==='info'?'log':k,arguments);o.apply(console,arguments);};});window.addEventListener('error',function(e){send('error',['Erro: '+e.message+(e.lineno?where(e.lineno):'')]);});})();<\/script>";
+  const inlined=new Set();
+  doc=doc.replace(/<link\b[^>]*>/gi,tag=>{
+    if(!/rel\s*=\s*["']?stylesheet/i.test(tag))return tag;
+    const href=(tag.match(/href\s*=\s*["']([^"']+)["']/i)||[])[1];
+    const f=fileByPath(previewLocalPath(href,baseDir)||"");
+    if(!f)return tag;
+    inlined.add(f.path);
+    return "<style>\n"+f.content.replace(/<\/style/gi,"<\\/style")+"\n</style>";
+  });
+  const markers=[];
+  doc=doc.replace(/<script\b([^>]*?)\s+src\s*=\s*["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(tag,pre,src,post)=>{
+    const f=fileByPath(previewLocalPath(src,baseDir)||"");
+    if(!f)return tag;
+    const mk="__NC_SCRIPT_"+markers.length+"__";
+    markers.push({mk,file:f.path,lines:f.content.split("\n").length});
+    return "<script"+pre+post+">"+mk+"\n"+f.content.replace(/<\/script/gi,"<\\/script")+"\n<\/script>";
+  });
+  /* compatibilidade: index.html sem <link> ainda ganha o style.css do projeto */
   const css=fileByPath("style.css");
-  const js=fileByPath("app.js")||fileByPath("jogo.js");
-  const capture="<script>(function(){function send(k,a){try{parent.postMessage({__nossoCodeConsole:true,kind:k,text:[].map.call(a,function(x){try{return typeof x==='object'?JSON.stringify(x):String(x);}catch(e){return String(x);}}).join(' ')},'*');}catch(e){}}['log','warn','error','info'].forEach(function(k){var o=console[k];console[k]=function(){send(k==='info'?'log':k,arguments);o.apply(console,arguments);};});window.addEventListener('error',function(e){send('error',['Erro: '+e.message+(e.lineno?' ('+window.__ncJsFile+':'+Math.max(1,e.lineno-window.__ncLineOffset)+')':'')]);});})();<\/script>";
-  if(doc.includes("</head>"))doc=doc.replace("</head>",capture+"</head>");
-  else doc=capture+doc;
-  if(css){
-    const styleTag="<style>\n"+css.content.replace(/<\/style/gi,"<\\/style")+"\n</style>";
-    if(/<link[^>]*style\.css[^>]*>/i.test(doc))doc=doc.replace(/<link[^>]*style\.css[^>]*>/i,styleTag);
-    else if(doc.includes("</head>"))doc=doc.replace("</head>",styleTag+"</head>");
-    else doc=styleTag+doc;
+  if(css&&!inlined.has("style.css")&&!/<link\b/i.test(html.content)){
+    const st="<style>\n"+css.content.replace(/<\/style/gi,"<\\/style")+"\n</style>";
+    doc=/<\/head>/i.test(doc)?doc.replace(/<\/head>/i,()=>st+"</head>"):st+doc;
   }
-  if(js){
-    previewJsFile=js.path;
-    const scriptTag="<script>\n"+js.content.replace(/<\/script/gi,"<\\/script")+"\n<\/script>";
-    if(/<script[^>]*src=["'](app|jogo)\.js["'][^>]*>\s*<\/script>/i.test(doc))
-      doc=doc.replace(/<script[^>]*src=["'](app|jogo)\.js["'][^>]*>\s*<\/script>/i,scriptTag);
-    else if(doc.includes("</body>"))doc=doc.replace("</body>",scriptTag+"</body>");
-    else doc+=scriptTag;
-    const idx=doc.indexOf(scriptTag);
-    previewLineOffset=idx>=0?doc.slice(0,idx).split("\n").length:0;
-    doc=doc.replace("</head>","<script>window.__ncJsFile='"+previewJsFile+"';window.__ncLineOffset="+previewLineOffset+";<\/script></head>");
+  /* e sem nenhum <script src> local, ganha app.js/jogo.js no fim do body */
+  if(!markers.length){
+    const js=fileByPath("app.js")||fileByPath("jogo.js");
+    if(js&&!/<script\b[^>]*\bsrc\s*=/i.test(html.content)){
+      const mk="__NC_SCRIPT_0__";
+      markers.push({mk,file:js.path,lines:js.content.split("\n").length});
+      const st="<script>"+mk+"\n"+js.content.replace(/<\/script/gi,"<\\/script")+"\n<\/script>";
+      doc=/<\/body>/i.test(doc)?doc.replace(/<\/body>/i,()=>st+"</body>"):doc+st;
+    }
   }
+  doc=/<head[^>]*>/i.test(doc)?doc.replace(/<head[^>]*>/i,h=>h+capture):capture+doc;
+  /* linhas calculadas no documento final; marcadores e mapa não têm quebra de linha */
+  previewScriptMap=[];
+  for(const m of markers){
+    const idx=doc.indexOf(m.mk);
+    if(idx<0)continue;
+    const start=doc.slice(0,idx).split("\n").length;
+    previewScriptMap.push({file:m.file,start,end:start+m.lines});
+    doc=doc.slice(0,idx)+doc.slice(idx+m.mk.length);
+  }
+  const mapTag="<script>window.__ncMap="+JSON.stringify(previewScriptMap).replace(/</g,"\\u003c")+";<\/script>";
+  const ci=doc.indexOf(capture);
+  doc=doc.slice(0,ci)+mapTag+doc.slice(ci);
   return doc;
 }
 function refreshPreview(){
@@ -1391,25 +1692,28 @@ $("#railConsole").addEventListener("click",()=>{$("#consolePane").classList.togg
 <script>
 /* ---------- pasta local real ---------- */
 const TEXT_EXTS=new Set(["html","htm","css","scss","js","mjs","ts","tsx","jsx","json","cs","py","md","txt","xml","sql","sh","yml","yaml","gitignore","env","csproj","sln","razor","cshtml","php","java","go","rs","dart","c","cpp","h","vue"]);
-const SKIP_DIRS=new Set(["node_modules",".git","dist","build",".next","vendor","bin","obj",".vs","__pycache__"]);
-async function walkFolder(dir,prefix,out,depth){
-  if(depth>6||out.length>=400)return;
+const SKIP_DIRS=new Set(["node_modules",".git","dist","build",".next","vendor","bin","obj",".vs","__pycache__",".idea",".cache",".venv","venv","coverage"]);
+const FOLDER_MAX_FILES=400,FOLDER_MAX_BYTES=512*1024;
+/* lê a pasta; devolve também o que ficou de fora, para avisar a pessoa */
+async function walkFolder(dir,prefix,out,depth,skipped){
+  if(depth>8)return;
   for await(const entry of dir.values()){
-    if(out.length>=400)break;
     const path=prefix?prefix+"/"+entry.name:entry.name;
     if(entry.kind==="directory"){
-      if(SKIP_DIRS.has(entry.name)||entry.name.startsWith("."))continue;
-      await walkFolder(entry,path,out,depth+1);
+      /* pastas de sistema/gerado ficam fora; .github, .vscode etc. entram */
+      if(SKIP_DIRS.has(entry.name))continue;
+      await walkFolder(entry,path,out,depth+1,skipped);
     }else if(entry.kind==="file"){
       const ext=extOf(entry.name);
       if(ext&&!TEXT_EXTS.has(ext))continue;
+      if(out.length>=FOLDER_MAX_FILES){skipped.limit++;continue;}
       try{
         const file=await entry.getFile();
-        if(file.size>512*1024)continue;
-        const content=await file.text();
-        if(content.includes("\u0000"))continue;
-        out.push({path,content,handle:entry});
-      }catch(e){/* arquivo ilegível: pula sem travar */}
+        if(file.size>FOLDER_MAX_BYTES){skipped.big.push(path);continue;}
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        if(bytes.includes(0))continue; // binário
+        out.push(Object.assign({path,handle:entry,lastModified:file.lastModified},decodeBytes(bytes)));
+      }catch(e){skipped.unreadable.push(path);}
     }
   }
 }
@@ -1423,19 +1727,53 @@ async function openFolder(){
   let dir;
   try{dir=await window.showDirectoryPicker({mode:"readwrite"});}
   catch(e){if(e&&e.name!=="AbortError")toast("Não consegui abrir a pasta.");return;}
+  await loadFolder(dir);
+}
+async function loadFolder(dir,restoreTabs){
   toast("Lendo a pasta "+dir.name+"…");
-  const found=[];
-  try{await walkFolder(dir,"",found,0);}
-  catch(e){toast("Não consegui ler essa pasta.");return;}
-  if(!found.length){toast("Nenhum arquivo de texto encontrado nessa pasta.");return;}
-  backupProject("Antes de abrir a pasta "+dir.name+" ("+nowTime()+")");
+  const found=[],skipped={limit:0,big:[],unreadable:[]};
+  try{await walkFolder(dir,"",found,0,skipped);}
+  catch(e){toast("Não consegui ler essa pasta.");return false;}
+  if(!found.length){toast("Nenhum arquivo de texto encontrado nessa pasta.");return false;}
+  if(mode!=="folder"){
+    const safe=await backupBeforeReplacing("Antes de abrir a pasta "+dir.name+" ("+nowTime()+")");
+    if(!safe.ok)return false;
+  }
   folderDirHandle=dir;folderName=dir.name;fileHandles.clear();
   for(const f of found)fileHandles.set(f.path,f.handle);
-  setWorkspace(found.map(f=>({path:f.path,content:f.content})),"folder");
+  setWorkspace(found.map(f=>{const o={path:f.path,content:f.content};if(f.bom)o.bom=true;if(f.encoding)o.encoding=f.encoding;return o;}),"folder");
+  for(const f of found)folderMeta.set(f.path,f.lastModified);
+  if(restoreTabs&&restoreTabs.openTabs){
+    const tabs=restoreTabs.openTabs.filter(p=>fileByPath(p));
+    if(tabs.length){openTabs=tabs;openFile(restoreTabs.activePath&&fileByPath(restoreTabs.activePath)?restoreTabs.activePath:tabs[0]);}
+  }
+  handleSet("lastFolder",dir);
   markEdited();
   $("#saveStatus").textContent="Pasta aberta ✓ "+nowTime();
   showPanel("files");setMobileView("editor");
-  toast("Pasta aberta: "+dir.name+" ("+found.length+" arquivos). Salvar grava direto nela.");
+  const left=[];
+  if(skipped.limit)left.push(plural(skipped.limit,"arquivo passou","arquivos passaram")+" do limite de "+FOLDER_MAX_FILES);
+  if(skipped.big.length)left.push(plural(skipped.big.length,"arquivo maior","arquivos maiores")+" que 512 KB");
+  if(skipped.unreadable.length)left.push(plural(skipped.unreadable.length,"arquivo ilegível","arquivos ilegíveis"));
+  if(left.length){
+    showModal({title:"Pasta aberta, mas nem tudo veio",
+      body:"Abri <b>"+found.length+" arquivos</b> de <b>"+esc(dir.name)+"</b>. Ficaram de fora (intactos no disco): <ul>"+left.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"
+        +(skipped.big.length?"Grandes: "+esc(skipped.big.slice(0,8).join(", "))+(skipped.big.length>8?"…":"")+"<br>":"")
+        +"Dica: abra uma subpasta do projeto para trabalhar em tudo dela.",okText:"Entendi",cancelText:"Fechar"});
+  }else toast("Pasta aberta: "+dir.name+" ("+found.length+" arquivos). Salvar grava direto nela.");
+  return true;
+}
+/* depois de recarregar a página: reabrir a mesma pasta com um toque */
+async function reopenLastFolder(){
+  const dir=await handleGet("lastFolder");
+  if(!dir){toast("Não achei a última pasta. Escolha de novo.");return openFolder();}
+  try{
+    let perm=await dir.queryPermission({mode:"readwrite"});
+    if(perm!=="granted")perm=await dir.requestPermission({mode:"readwrite"});
+    if(perm!=="granted"){toast("Sem permissão para a pasta "+dir.name+".");return;}
+  }catch(e){toast("Não consegui reabrir a pasta. Escolha de novo.");return openFolder();}
+  hideHome();
+  await loadFolder(dir,lsGet(LS_FOLDER_TABS));
 }
 $("#btnFolderTop").addEventListener("click",openFolder);
 $("#btnOpenFolder2").addEventListener("click",openFolder);
@@ -1486,9 +1824,20 @@ $("#homeHelp").addEventListener("click",showHelp);
 function showHome(){updateHome();$("#home").classList.remove("hidden");}
 function hideHome(){$("#home").classList.add("hidden");if(editor)setTimeout(()=>editor.layout(),60);}
 $("#homeTemplates").addEventListener("click",()=>{hideHome();showPanel("templates");setMobileView("templates");});
-$("#homeContinue").addEventListener("click",()=>{markStarted();hideHome();setMobileView("editor");});
+$("#homeContinue").addEventListener("click",()=>{
+  /* escolheu o projeto do aparelho: esquece a pasta da sessão anterior */
+  if(mode!=="folder"&&uiState.lastFolder){uiState.lastFolder=null;saveUiState();}
+  markStarted();hideHome();setMobileView("editor");
+});
+$("#homeReopenFolder").addEventListener("click",()=>reopenLastFolder());
 function updateHome(){
   const saved=lsGet(LS_WS);
+  const reopen=$("#homeReopenFolder");
+  if(reopen){
+    const show=!!uiState.lastFolder&&mode!=="folder"&&folderSupported();
+    reopen.style.display=show?"":"none";
+    if(show)$("#homeReopenTitle").textContent="Reabrir a pasta “"+uiState.lastFolder+"”";
+  }
   if(uiState.edited&&saved&&saved.files&&saved.files.length){
     $("#homeContinueTitle").textContent="Continuar de onde parei";
     $("#homeContinueHint").textContent="Projeto com "+plural(saved.files.length,"arquivo","arquivos")+" guardado neste aparelho, do jeitinho que você deixou.";
@@ -1717,17 +2066,6 @@ function clearGitToken(){
   gitState.token=null;
   try{sessionStorage.removeItem(SS_GIT_TOKEN);localStorage.removeItem(LS_GIT_TOKEN);}catch(e){}
 }
-function b64EncodeUtf8(str){
-  const bytes=new TextEncoder().encode(str);let bin="";
-  for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
-  return btoa(bin);
-}
-function b64DecodeUtf8(b64){
-  const bin=atob(String(b64||"").replace(/\s/g,""));
-  const bytes=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-  return new TextDecoder("utf-8").decode(bytes);
-}
 function gitErrorMessage(status,data,headers){
   const msg=(data&&data.message)||"";
   if(status===401)return "Chave de acesso (token) inválida ou expirada. Confira se copiou o token inteiro e se ele ainda está válido no GitHub, depois conecte de novo.";
@@ -1786,12 +2124,15 @@ function computeGitChanges(){
     if(!cur.has(b.path))out.push({path:b.path,status:"D",label:"excluído"});
   return out.sort((a,b)=>a.path.localeCompare(b.path));
 }
-function persistGitState(){
-  if(!gitState.repo)return;
-  lsSet(LS_GIT,{
+/* a base do Git só muda em clonar/atualizar/commit/branch — não a cada tecla */
+async function persistGitState(){
+  if(!gitState.repo)return true;
+  const ok=await storeSet(LS_GIT,{
     repo:gitState.repo,branch:gitState.branch,baseSha:gitState.baseSha,baseTreeSha:gitState.baseTreeSha,
     baseFiles:gitState.baseFiles,skipped:gitState.skipped,savedAt:Date.now()
   });
+  if(!ok)toast("⚠ Não consegui guardar o estado do Git neste aparelho (sem espaço). Envie suas alterações antes de fechar.");
+  return ok;
 }
 function restoreGitState(){
   const g=lsGet(LS_GIT);
@@ -1807,7 +2148,7 @@ function restoreGitState(){
 function clearGitWorkspace(){
   gitState.repo=null;gitState.branch="";gitState.baseSha=null;gitState.baseTreeSha=null;
   gitState.baseFiles=[];gitState.skipped=[];gitState.selectedChanges=null;gitState.lastCommit=null;
-  try{localStorage.removeItem(LS_GIT);}catch(e){}
+  storeRemove(LS_GIT);
   if(document.getElementById("gitBody"))renderGitPanel();
 }
 function setGitBusy(busy){gitState.busy=busy;renderGitPanel();}
@@ -1840,8 +2181,19 @@ async function connectGit(fromStored){
   }
   gitState.busy=false;renderGitPanel();
 }
+/* GitHub devolve no máximo 100 por página: segue as páginas (até 1000) */
+async function ghAll(path,maxPages){
+  const out=[];const sep=path.includes("?")?"&":"?";
+  for(let page=1;page<=(maxPages||10);page++){
+    const data=await gh(path+sep+"per_page=100&page="+page);
+    if(!Array.isArray(data))break;
+    out.push(...data);
+    if(data.length<100)break;
+  }
+  return out;
+}
 async function loadGitRepos(){
-  const repos=await gh("/user/repos?sort=updated&per_page=100");
+  const repos=await ghAll("/user/repos?sort=updated");
   gitState.repos=(Array.isArray(repos)?repos:[]).map(r=>({
     id:r.id,name:r.name,full_name:r.full_name,private:!!r.private,
     default_branch:r.default_branch||"main",html_url:r.html_url||"",updated_at:r.updated_at||""
@@ -1861,7 +2213,7 @@ async function selectGitRepo(fullName){
   gitState.branches=[repo.default_branch];gitState.error="";
   renderGitPanel();
   try{
-    const branches=await gh(repoPath(repo)+"/branches?per_page=100");
+    const branches=await ghAll(repoPath(repo)+"/branches");
     gitState.branches=(Array.isArray(branches)?branches:[]).map(b=>b.name);
     if(!gitState.branches.includes(gitState.selectedBranch))
       gitState.selectedBranch=gitState.branches[0]||repo.default_branch;
@@ -1898,9 +2250,9 @@ async function fetchGitSnapshot(repo,branch){
     while(idx<wanted.length){
       const i=idx++;const e=wanted[i];
       const blob=await gh(repoPath(repo)+"/git/blobs/"+e.sha);
-      const content=b64DecodeUtf8(blob.content||"");
-      if(content.includes("\u0000")){skipped.push({path:e.path,reason:"conteúdo binário"});out[i]=null;}
-      else out[i]={path:e.path,content,mode:e.mode||"100644"};
+      const bytes=b64ToBytes(blob.content||"");
+      if(bytes.includes(0)){skipped.push({path:e.path,reason:"conteúdo binário"});out[i]=null;}
+      else out[i]=Object.assign({path:e.path,mode:e.mode||"100644"},decodeBytes(bytes));
     }
   }
   await Promise.all([worker(),worker(),worker(),worker(),worker(),worker(),worker(),worker()]);
@@ -1912,8 +2264,8 @@ function applyGitSnapshot(repo,branch,snap){
   gitState.baseFiles=JSON.parse(JSON.stringify(snap.files));
   gitState.skipped=snap.skipped;gitState.selectedChanges=null;gitState.lastCommit=null;
   folderName="";folderDirHandle=null;fileHandles.clear();
-  setWorkspace(JSON.parse(JSON.stringify(snap.files.map(f=>({path:f.path,content:f.content})))),"git");
-  persistGitState();saveWorkspaceMeta();
+  setWorkspace(snap.files.map(f=>{const o={path:f.path,content:f.content};if(f.bom)o.bom=true;if(f.encoding)o.encoding=f.encoding;return o;}),"git");
+  persistGitState();
 }
 async function cloneGitRepo(){
   const repo=gitState.selectedRepo,branch=gitState.selectedBranch||(repo&&repo.default_branch);
@@ -1929,7 +2281,8 @@ async function cloneGitRepo(){
   gitState.error="";gitState.notice="Baixando (clonando) "+repo.full_name+"…";gitState.busy=true;renderGitPanel();
   try{
     const snap=await fetchGitSnapshot(repo,branch);
-    backupProject("Antes de clonar "+repo.full_name+" ("+nowTime()+")");
+    const safe=await backupBeforeReplacing("Antes de clonar "+repo.full_name+" ("+nowTime()+")");
+    if(!safe.ok){gitState.busy=false;gitState.notice="";renderGitPanel();return;}
     applyGitSnapshot(repo,branch,snap);
     markEdited();
     gitState.notice="Projeto baixado (clone pronto) ✓ "+plural(snap.files.length,"arquivo editável","arquivos editáveis")+
@@ -1955,7 +2308,8 @@ async function pullGit(){
       return;
     }else{
       const snap=await fetchGitSnapshot(gitState.repo,gitState.branch);
-      backupProject("Antes de atualizar do GitHub ("+nowTime()+")");
+      const safe=await backupBeforeReplacing("Antes de atualizar do GitHub ("+nowTime()+")");
+      if(!safe.ok){gitState.busy=false;renderGitPanel();return;}
       applyGitSnapshot(gitState.repo,gitState.branch,snap);
       gitState.notice="Atualizado ✓ Agora você está no commit "+snap.sha.slice(0,7)+".";
       toast("Projeto atualizado do GitHub ✓");
@@ -1967,7 +2321,7 @@ async function pullGit(){
 <script>
 /* ---------- Git local: commit, branch, PR, diff e painel ---------- */
 function refreshGitAfterFileOp(){
-  persistGitState();renderGitPanel(true);
+  renderGitPanel(true);
   const n=computeGitChanges().length;
   $("#saveStatus").textContent="Salvo neste aparelho ✓ "+nowTime()+(n?" · "+alteracoes(n)+" para enviar":"");
   
@@ -2011,7 +2365,7 @@ async function commitGit(){
         treeEntries.push({path:c.path,mode:(baseByPath.get(c.path)||{}).mode||"100644",type:"blob",sha:null});
       }else{
         const f=fileByPath(c.path);
-        const blob=await gh(repoPath(repo)+"/git/blobs",{method:"POST",body:{content:b64EncodeUtf8(f.content),encoding:"base64"}});
+        const blob=await gh(repoPath(repo)+"/git/blobs",{method:"POST",body:{content:bytesToB64(encodeFile(f)),encoding:"base64"}});
         treeEntries.push({path:c.path,mode:(baseByPath.get(c.path)||{}).mode||"100644",type:"blob",sha:blob.sha});
       }
     }
@@ -2023,7 +2377,7 @@ async function commitGit(){
     const newBase=new Map(gitState.baseFiles.map(f=>[f.path,f]));
     for(const c of changes){
       if(c.status==="D")newBase.delete(c.path);
-      else{const f=fileByPath(c.path);newBase.set(c.path,{path:c.path,content:f.content,mode:(baseByPath.get(c.path)||{}).mode||"100644"});}
+      else{const f=fileByPath(c.path);const nb={path:c.path,content:f.content,mode:(baseByPath.get(c.path)||{}).mode||"100644"};if(f.bom)nb.bom=true;if(f.encoding)nb.encoding=f.encoding;newBase.set(c.path,nb);}
     }
     gitState.baseFiles=[...newBase.values()];
     gitState.baseSha=commit.sha;gitState.baseTreeSha=tree.sha;
@@ -2147,7 +2501,7 @@ function renderGitPanel(soft){
       '4. Cole a chave aqui embaixo. Nunca mande essa chave para ninguém — ela é como uma senha só deste projeto.</p>'+
       '<input class="git-input" id="gitToken" type="password" autocomplete="off" placeholder="Cole sua chave de acesso (token) do GitHub" aria-label="Chave de acesso do GitHub">'+
       '<label class="git-check"><input type="checkbox" id="gitRemember"'+(gitState.remember?" checked":"")+'>'+
-      '<span><b>Lembrar neste aparelho</b><br>Sem marcar, a chave vale só nesta sessão e some ao fechar. Marque só em aparelho seu.</span></label>'+
+      '<span><b>Lembrar neste aparelho</b><br>Sem marcar, a chave vale só nesta sessão e some ao fechar. Marque só em aparelho seu.'+(/\.github\.io$/i.test(location.hostname)?'<br>⚠ Neste endereço (github.io) outros sites do mesmo dono dividem o armazenamento do navegador. Para guardar a chave com segurança, prefira o app num domínio próprio.':'')+'</span></label>'+
       '<button class="git-btn primary" id="btnGitConnect"'+(busy?" disabled":"")+">"+(busy?"Conectando…":"Conectar conta")+"</button></div>";
   }else{
     h+='<div class="git-card"><div class="git-user">'+
@@ -2266,7 +2620,6 @@ function initGit(){
 </script>
 <script>
 /* ================= v0.3.1: PWA, atualização, plugins, profissional + auditoria UX ================= */
-const APP_VERSION="0.3.1";
 function currentThemeId(){return document.documentElement.getAttribute("data-plugin-theme")||document.documentElement.getAttribute("data-theme")||"dark-studio";}
 const LS_PLUGINS="nosso-code-plugins-v1", LS_SETTINGS="nosso-code-settings-v1", LS_KEYBINDS="nosso-code-keybinds-v1";
 
@@ -2372,7 +2725,7 @@ async function checkForUpdates(manual){
 }
 async function applyUpdate(){
   hideUpdateBanner();
-  try{saveWorkspaceMeta();await persist(activePath);}catch(e){}
+  try{await persist();}catch(e){}
   toast("Atualizando para a última versão…");
   const doReload=()=>{if(!reloadingForUpdate){reloadingForUpdate=true;location.reload();}};
   if(swRegistration){
@@ -2483,8 +2836,17 @@ function braceDelta(line){
   }
   return d;
 }
-function symbolsOfFile(path){const f=fileByPath(path);return f?extractSymbols(path,f.content):[];}
-function workspaceSymbols(){const all=[];for(const f of files)all.push(...extractSymbols(f.path,f.content));return all;}
+/* cache por conteúdo: navegar não reanalisa arquivo que não mudou */
+const symbolCache=new Map();
+function symbolsOfFile(path){
+  const f=fileByPath(path);if(!f)return [];
+  const c=symbolCache.get(path);
+  if(c&&c.content===f.content)return c.syms;
+  const syms=extractSymbols(path,f.content);
+  symbolCache.set(path,{content:f.content,syms});
+  return syms;
+}
+function workspaceSymbols(){const all=[];for(const f of files)all.push(...symbolsOfFile(f.path));return all;}
 
 /* ---------- navegação: histórico voltar/avançar ---------- */
 const navHistory={stack:[],index:-1};
@@ -2678,7 +3040,7 @@ async function renameSymbol(){
   let count=0;
   for(const f of files){
     const matches=f.content.match(re);
-    if(matches){count+=matches.length;f.content=f.content.replace(re,name);
+    if(matches){count+=matches.length;f.content=f.content.replace(re,()=>name);
       const m=models.get(f.path);if(m&&m.getValue()!==f.content)m.setValue(f.content);
       markDirty(f.path);}
   }
@@ -2715,9 +3077,14 @@ function toggleSplit(){
   applyEditorSettings();
   setTimeout(()=>{editor.layout();splitEditor.layout();},60);
 }
+/* Ctrl+S: só diz "Salvo" depois de salvar de fato */
+async function saveNow(){
+  const ok=await persist();
+  if(ok)toast((mode==="folder"?"Salvo na pasta ✓ ":"Salvo ✓ ")+nowTime());
+}
 function toggleZen(){
   document.body.classList.toggle("zen");
-  toast(document.body.classList.contains("zen")?"Modo zen: só o código. Esc para sair.":"Modo zen desligado.");
+  toast(document.body.classList.contains("zen")?"Modo zen: só o código. Esc ou o botão ✕ no canto para sair.":"Modo zen desligado.");
   if(editor)setTimeout(()=>editor.layout(),60);
 }
 function goToLinePrompt(){
@@ -2742,7 +3109,7 @@ const COMMANDS=[
  {id:"outline",title:"Estrutura: classes e métodos",cat:"Painéis",vs:"ctrl+shift+u",nc:"alt+o",run:()=>{hideHome();renderOutline();showPanel("outline");setMobileView("outline");}},
  {id:"problems",title:"Problemas do código",cat:"Painéis",vs:"ctrl+shift+ç",nc:"alt+shift+p",run:()=>{hideHome();renderProblems();showPanel("problems");setMobileView("problems");}},
  {id:"settings",title:"Configurações e atalhos",cat:"Painéis",vs:"ctrl+,",nc:"ctrl+,",run:()=>{hideHome();renderSettings();showPanel("settings");setMobileView("settings");}},
- {id:"save",title:"Salvar",cat:"Arquivo",vs:"ctrl+s",nc:"ctrl+s",run:()=>{persist(activePath);toast("Salvo ✓ "+nowTime());}},
+ {id:"save",title:"Salvar",cat:"Arquivo",vs:"ctrl+s",nc:"ctrl+s",run:saveNow},
  {id:"newFile",title:"Novo arquivo",cat:"Arquivo",vs:"ctrl+alt+n",nc:"alt+n",run:newFile},
  {id:"openFolder",title:"Abrir pasta do PC",cat:"Arquivo",vs:"ctrl+k ctrl+o",nc:"alt+shift+a",run:openFolder},
  {id:"closeTab",title:"Fechar aba",cat:"Arquivo",vs:"ctrl+w",nc:"alt+w",run:()=>{if(activePath)closeTab(activePath);},reserved:"O Chrome usa Ctrl+W para fechar a aba do navegador; no app instalado ele pode funcionar. Alternativa nossa: Alt+W."},
@@ -2815,6 +3182,7 @@ function eventCombo(e){
   return parts.join("+");
 }
 let chordPending=null,chordTimer=null;
+document.getElementById("zenExit").addEventListener("click",()=>{if(document.body.classList.contains("zen"))toggleZen();});
 let capturingKeybind=null;
 document.addEventListener("keydown",e=>{
   if(capturingKeybind){
@@ -2826,6 +3194,12 @@ document.addEventListener("keydown",e=>{
   }
   const paletteOpen=$("#paletteBackdrop").classList.contains("open");
   if(paletteOpen)return; // a paleta trata as próprias teclas
+  if(e.key==="Escape"&&document.body.classList.contains("zen")
+    &&!$("#modalBackdrop").classList.contains("open")&&!$("#diffBackdrop").classList.contains("open")){
+    /* Esc dentro do editor fecha primeiro sugestões/busca do Monaco */
+    const widget=document.querySelector(".monaco-editor .suggest-widget.visible,.monaco-editor .find-widget.visible");
+    if(!widget){e.preventDefault();toggleZen();return;}
+  }
   const combo=eventCombo(e);
   if(!combo)return;
   // acorde de duas teclas (ex.: Ctrl+K Ctrl+O / Ctrl+K Z)
@@ -3574,6 +3948,8 @@ function initMonaco(){
   const timeout=setTimeout(()=>{if(!monacoReady)showEditorFallback();},20000);
   window.MonacoEnvironment={
     getWorkerUrl:function(){
+      /* mesma origem: o service worker controla o worker e serve o Monaco do cache offline */
+      if(/^https?:$/.test(location.protocol))return "monaco-worker.js";
       return "data:text/javascript;charset=utf-8,"+encodeURIComponent(
         "self.MonacoEnvironment={baseUrl:'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/'};"+
         "importScripts('https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js');");
@@ -3616,11 +3992,13 @@ function initMonaco(){
       scrollBeyondLastLine:false,
       padding:{top:10}
     });
+    let crumbTimer=null;
     editor.onDidChangeCursorPosition(e=>{
       $("#statusPos").textContent="Ln "+e.position.lineNumber+", Col "+e.position.column;
-      if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
+      /* a trilha analisa o arquivo inteiro: espera a digitação parar */
+      clearTimeout(crumbTimer);crumbTimer=setTimeout(()=>{if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();},180);
     });
-    editor.onDidBlurEditorText(()=>{if(ncSettings.saveOnBlur)persist(activePath);});
+    editor.onDidBlurEditorText(()=>{if(ncSettings.saveOnBlur&&dirty.size)persist();});
     editor.onMouseDown(e=>{
       if((e.event.ctrlKey||e.event.metaKey)&&e.target&&e.target.position){
         const model=editor.getModel();
@@ -3629,7 +4007,7 @@ function initMonaco(){
       }
     });
     monaco.editor.onDidChangeMarkers(()=>{if(typeof renderProblems==="function")renderProblems();});
-    editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,()=>{persist(activePath);toast("Salvo ✓ "+nowTime());});
+    editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,saveNow);
     editor.addCommand(monaco.KeyCode.F12,()=>goToDefinition());
     editor.addCommand(monaco.KeyMod.Shift|monaco.KeyCode.F12,()=>findReferences());
     editor.addCommand(monaco.KeyMod.Alt|monaco.KeyCode.LeftArrow,()=>navBack());
@@ -3645,7 +4023,10 @@ function showEditorFallback(){
 }
 
 /* ---------- início ---------- */
-(function boot(){
+(async function boot(){
+  await storeInit();
+  $("#versionBadge").textContent="v"+APP_VERSION;
+  $("#heroVersion").textContent="o código é nosso · v"+APP_VERSION;
   const saved=lsGet(LS_WS);
   if(saved&&Array.isArray(saved.files)&&saved.files.length){
     files=saved.files;
@@ -3675,7 +4056,9 @@ function showEditorFallback(){
     ?"Salvo ✓ "+nowTime():"Exemplo pronto — mexa sem medo";
   setMobileView("editor");
   renderSafetyBox();
-  if(uiState.started||uiState.edited)hideHome();else showHome();
+  /* sessão anterior numa pasta do PC: oferecer reabrir em vez de mostrar outro projeto calado */
+  if(uiState.lastFolder&&folderSupported())showHome();
+  else if(uiState.started||uiState.edited)hideHome();else showHome();
   initMonaco();
 })();
 
@@ -3692,7 +4075,9 @@ window.__nossoCode={
   get navHistory(){return navHistory;},toggleSplit,toggleZen,
   refreshPluginEffects,renderPlugins,get splitOpen(){return $("#splitWrap").classList.contains("open");},
   get backups(){return projectBackups();},get trash(){return trashItems();},
-  restoreBackup,restoreTrash,backupProject,replaceAllInFiles,countOccurrences,
+  restoreBackup,restoreBackupById,restoreTrash,backupProject,replaceAllInFiles,countOccurrences,
+  buildPreview,decodeBytes,encodeFile,persist,saveNow,storeGet:k=>lsGet(k),storeSet,storeReady:()=>!!idb,
+  get dirty(){return [...dirty];},
   translateProblem,setSimpleMode,get uiState(){return uiState;},validPath,renderSafetyBox,
   contentOf:p=>{const f=fileByPath(p);return f?f.content:null;},
   get git(){return {connected:!!gitState.user,login:gitState.user?gitState.user.login:null,
