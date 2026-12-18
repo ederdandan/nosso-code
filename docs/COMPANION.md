@@ -51,6 +51,15 @@ implementado na v0.3.1.
      português por que está pedindo, antes de pedir.
    - Se o navegador bloquear (Firefox/Safari têm regras próprias), o painel
      mostra o motivo e o caminho manual, sem fingir que conectou.
+   - **Resultado da prova de conceito (Fase 1, Chrome/Edge 159):** quem
+     decide hoje é a **permissão "loopback-network"** (*Local Network Access*,
+     o sucessor do *Private Network Access*). Sem ela, o Chrome bloqueia com
+     "Permission was denied for this request to access the `loopback`
+     address space"; com ela, o `GET /ping` passa direto, sem nem mandar
+     preflight. A permissão é **por origem**: vale para
+     `https://ederdandan.github.io` inteiro, ou seja, para todos os sites do
+     dono no GitHub Pages. Por isso o token de pareamento (Fase 2) é
+     obrigatório, e o domínio próprio ganha mais um motivo.
 4. Pareamento é **por navegador**: outro navegador/PC pede código novo.
    Revogar: `nosso-code-companion revoke` ou apagar o token no Nosso Code.
 

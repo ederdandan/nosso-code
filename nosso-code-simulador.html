@@ -154,6 +154,8 @@ select.hbtn{appearance:none}
 .home-card .ico{font-size:27px;display:block;margin-bottom:10px}
 .home-card h3{font-size:16.5px;margin-bottom:5px}
 .home-card p{font-size:13px;color:var(--muted);line-height:1.5}
+.home-card.soon{border-style:dashed}
+.soon-tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--border);color:var(--muted);margin-left:6px;vertical-align:middle;white-space:nowrap}
 .home-note{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.65;text-align:center}
 .home-note button{color:var(--accent);text-decoration:underline;font-size:12.5px;min-height:32px}
 /* modal + toast */
@@ -485,6 +487,7 @@ body.simple #simpleBadge{display:inline-block}
         <button class="more-item" id="moreConsole"><span>⌨</span><span class="grow">Console da prévia<small>Ver console.log e erros</small></span></button>
         <button class="more-item" id="moreSaveTpl"><span>⭐</span><span class="grow">Salvar como meu modelo<small>Guardar o projeto atual para reusar</small></span></button>
         <button class="more-item" id="moreSimple"><span>🌱</span><span class="grow">Modo simples<small id="simpleHint">Esconde Git, Plugins e Problemas para quem está começando</small></span></button>
+        <button class="more-item" id="moreCsharp"><span>⚙️</span><span class="grow">Rodar C# com o .NET da sua máquina <span class="soon-tag">em construção</span><small>Ainda não funciona — veja o que vem aí</small></span></button>
         <button class="more-item" id="moreHelp"><span>?</span><span class="grow">Como faço para…?<small>Ajuda rápida, atalhos e limites</small></span></button>
         <button class="more-item" id="moreHome"><span>⌂</span><span class="grow">Tela inicial<small>Voltar para “O que você quer fazer?”</small></span></button>
       </div>
@@ -552,6 +555,10 @@ body.simple #simpleBadge{display:inline-block}
         <button class="home-card" id="homePlugins" data-simple-hide>
           <span class="ico">🔌</span><h3>Plugins</h3>
           <p>Instalar temas, atalhos de código prontos e ícones da loja aberta Open VSX, como no VS Code.</p>
+        </button>
+        <button class="home-card soon" id="homeCsharp">
+          <span class="ico">⚙️</span><h3>Rodar C# com o .NET da sua máquina <span class="soon-tag">em construção</span></h3>
+          <p>Ainda não funciona. Toque para ver o que vem aí e o que vai precisar.</p>
         </button>
         <button class="home-card" id="homeReopenFolder" style="display:none">
           <span class="ico">📂</span><h3 id="homeReopenTitle">Reabrir a pasta</h3>
@@ -626,7 +633,7 @@ body.simple #simpleBadge{display:inline-block}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.3.2";
+const APP_VERSION="0.3.4";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -926,7 +933,7 @@ function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,"0"
 
 /* ---------- modal e toast ---------- */
 let modalResolve=null;
-function showModal({title,body="",input=null,okText="Confirmar",cancelText="Cancelar",danger=false}){
+function showModal({title,body="",input=null,okText="Confirmar",cancelText="Cancelar",danger=false,noCancel=false}){
   return new Promise(res=>{
     modalResolve=res;
     $("#modalTitle").textContent=title;
@@ -936,6 +943,7 @@ function showModal({title,body="",input=null,okText="Confirmar",cancelText="Canc
     else inp.style.display="none";
     const ok=$("#modalOk");ok.textContent=okText;ok.style.background=danger?"var(--danger)":"";ok.style.color=danger?"#fff":"";
     $("#modalCancel").textContent=cancelText;
+    $("#modalCancel").style.display=noCancel?"none":"";
     $("#modalBackdrop").classList.add("open");
   });
 }
@@ -1665,6 +1673,12 @@ function buildPreview(){
 function refreshPreview(){
   const doc=buildPreview();
   const frame=$("#previewFrame");
+  if(doc===null&&isCsharpOnlyProject()){
+    frame.srcdoc="<!DOCTYPE html><html lang='pt-BR'><body style='font-family:system-ui;padding:28px;line-height:1.6'><h2>A prévia é para sites (HTML, CSS e JavaScript)</h2><p>Este projeto é em <b>C#</b>. Rodar C# precisa do .NET instalado no computador, e uma página da internet não consegue usar o .NET sozinha.</p><p>Estamos construindo o <b>Nosso Code Companion</b>, um programinha opcional que vai rodar o seu C# com o .NET da sua máquina. <b>Ainda não está pronto.</b></p><p>Por enquanto dá para escrever e organizar o código C# aqui, e rodar no Visual Studio, no VS Code ou no terminal com <code>dotnet run</code>.</p><p>Veja o que vem aí no card <b>“Rodar C# com o .NET da sua máquina”</b> na tela inicial ou no menu <b>Mais</b>.</p></body></html>";
+    consoleLine("info","Prévia: projeto C# — a prévia roda só HTML, CSS e JavaScript.");
+    toast("A prévia roda só sites (HTML/CSS/JS). Rodar C# está em construção.","Saber mais",showCsharpSoon);
+    return;
+  }
   if(doc===null){
     frame.srcdoc="<!DOCTYPE html><html lang='pt-BR'><body style='font-family:system-ui;padding:28px;line-height:1.6'><h2>Sem index.html neste projeto</h2><p>A prévia monta <b>index.html + style.css + app.js</b> do projeto. Crie um index.html ou comece de um modelo de site.</p></body></html>";
     consoleLine("info","Prévia: nenhum index.html no projeto.");
@@ -1672,6 +1686,55 @@ function refreshPreview(){
   }
   frame.srcdoc=doc;
   consoleLine("info","▶ Prévia atualizada às "+nowTime());
+}
+/* projeto com C# e sem nenhum HTML: a prévia não tem o que mostrar */
+function isCsharpOnlyProject(){
+  return files.some(f=>/\.(cs|csproj|sln|cshtml|razor)$/i.test(f.path))&&!files.some(f=>/\.html?$/i.test(f.path));
+}
+/* Fase 0 do Companion: card honesto. Nada aqui sugere que já funciona. */
+function showCsharpSoon(){
+  return showModal({title:"Rodar C# com o .NET da sua máquina — em construção",okText:"Entendi",noCancel:true,body:
+   "<p><b>Ainda não funciona.</b> Hoje o Nosso Code só edita C# (com autocompletar leve). Quem executa é a prévia, e ela roda apenas HTML, CSS e JavaScript.</p>"+
+   "<p><b>O que vai dar para fazer quando ficar pronto:</b></p><ul>"+
+   "<li>rodar programas de console, com a saída aparecendo na hora e espaço para digitar respostas (<code>Console.ReadLine</code>);</li>"+
+   "<li>rodar uma API (ASP.NET) e testar as rotas aqui mesmo;</li>"+
+   "<li>rodar os testes do projeto (xUnit, NUnit, MSTest) e ver o que passou e o que falhou;</li>"+
+   "<li>criar projetos e soluções (.sln), ligar um projeto no outro (referência) e adicionar pacotes NuGet.</li></ul>"+
+   "<p><b>O que vai precisar:</b></p><ul>"+
+   "<li>o <b>.NET SDK</b> instalado no computador (o mesmo que o Visual Studio usa);</li>"+
+   "<li>instalar uma vez o <b>Nosso Code Companion</b>, um programinha opcional que roda só no seu computador. Uma página da internet, mesmo instalada como app, não pode executar programas do sistema: é o Companion que chama o <code>dotnet</code> por ela;</li>"+
+   "<li><b>PC</b> (Windows, Mac ou Linux) com <b>Chrome ou Edge</b>. No celular, no Firefox e no Safari não vai funcionar.</li></ul>"+
+   "<p>Seu código continua no seu computador: o Companion só aceita conexões da própria máquina e pede sua confirmação antes de executar.</p>"+
+   "<p>Enquanto isso, rode o C# no Visual Studio, no VS Code ou no terminal com <code>dotnet run</code>.</p>"});
+}
+/* Fase 1 do Companion: prova de conceito. Comando escondido na paleta
+   ("Diagnóstico: testar conexão com o Companion"). Só pergunta "você está aí?"
+   ao programa de teste em 127.0.0.1 (GET /ping) e mostra a resposta ou o erro
+   exato. Não executa nada. Mesmo teste da página companion-teste.html. */
+async function companionPingTest(port=47821){
+  const url=`http://127.0.0.1:${port}/ping`;
+  const perm=async n=>{try{return (await navigator.permissions.query({name:n})).state;}catch(e){return "(desconhecida)";}};
+  const marcas=(navigator.userAgentData?.brands||[]).map(b=>b.brand+" "+b.version).join(", ");
+  const rel=["Origem: "+location.origin,"Navegador: "+(marcas||navigator.userAgent),
+    "Aberto como app instalado (PWA): "+matchMedia("(display-mode: standalone)").matches,
+    'Permissão "loopback-network" antes: '+await perm("loopback-network"),"Chamando: GET "+url];
+  const t0=performance.now();const ctrl=new AbortController();const lim=setTimeout(()=>ctrl.abort(),30000);
+  let ok=false;
+  try{
+    const r=await fetch(url,{signal:ctrl.signal,cache:"no-store",targetAddressSpace:"loopback"});
+    const corpo=await r.text();
+    ok=r.ok&&/nosso-code-companion/.test(corpo);
+    rel.push(`Resposta: HTTP ${r.status} em ${Math.round(performance.now()-t0)} ms`,"Corpo: "+corpo);
+  }catch(e){
+    rel.push(`Erro depois de ${Math.round(performance.now()-t0)} ms: ${e.name}: ${e.message}`);
+  }finally{clearTimeout(lim);}
+  rel.push('Permissão "loopback-network" depois: '+await perm("loopback-network"));
+  const result={ok,report:rel.join("\n")};
+  showModal({title:ok?"✓ O programa de teste do Companion respondeu":"✗ Não conectou ao programa de teste do Companion",okText:"Fechar",noCancel:true,body:
+    "<p>Prova de conceito: só confere se o navegador deixa o Nosso Code falar com um programa na sua máquina. Nada foi executado.</p>"+
+    (ok?"":"<p>Confira se o programa de teste está ligado (<code>dotnet run --project companion/PocPing</code>) e se a permissão de acesso à rede local não foi negada (cadeado ao lado do endereço). O motivo exato do bloqueio aparece no console (F12).</p>")+
+    "<pre style=\"white-space:pre-wrap;word-break:break-word;font-size:12px\">"+esc(result.report)+"</pre>"});
+  return result;
 }
 function setPreview(open){
   $("#previewPane").classList.toggle("open",open);
@@ -1816,6 +1879,8 @@ $("#moreSearch").addEventListener("click",()=>{showPanel("search");setMobileView
 $("#moreConsole").addEventListener("click",()=>{setMobileView("editor");$("#consolePane").classList.add("open");});
 $("#moreSaveTpl").addEventListener("click",saveAsMyTemplate);
 $("#moreHelp").addEventListener("click",showHelp);
+$("#moreCsharp").addEventListener("click",showCsharpSoon);
+$("#homeCsharp").addEventListener("click",showCsharpSoon);
 $("#moreHome").addEventListener("click",showHome);
 $("#btnHome").addEventListener("click",showHome);
 $("#btnHelpTop").addEventListener("click",showHelp);
@@ -3138,6 +3203,7 @@ const COMMANDS=[
  {id:"themeDos",title:"Tema: DOS Tela Verde",cat:"Temas",vs:"",nc:"",run:()=>applyTheme("dos-tela-verde",true)},
  {id:"keybindProfile",title:"Atalhos: alternar perfil VS Code / Nosso Code",cat:"Configurações",vs:"",nc:"",run:()=>setKeybindProfile(keybindState.profile==="vscode"?"nosso":"vscode",true)},
  {id:"simpleMode",title:"Modo simples: ligar/desligar",cat:"Nosso Code",vs:"",nc:"alt+shift+s",run:()=>setSimpleMode(!ncSettings.simpleMode,true)},
+ {id:"companionPing",title:"Diagnóstico: testar conexão com o Companion (prova de conceito)",cat:"Diagnóstico",vs:"",nc:"",run:()=>companionPingTest()},
  {id:"restoreBackup",title:"Restaurar projeto anterior (cópia de segurança)",cat:"Arquivo",vs:"",nc:"",run:()=>{hideHome();showPanel("files");setMobileView("files");renderSafetyBox();}},
  {id:"replaceAll",title:"Buscar e substituir em todos os arquivos",cat:"Edição",vs:"ctrl+shift+h",nc:"ctrl+shift+h",run:()=>{hideHome();showPanel("search");setMobileView("search");setTimeout(()=>$("#replaceInput").focus(),60);}},
  {id:"help",title:"Ajuda: como faço para…?",cat:"Nosso Code",vs:"f1",nc:"alt+shift+?",run:showHelp}
@@ -4076,7 +4142,7 @@ window.__nossoCode={
   refreshPluginEffects,renderPlugins,get splitOpen(){return $("#splitWrap").classList.contains("open");},
   get backups(){return projectBackups();},get trash(){return trashItems();},
   restoreBackup,restoreBackupById,restoreTrash,backupProject,replaceAllInFiles,countOccurrences,
-  buildPreview,decodeBytes,encodeFile,persist,saveNow,storeGet:k=>lsGet(k),storeSet,storeReady:()=>!!idb,
+  buildPreview,isCsharpOnlyProject,showCsharpSoon,companionPingTest,decodeBytes,encodeFile,persist,saveNow,storeGet:k=>lsGet(k),storeSet,storeReady:()=>!!idb,
   get dirty(){return [...dirty];},
   translateProblem,setSimpleMode,get uiState(){return uiState;},validPath,renderSafetyBox,
   contentOf:p=>{const f=fileByPath(p);return f?f.content:null;},

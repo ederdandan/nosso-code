@@ -1,1 +1,1 @@
-{"name":"v0.3.2","notes":"Auditoria técnica: modo pasta grava todos os arquivos editados, encoding (Latin-1/BOM) preservado, prévia não altera código com $, projeto guardado no IndexedDB (muito mais espaço), cópia de segurança honesta, reabrir a pasta do PC e correções no Git.","version":"0.3.2"}
+{"name":"v0.3.4","notes":"Fase 1 do Companion: prova de conceito da conexão com 127.0.0.1 (programa de teste em C#, página companion-teste.html e comando de diagnóstico na paleta)","version":"0.3.4"}

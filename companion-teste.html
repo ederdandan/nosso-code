@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teste de conexão com o Companion — Nosso Code</title>
+<style>
+  :root{color-scheme:dark}
+  body{font:15px/1.5 system-ui,sans-serif;background:#0b0f19;color:#e5e7eb;margin:0;padding:24px;max-width:760px}
+  h1{font-size:20px;margin:0 0 4px}
+  p.sub{color:#9ca3af;margin:0 0 20px}
+  label{display:inline-flex;gap:8px;align-items:center}
+  input{background:#111827;color:#e5e7eb;border:1px solid #374151;border-radius:6px;padding:6px 8px;width:90px;font:inherit}
+  button{background:#2563eb;color:#fff;border:0;border-radius:6px;padding:8px 14px;font:inherit;cursor:pointer}
+  button.sec{background:#374151}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+  #status{font-weight:600;margin:16px 0 8px;padding:10px 12px;border-radius:6px;background:#1f2937}
+  #status.ok{background:#064e3b}
+  #status.erro{background:#7f1d1d}
+  pre{background:#111827;border:1px solid #1f2937;border-radius:6px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:13px}
+  code{background:#1f2937;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Teste de conexão com o Companion</h1>
+<p class="sub">Prova de conceito (Fase 1). Esta página só pergunta “você está aí?” ao
+programinha de teste na sua máquina (<code>GET /ping</code>). Ela não executa nada.</p>
+
+<p>Antes, ligue o programa de teste num terminal, na pasta do Nosso Code:<br>
+<code>dotnet run --project companion/PocPing</code></p>
+
+<div class="row">
+  <label>Porta <input id="porta" type="number" value="47821" min="1" max="65535"></label>
+  <button id="testar">Testar conexão</button>
+  <button id="copiar" class="sec">Copiar relatório</button>
+</div>
+<div id="status">Ainda não testado.</div>
+<pre id="relatorio"></pre>
+
+<script>
+/* Mesmo teste do comando escondido do app (F1 → "Diagnóstico: testar conexão
+   com o Companion"). Guarda tudo o que ajuda a decidir o caminho de conexão:
+   navegador, contexto seguro, PWA ou aba, estado da permissão de rede local,
+   e a resposta ou o erro exato. */
+const $ = s => document.querySelector(s);
+const linhas = [];
+function log(t){ linhas.push(t); $("#relatorio").textContent = linhas.join("\n"); }
+
+async function estadoPermissao(nome){
+  try { return (await navigator.permissions.query({ name: nome })).state; }
+  catch (e) { return "(o navegador não conhece: " + e.name + ")"; }
+}
+
+async function testar(){
+  linhas.length = 0;
+  const porta = Number($("#porta").value) || 47821;
+  const url = `http://127.0.0.1:${porta}/ping`;
+  const marcas = (navigator.userAgentData?.brands || []).map(b => b.brand + " " + b.version).join(", ");
+  log("Quando: " + new Date().toLocaleString("pt-BR"));
+  log("Página: " + location.href);
+  log("Origem: " + location.origin);
+  log("Navegador: " + (marcas || navigator.userAgent));
+  log("Contexto seguro (HTTPS ou localhost): " + window.isSecureContext);
+  log("Aberto como app instalado (PWA): " + matchMedia("(display-mode: standalone)").matches);
+  for (const nome of ["local-network-access", "local-network", "loopback-network"])
+    log(`Permissão "${nome}" antes: ` + await estadoPermissao(nome));
+  log("Chamando: GET " + url);
+  $("#status").className = ""; $("#status").textContent = "Chamando… (se o navegador pedir permissão, responda)";
+  const t0 = performance.now();
+  const ctrl = new AbortController();
+  const limite = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, cache: "no-store", targetAddressSpace: "loopback" });
+    const corpo = await r.text();
+    const ms = Math.round(performance.now() - t0);
+    log(`Resposta: HTTP ${r.status} em ${ms} ms`);
+    log("Corpo: " + corpo);
+    const ok = r.ok && /nosso-code-companion/.test(corpo);
+    $("#status").className = ok ? "ok" : "erro";
+    $("#status").textContent = ok ? `✓ Conectou (${ms} ms). O Companion respondeu.` : `Respondeu, mas não como o esperado (HTTP ${r.status}).`;
+  } catch (e) {
+    const ms = Math.round(performance.now() - t0);
+    log(`Erro depois de ${ms} ms: ${e.name}: ${e.message}`);
+    $("#status").className = "erro";
+    $("#status").textContent = e.name === "AbortError"
+      ? "✗ Ninguém respondeu em 30 s (ou a permissão ficou esperando)."
+      : "✗ Não conectou: " + e.name + ": " + e.message
+        + ". Confira se o programa de teste está ligado, se a permissão de rede local foi negada, e veja o console (F12): lá aparece o motivo exato do bloqueio.";
+  } finally { clearTimeout(limite); }
+  for (const nome of ["local-network-access", "local-network", "loopback-network"])
+    log(`Permissão "${nome}" depois: ` + await estadoPermissao(nome));
+  window.__resultadoTeste = { status: $("#status").className, relatorio: linhas.join("\n") };
+}
+
+$("#testar").addEventListener("click", testar);
+$("#copiar").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(linhas.join("\n")); $("#copiar").textContent = "Copiado ✓"; }
+  catch (e) { $("#copiar").textContent = "Não deu para copiar: selecione o texto"; }
+});
+const q = new URLSearchParams(location.search);
+if (q.get("porta")) $("#porta").value = q.get("porta");
+if (q.has("auto")) testar();
+</script>
+</body>
+</html>

@@ -15,7 +15,7 @@ a fonte da verdade entre as conversas.
 - **Nosso Code** é um editor de código no navegador (PWA), feito com o Monaco
   (o motor do VS Code). App principal: `nosso-code-simulador.html`, arquivo
   único. Publicado em `ederdandan.github.io/nosso-code`.
-- **Versão atual: v0.3.2** (auditoria técnica aplicada). O projeto do usuário
+- **Versão atual: v0.3.4** (Fase 1: prova de conceito da conexão com `127.0.0.1`). O projeto do usuário
   fica no IndexedDB e o modo pasta usa a File System Access API.
 - **Hoje o app executa:** HTML, CSS e JS, na prévia (iframe isolado) com
   console. **C#, Python e o resto:** só edição, com autocomplete leve.
@@ -56,12 +56,50 @@ a fonte da verdade entre as conversas.
 - 18/12/2026: escopo do C# = console, API REST (ASP.NET), testes e
   classlib/solution/referências/NuGet. Depuração e IntelliSense completo ficam
   para depois.
+- 18/12/2026 (Fase 0, v0.3.3): o card "em construção" (`#homeCsharp`, item
+  `#moreCsharp`, função `showCsharpSoon()`) aparece também no **modo
+  simples**, porque é aviso e não recurso avançado. A explicação tem um botão
+  só (**Entendi**; `showModal` ganhou `noCancel`). Projeto "só C#" = tem
+  `.cs/.csproj/.sln/.cshtml/.razor` e nenhum `.html`
+  (`isCsharpOnlyProject()`); nele a ▶ Prévia explica o limite e mostra o aviso
+  **Saber mais**. A Fase 3 troca esse card pelo assistente. Testes:
+  `tests/run-v033-tests.js`.
+- 18/12/2026 (Fase 1, v0.3.4, parte automática): caminho escolhido =
+  **conexão direta** da página/PWA com `http://127.0.0.1:47821`, liberada
+  pela permissão de rede local do navegador. Evidência (Chrome 159 e Edge
+  159, headless, `tests/run-companion-poc-tests.js`):
+  - página em `http://127.0.0.1:<porta>` (servidor dos testes) → conecta sem
+    pedir nada (origem local não precisa de permissão);
+  - página em `https://ederdandan.github.io` **sem** permissão → bloqueada.
+    Console: `Access to fetch at 'http://127.0.0.1:47821/ping' from origin
+    'https://ederdandan.github.io' has been blocked by CORS policy:
+    Permission was denied for this request to access the \`loopback\`
+    address space.` Depois disso, `navigator.permissions.query({name:
+    "loopback-network"})` = `denied`;
+  - mesma página **com** a permissão `loopback-network` concedida → conecta
+    (HTTP 200 em ~10 ms), e o Chrome nem manda preflight.
+  - Consequências: (1) antes de chamar, o site lê o estado da permissão
+    `loopback-network` (`prompt`/`granted`/`denied`) e explica o pedido em
+    português (Fase 3, passo 5); com `denied`, ensina a liberar pelo cadeado
+    ao lado do endereço; (2) a permissão vale para a origem
+    `ederdandan.github.io` inteira (todos os sites do dono no Pages), então o
+    token de pareamento é obrigatório; (3) o Companion continua respondendo
+    ao preflight antigo (`Access-Control-Allow-Private-Network`) e ao novo
+    (`Access-Control-Allow-Local-Network`) para navegadores de versões
+    diferentes.
+  - **Plano B** (se o teste manual mostrar bloqueio sem saída na PWA): o
+    Companion serve a própria interface do Nosso Code em
+    `http://127.0.0.1:47821/` (origem local, que não precisa de permissão,
+    como o primeiro cenário acima provou) e o site/PWA mostra o botão "Abrir
+    o Nosso Code pelo Companion"; ou o Companion abre o navegador já nesse
+    endereço e pareado. Custo: outra origem = outro armazenamento (IndexedDB
+    e tokens não são os mesmos do github.io).
 
 ---
 
 ## Fase 0: card honesto "em construção"
 
-Status: [ ]
+Status: [x] (v0.3.3)
 
 **Objetivo:** avisar no site que rodar C# vem aí, sem prometer o que ainda
 não existe.
@@ -83,7 +121,46 @@ funciona.
 
 ## Fase 1: prova de conceito do acesso a `localhost`
 
-Status: [ ]
+Status: [~] parte automática feita (v0.3.4). Falta o teste manual no PC do
+dono, depois de publicar (lista abaixo).
+
+Como fazer o teste manual:
+1. Na pasta do repositório: `dotnet run --project companion/PocPing`
+   (precisa do .NET 8 ou mais novo; deixe o terminal aberto e olhe o log).
+2. Abra `https://ederdandan.github.io/nosso-code/companion-teste.html` e
+   toque em **Testar conexão**. Anote se o navegador pediu permissão, o texto
+   exato do pedido (captura de tela) e o resultado. Toque em **Copiar
+   relatório** e cole aqui.
+3. Repita no Edge.
+4. Na PWA instalada: paleta de comandos (Ctrl+Shift+P) → "Diagnóstico:
+   testar conexão com o Companion". Anote se o pedido aparece na janela do
+   app e o resultado.
+5. Teste negar: negue a permissão uma vez, veja a mensagem, e anote como
+   liberar de novo (cadeado → Configurações do site).
+
+Registro do teste manual:
+- [ ] Chrome, aba normal:
+- [ ] Edge, aba normal:
+- [ ] PWA instalada (Chrome ou Edge):
+- [x] servidor local `http://127.0.0.1` dos testes: conecta sem pedir
+  permissão (automático, `npm run test:companion`).
+- [ ] permissão: texto do pedido e onde aparece:
+- [ ] negar e liberar de novo:
+
+O que já existe:
+- `companion/PocPing/`: programa de teste em C# (.NET 8, Kestrel,
+  `RollForward` para rodar também no 9/10). Só `127.0.0.1`, só `GET /ping`,
+  CORS só para `https://ederdandan.github.io` e `http://127.0.0.1:*` /
+  `http://localhost:*` (testes), mais origens extras com `--origem`. Porta
+  com `--porta`. Responde aos dois preflights (PNA e LNA). Escreve no
+  terminal cada chamada e a origem, e marca as recusadas.
+- `companion-teste.html`: página de teste com o relatório (navegador,
+  contexto seguro, PWA ou aba, estado das permissões antes/depois, resposta
+  ou erro exato).
+- Comando escondido na paleta: "Diagnóstico: testar conexão com o Companion
+  (prova de conceito)" (`companionPingTest()`), para testar dentro da PWA.
+- `tests/run-companion-poc-tests.js` (19 verificações; é pulada sem o .NET
+  SDK). O runner do GitHub (`ubuntu-latest`) já traz o .NET.
 
 **Objetivo:** confirmar, antes de construir tudo, que a página HTTPS
 (`github.io`) e a PWA instalada conseguem falar com `http://127.0.0.1:47821`
