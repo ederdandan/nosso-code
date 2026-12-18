@@ -9,12 +9,30 @@ Decisões de 18/12/2026 (Eder):
   primeiro; motores completos (Roslyn/Pyright em WebAssembly) como teste
   posterior, baixados sob demanda.
 
-## v0.1 — simulador (atual)
+## v0.1 — simulador
 
 Validar no aparelho: pasta real no PC (Chrome/Edge), autocomplete JS e C#,
 modelos, prévia, temas, celular.
 
-## v0.2 — plugins do VS Code
+## v0.2 — Git local (implementado no simulador, 18/12/2026)
+
+Painel 🌿 Git funcionando via API do GitHub direto do navegador, sem servidor
+nosso e sem proxy: conectar com token fine-grained (sessão por padrão;
+"lembrar neste aparelho" opcional; desconectar apaga), listar/buscar
+repositórios, escolher branch, clonar (limites: 400 arquivos de texto,
+512 KB/arquivo; binários/grandes ficam no repositório, com aviso), alterações
+com diff somente leitura, commit seletivo + push pela Git Data API
+(blobs → tree → commit → ref sem force), bloqueio quando o remoto avançou,
+branch nova, pull request e atualizar (pull) sem sobrescrever alterações
+locais. Snapshot base persistido no aparelho, sem token junto. Testes com mock
+stateful da API em `tests/run-git-tests.js`; validação com token real é no
+aparelho do Eder.
+
+Limites: GitHub primeiro (GitLab/Bitbucket depois); pasta local continua
+salvando arquivos reais e o commit completo é no modo repositório; login de um
+clique (OAuth) exigiria Worker mínimo — por enquanto, token colado uma vez.
+
+## Próxima — plugins do VS Code
 
 - Ligar `monaco-vscode-api` e instalar extensões **web** do **Open VSX**
   (nunca o Marketplace da Microsoft, proibido para não-oficiais).
@@ -36,7 +54,7 @@ modelos, prévia, temas, celular.
   no financeiro), um perfil por pessoa, cada um só vê o seu.
 - Sair da conta limpa o perfil daquele navegador (PC emprestado).
 
-## Git de dentro do editor
+## Git de dentro do editor (desenho original)
 
 Meta: a pessoa conecta a conta dela (GitHub primeiro) e faz clone, commit e
 push sem sair do Nosso Code, **com o app rodando só localmente** (navegador/
