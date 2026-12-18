@@ -38,8 +38,17 @@ modelos, prévia, temas, celular.
 
 ## Git de dentro do editor
 
-Meta: a pessoa conecta a conta dela (GitHub primeiro) e faz commit e push
-sem sair do Nosso Code.
+Meta: a pessoa conecta a conta dela (GitHub primeiro) e faz clone, commit e
+push sem sair do Nosso Code, **com o app rodando só localmente** (navegador/
+aparelho, sem servidor nosso no meio). Isso é viável: o navegador fala direto
+com a API do GitHub usando o token da pessoa — listar repositórios, baixar a
+árvore de arquivos (o "clone" na prática), editar, ver diff, criar commit de
+vários arquivos e atualizar a branch (o "push" na prática), além de branch
+nova e pull request. O `git clone` pelo protocolo puro esbarraria em CORS e
+pediria um proxy; pela API, o resultado para a pessoa é o mesmo, sem proxy e
+sem o token passar por terceiros. A única parte que não é 100% local é o
+login de um clique (OAuth), que pede um Worker mínimo para o segredo; com
+token colado uma vez, tudo o mais é local.
 
 Caminhos, em ordem de simplicidade:
 
