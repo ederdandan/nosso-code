@@ -3,9 +3,11 @@
    Assets próprios e Monaco (CDN): cache-first com cache runtime, para abrir
    offline depois da primeira visita. Atualização só ativa quando a pessoa
    toca em "Atualizar agora" (mensagem SKIP_WAITING) — nunca no meio do trabalho. */
-const VERSION = "0.5.0";
+const VERSION = "0.5.1";
 const SHELL_CACHE = "nosso-code-shell-" + VERSION;
-const RUNTIME_CACHE = "nosso-code-runtime-v1";
+/* v2: o v1 podia ter guardado resposta quebrada do CDN (pedido "opaco" não
+   mostra o status) e o editor não abria mais. Trocar o nome joga o v1 fora. */
+const RUNTIME_CACHE = "nosso-code-runtime-v2";
 /* sem estes o app não abre offline: se um falhar, a instalação falha (e tenta
    de novo depois) em vez de instalar um service worker com cache vazio */
 const CRITICAL = [
@@ -38,7 +40,8 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
-        keys.filter(k => k.startsWith("nosso-code-shell-") && k !== SHELL_CACHE)
+        keys.filter(k => (k.startsWith("nosso-code-shell-") && k !== SHELL_CACHE) ||
+                         (k.startsWith("nosso-code-runtime-") && k !== RUNTIME_CACHE))
             .map(k => caches.delete(k))
       ))
       .then(() => self.clients.claim())
@@ -72,10 +75,12 @@ self.addEventListener("fetch", event => {
   if (url.hostname === "cdn.jsdelivr.net") {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then(async cache => {
-        const hit = await cache.match(request);
+        const hit = await cache.match(request.url);
         if (hit) return hit;
-        const res = await fetch(request);
-        if (res && (res.ok || res.type === "opaque")) cache.put(request, res.clone());
+        // pede em modo CORS (o jsDelivr libera): assim dá para ver o status e
+        // nunca guardar um erro como se fosse o Monaco
+        const res = await fetch(new Request(request.url, { mode: "cors", credentials: "omit" }));
+        if (res && res.ok) cache.put(request.url, res.clone());
         return res;
       })
     );

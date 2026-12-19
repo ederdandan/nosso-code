@@ -60,7 +60,7 @@ select.hbtn{appearance:none}
 #rail button .rail-label{font-size:9.5px;line-height:1.1;font-weight:600}
 #rail button.active{background:var(--soft);color:var(--accent)}
 #rail button:hover{color:var(--text)}
-#sidebar{width:264px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0;flex:none}
+#sidebar{width:var(--sidebar-w,264px);background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:0;flex:none}
 .side-panel{display:none;flex-direction:column;min-height:0;flex:1}
 .side-panel.active{display:flex}
 .side-head{padding:12px 12px 8px;display:flex;align-items:center;gap:6px}
@@ -347,6 +347,13 @@ select.hbtn{appearance:none}
 #splitEditor{flex:1;min-height:0;position:relative}
 body.zen header,body.zen #rail,body.zen #sidebar,body.zen #statusbar,body.zen #mobileNav,body.zen #breadcrumbs{display:none!important}
 body.hide-sidebar #sidebar{display:none!important}
+/* barra lateral com largura livre: arraste a borda (duplo clique volta ao padrão) */
+#sidebarResizer{width:6px;margin-left:-3px;margin-right:-3px;cursor:col-resize;flex:none;position:relative;z-index:5;touch-action:none}
+#sidebarResizer:hover,#sidebarResizer.arrastando,#sidebarResizer:focus-visible{background:var(--accent);opacity:.55;outline:none}
+body.redimensionando{cursor:col-resize;user-select:none}
+body.redimensionando iframe{pointer-events:none}
+body.hide-sidebar #sidebarResizer,body.zen #sidebarResizer{display:none}
+@media (max-width:760px){#sidebarResizer{display:none}}
 #zenExit{display:none;position:fixed;top:8px;right:10px;z-index:75;min-height:44px;padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:13px;opacity:.75}
 #zenExit:hover,#zenExit:focus-visible{opacity:1}
 body.zen #zenExit{display:inline-flex;align-items:center}
@@ -609,6 +616,7 @@ body.simple #simpleBadge{display:inline-block}
       </div>
     </section>
   </aside>
+  <div id="sidebarResizer" role="separator" aria-orientation="vertical" aria-label="Largura da barra lateral (arraste ou use as setas; duplo clique volta ao padrão)" title="Arraste para mudar a largura · duplo clique volta ao padrão" tabindex="0"></div>
 
   <div id="center">
     <div id="tabs" role="tablist"></div>
@@ -620,7 +628,7 @@ body.simple #simpleBadge{display:inline-block}
         <div class="box">
           <h2>O editor não carregou 😕</h2>
           <p id="fallbackMsg">O motor do editor (Monaco, o mesmo do VS Code) carrega da internet na primeira visita e depois fica guardado para abrir offline. Verifique sua conexão e tente de novo.</p>
-          <button class="hbtn primary" onclick="location.reload()">Tentar de novo</button>
+          <button class="hbtn primary" id="btnFallbackRetry">Tentar de novo</button>
         </div>
       </div>
     </div>
@@ -765,7 +773,7 @@ body.simple #simpleBadge{display:inline-block}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.5.0";
+const APP_VERSION="0.5.1";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -5688,6 +5696,8 @@ function initMonaco(){
   require(["vs/editor/editor.main"],function(){
     clearTimeout(timeout);
     monacoReady=true;
+    /* rede lenta: o aviso pode ter aparecido aos 20 s; chegou, então some */
+    $("#editorFallback").style.display="none";
     defineMonacoThemes();
     // IntelliSense JS/TS de verdade
     monaco.languages.typescript.javascriptDefaults.setCompilerOptions({
@@ -5751,6 +5761,67 @@ function initMonaco(){
 function showEditorFallback(){
   $("#editorFallback").style.display="flex";
 }
+/* "Tentar de novo": apaga só o cache do Monaco (uma resposta quebrada guardada
+   impedia o editor de abrir mesmo com internet) e recarrega. Projetos, que
+   ficam no IndexedDB, não são tocados. */
+$("#btnFallbackRetry").addEventListener("click",async()=>{
+  try{
+    if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>k.startsWith("nosso-code-runtime-")).map(k=>caches.delete(k)));}
+    const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();
+    if(reg){await reg.update().catch(()=>{});if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"});}
+  }catch(e){}
+  location.reload();
+});
+
+/* ---------- barra lateral com largura livre ----------
+   Arraste a borda (ou use ← → com ela em foco; Shift anda mais). Duplo clique
+   volta aos 264 px. O tamanho fica lembrado neste aparelho. */
+const LS_SIDEBAR_W="nosso-code-sidebar-w",SIDEBAR_W_PADRAO=264,SIDEBAR_W_MIN=180;
+function sidebarMax(){return Math.max(SIDEBAR_W_MIN,Math.min(900,Math.round(window.innerWidth*0.7)));}
+function setSidebarWidth(w,salvar=true){
+  const n=Math.round(Math.min(sidebarMax(),Math.max(SIDEBAR_W_MIN,Number(w)||SIDEBAR_W_PADRAO)));
+  document.documentElement.style.setProperty("--sidebar-w",n+"px");
+  const r=$("#sidebarResizer");if(r)r.setAttribute("aria-valuenow",n);
+  if(salvar)try{localStorage.setItem(LS_SIDEBAR_W,String(n));}catch(e){}
+  if(editor)editor.layout();
+  return n;
+}
+function sidebarWidth(){return Math.round($("#sidebar").getBoundingClientRect().width)||SIDEBAR_W_PADRAO;}
+(function initSidebarResizer(){
+  const r=$("#sidebarResizer");if(!r)return;
+  r.setAttribute("aria-valuemin",SIDEBAR_W_MIN);
+  let salvo=null;try{salvo=parseInt(localStorage.getItem(LS_SIDEBAR_W),10);}catch(e){}
+  if(salvo)setSidebarWidth(salvo,false);
+  let inicioX=0,inicioW=0,quadro=0,alvo=0;
+  r.addEventListener("pointerdown",e=>{
+    if(e.button!==0)return;
+    e.preventDefault();
+    inicioX=e.clientX;inicioW=sidebarWidth();
+    r.setPointerCapture(e.pointerId);
+    r.classList.add("arrastando");document.body.classList.add("redimensionando");
+  });
+  r.addEventListener("pointermove",e=>{
+    if(!r.hasPointerCapture(e.pointerId))return;
+    alvo=inicioW+(e.clientX-inicioX);
+    if(!quadro)quadro=requestAnimationFrame(()=>{quadro=0;setSidebarWidth(alvo,false);});
+  });
+  const soltar=e=>{
+    if(!r.classList.contains("arrastando"))return;
+    if(r.hasPointerCapture(e.pointerId))r.releasePointerCapture(e.pointerId);
+    r.classList.remove("arrastando");document.body.classList.remove("redimensionando");
+    setSidebarWidth(sidebarWidth());
+  };
+  r.addEventListener("pointerup",soltar);r.addEventListener("pointercancel",soltar);
+  r.addEventListener("dblclick",()=>{setSidebarWidth(SIDEBAR_W_PADRAO);toast("Barra lateral de volta ao tamanho padrão.");});
+  r.addEventListener("keydown",e=>{
+    const passo=e.shiftKey?60:16;
+    if(e.key==="ArrowLeft"){e.preventDefault();setSidebarWidth(sidebarWidth()-passo);}
+    else if(e.key==="ArrowRight"){e.preventDefault();setSidebarWidth(sidebarWidth()+passo);}
+    else if(e.key==="Home"){e.preventDefault();setSidebarWidth(SIDEBAR_W_PADRAO);}
+  });
+  /* janela diminuiu: a barra não pode engolir o editor */
+  window.addEventListener("resize",()=>{const w=sidebarWidth();if(w>sidebarMax())setSidebarWidth(sidebarMax(),false);});
+})();
 
 /* ---------- início ---------- */
 (async function boot(){

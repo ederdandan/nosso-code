@@ -13,7 +13,12 @@ sem login obrigatório e sem depender de ferramenta alheia.
 (sem prompt do navegador, ele mostra o caminho), e use offline depois da
 primeira visita. Recarregar volta direto ao código, onde você estava.
 
-## Estado atual — v0.5.0 (testar API, rodar testes e montar a solução)
+## Estado atual — v0.5.1 (testar API, rodar testes e montar a solução)
+
+- **v0.5.1:** a barra lateral tem largura livre (arraste a borda ou use as
+  setas com ela em foco; duplo clique volta ao padrão; fica lembrada) e o
+  editor volta a abrir quando o cache do Monaco guardou uma resposta
+  quebrada ("Tentar de novo" limpa só esse cache, sem tocar nos projetos).
 
 - **🌐 Requisições** (Fase 5): método, URL, cabeçalhos e corpo JSON; resposta
   com status, tempo, cabeçalhos e corpo formatado; histórico e variáveis
