@@ -60,8 +60,14 @@ const server = http.createServer((q, res) => {
   const w1 = await larg();
   check('arrastar 177 px para a direita alarga a barra', Math.abs(w1 - 441) <= 3, w1);
   check('o editor encolhe junto (sem ficar por baixo)', (await edLarg()) < ed0 - 150, `${ed0} → ${await edLarg()}`);
-  await page.mouse.move(box.x + 177 + 3, box.y + 200); await page.mouse.down(); await page.mouse.move(0, box.y + 200, { steps: 5 }); await page.mouse.up(); await sleep(200);
+  await page.mouse.move(box.x + 177 + 3, box.y + 200); await page.mouse.down(); await page.mouse.move(box.x + 177 + 3 - 291, box.y + 200, { steps: 5 }); await page.mouse.up(); await sleep(200);
   check('não fica menor que 180 px', await larg() === 180, await larg());
+  /* v0.6.2: arrastar até quase zero fecha a barra; Ctrl+B volta com a largura de antes */
+  const bx = await page.$eval('#sidebarResizer', e => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + 200 }; });
+  await page.mouse.move(bx.x, bx.y); await page.mouse.down(); await page.mouse.move(0, bx.y, { steps: 5 }); await page.mouse.up(); await sleep(200);
+  check('arrastar até quase zero fecha a barra', await page.evaluate(() => document.body.classList.contains('hide-sidebar')));
+  await page.evaluate(() => window.__nossoCode.COMMANDS.find(c => c.id === 'toggleSidebar').run()); await sleep(200);
+  check('reabre com a largura de antes', await larg() === 180, await larg());
   const b2 = await (await page.$('#sidebarResizer')).boundingBox();
   await page.mouse.move(b2.x + 3, b2.y + 200); await page.mouse.down(); await page.mouse.move(1360, b2.y + 200, { steps: 5 }); await page.mouse.up(); await sleep(200);
   check('não passa de 70% da janela (o editor continua visível)', await larg() <= Math.round(1366 * 0.7) && await larg() >= 900, await larg());

@@ -24,7 +24,7 @@ a fonte da verdade entre as conversas.
 - **Nosso Code** é um editor de código no navegador (PWA), feito com o Monaco
   (o motor do VS Code). App principal: `nosso-code-simulador.html`, arquivo
   único. Publicado em `ederdandan.github.io/nosso-code`.
-- **Versão atual: v0.6.1** (Fases 8 a 12: Explorador e editor no nível do VS Code, histórico local). Companion
+- **Versão atual: v0.6.2** (Fases 8 a 12 + barra de cima fina e barra lateral no estilo do VS Code). Companion
   0.2.0. O projeto do usuário fica no IndexedDB e o modo pasta usa a
   File System Access API.
 - **Hoje o app executa:** HTML, CSS e JS, na prévia (iframe isolado) com
@@ -352,6 +352,35 @@ a fonte da verdade entre as conversas.
   - **Fases 13 a 16 ficaram para conversas próprias:** precisam do Companion
     (ConPTY + xterm.js, `git` da máquina, netcoredbg/DAP, Roslyn) e de teste
     no PC. Não cabe fazer às pressas sem fingir que funciona.
+
+- 19/12/2026 (v0.6.2, fora das fases: barra de cima e menu lateral):
+  - **Pente fino:** o topo tinha 57 px no PC e 3 linhas (~145 px) no
+    celular, com botões repetidos (Prévia, Plugins e Ajuda já estavam no
+    trilho) e o seletor de tema em espaço nobre. Abas (48 px) e trilha do
+    editor (52 px) usavam a altura de toque também com mouse. O trilho tinha
+    dois ícones ⚙ (.NET e Ajustes), botões de ligar/desligar misturados com
+    painéis e nenhum jeito visível de fechar a barra lateral.
+  - **Barra de título fina** (38 px): ☐ mostrar/ocultar a barra lateral,
+    centro de comandos com o nome do projeto (abre o Ctrl+P), ▶ Executar,
+    ▶ Prévia, ⬇ Instalar e o botão do painel de Mensagens. Início, Abrir
+    pasta, Tema, Plugins e Ajuda saíram do topo.
+  - **Logo no alto do trilho** (toque = Tela inicial) e faixa **"Nosso Code
+    + versão"** no alto da barra lateral, com « para fechar. "Salvo ✓" foi
+    para a barra de status, como no VS Code.
+  - **Fechar/abrir a barra lateral:** botão do topo, «, Ctrl+B, clicar no
+    ícone do painel já aberto ou arrastar a borda até quase zero (volta com
+    a largura de antes). Fica lembrado no aparelho. Abrir um painel por
+    outro caminho reabre a barra.
+  - **Trilho:** ordem do VS Code (Arquivos, Buscar, Git, .NET, Testes, API,
+    Plugins, Classes, Erros, Modelos; Ajuda e Ajustes no pé), ícone "C#"
+    para o .NET, contadores em Git e Erros (vermelho quando há erro) e opção
+    "só ícones" nos Ajustes. Prévia e Mensagens saíram do trilho (estão no
+    topo). O **Tema** foi para os Ajustes ("Aparência").
+  - **Faixas finas só com mouse** (`pointer:fine`): abas com 35 px e trilha
+    com 24 px. No toque continuam com 44 px. O editor começa 62 px mais
+    acima no notebook. No celular o topo virou uma linha só.
+  - Testes: `run-v062-tests.js` (32). Três testes antigos ajustados porque
+    procuravam botões que saíram do topo.
 
 ---
 

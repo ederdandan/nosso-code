@@ -386,7 +386,9 @@ async function shot(page, name) { await page.screenshot({ path: path.join(SHOTS,
     await openFile(page, 'README.md');
     await page.keyboard.down('Control'); await page.keyboard.press('End'); await page.keyboard.up('Control');
     await typeInEditor(page, 'linha nova do Eder\n'); await sleep(900);
-    await clickText(page, '#rail button', '🌿'); await sleep(700);
+    /* v0.6.2: clicar no ícone do painel já aberto fecha a barra (como no VS Code); só troca se não estiver no Git */
+    if (!(await page.evaluate(() => document.querySelector('#rail [data-panel="git"]').classList.contains('active')))) await clickText(page, '#rail button', '🌿');
+    await sleep(700);
     const changes = await page.evaluate(() => document.querySelector('#gitChanges')?.innerText.replace(/\n/g, ' | ') || '');
     await shot(page, '14-git-alteracoes');
     rec('I5', 'Alterações aparecem para commit', /README/.test(changes) ? 'passou' : 'falhou', changes.slice(0, 200));

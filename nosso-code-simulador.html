@@ -41,7 +41,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 /* ===== topo ===== */
-header{display:flex;align-items:center;gap:10px;padding:6px 12px;background:var(--panel);border-bottom:1px solid var(--border);min-height:52px;flex-wrap:wrap}
+header{display:flex;align-items:center;gap:6px;padding:3px 8px;background:var(--panel);border-bottom:1px solid var(--border);min-height:38px;flex-wrap:nowrap}
 .logo{display:flex;align-items:center;gap:9px;min-width:0}
 .logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
 .logo h1{font-size:17px;line-height:1.1;white-space:nowrap}
@@ -205,6 +205,8 @@ body.redimensionando-v iframe{pointer-events:none}
 .busca-opt{min-width:30px;padding:2px 6px;border-radius:4px;background:var(--panel2);color:var(--muted);border:1px solid var(--border);font:600 12px ui-monospace,Consolas,monospace}
 .busca-opt[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
 #statusEol{background:none;color:inherit;font:inherit;padding:0 6px}
+#statusEol{min-height:44px;margin-block:-7px;flex:none}
+@media (pointer:fine){#statusEol{min-height:0;margin-block:0}}
 #statusLang[role=button]{cursor:pointer}
 .tab .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);visibility:hidden}
 .tab.dirty .dot{visibility:visible}
@@ -390,16 +392,45 @@ body.redimensionando-v iframe{pointer-events:none}
 #rail{overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:none}
 #rail::-webkit-scrollbar{display:none}
 /* notebook: com o ▶ Executar no topo, a Ajuda fica só no trilho (?) para o topo caber numa linha */
-@media (min-width:761px) and (max-width:1360px){
-  #btnHelpTop{display:none}
-  .logo small{display:none}
+/* ===== v0.6.2: barra de título fina, logo e nome no menu lateral ===== */
+header .logo{display:none}
+.tb-btn{width:32px;height:30px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+.tb-btn:hover{background:var(--panel2);color:var(--text)}
+.tb-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.2}
+.tb-btn svg .cheio{fill:currentColor;stroke:none;opacity:0}
+.tb-btn[aria-pressed="true"] svg .cheio{opacity:.55}
+#cmdCenter{display:flex;align-items:center;gap:8px;width:min(460px,38vw);min-width:0;height:28px;padding:0 10px;border-radius:7px;border:1px solid var(--border);background:var(--panel2);color:var(--muted);font-size:12.5px}
+#cmdCenter:hover{border-color:var(--accent);color:var(--text)}
+#cmdCenterTxt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+#cmdCenter kbd{font:11px ui-monospace,Consolas,monospace;opacity:.7}
+header .hbtn{min-height:30px;padding:3px 11px;border-radius:7px;font-size:12.5px}
+#railConsole.aberto{color:var(--accent)}
+.rail-logo{min-height:46px!important;margin-bottom:4px}
+.rail-logo .logo-mark{width:30px;height:30px;border-radius:8px;font-size:12.5px}
+.rail-cs{font:800 14px ui-monospace,Consolas,monospace;letter-spacing:-.5px}
+#rail button{position:relative}
+.rail-selo{position:absolute;top:4px;right:7px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--accent);color:var(--on-accent);font:700 10px/16px system-ui,sans-serif;text-align:center}
+.rail-selo.erro{background:var(--danger);color:#fff}
+#sideBrand{display:flex;align-items:center;gap:7px;padding:6px 6px 6px 12px;border-bottom:1px solid var(--border);font-size:13px;flex:none;min-height:36px}
+#sideBrand .grow{flex:1}
+#saveStatus{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;font-size:inherit}
+body.rail-icones #rail{width:48px}
+body.rail-icones #rail button{width:40px;min-height:42px}
+body.rail-icones #rail .rail-label{display:none}
+body.rail-icones .rail-selo{right:1px;top:2px}
+#safetyBox,#timelineBox{max-height:34vh;overflow:auto}
+@media (min-width:761px){
+  body.hide-sidebar #sidebar{display:none!important}
 }
+@media (max-width:1100px){#cmdCenter kbd{display:none}}
 /* ===== celular ===== */
 @media (max-width:760px){
-  header{gap:7px;padding:6px 9px}
-  .logo small{display:none}
+  header{gap:6px;padding:4px 8px;min-height:52px}
+  header .logo{display:flex}
   .logo h1{font-size:15.5px}
-  #btnFolderTop,#btnHelpTop,#themeSelect{display:none}
+  #btnToggleSidebar,#railConsole,#btnPreviewTop,#cmdCenter kbd,#cmdCenterTxt,#sideBrand{display:none!important}
+  #cmdCenter{width:44px;height:44px;justify-content:center;padding:0;flex:none}
+  header .hbtn{min-height:44px;padding:6px 10px}
   #rail{display:none}
   #sidebar{display:none;width:100%;border-right:none}
   #center{display:none}
@@ -446,7 +477,6 @@ body.redimensionando-v iframe{pointer-events:none}
 #splitHead{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--panel);border-bottom:1px solid var(--border);font-size:12.5px;color:var(--muted)}
 #splitEditor{flex:1;min-height:0;position:relative}
 body.zen header,body.zen #rail,body.zen #sidebar,body.zen #statusbar,body.zen #mobileNav,body.zen #breadcrumbs{display:none!important}
-body.hide-sidebar #sidebar{display:none!important}
 /* barra lateral com largura livre: arraste a borda (duplo clique volta ao padrão) */
 /* área de pegar com 12 px (fácil de achar), sobre a borda da barra; um "puxador" no meio mostra que dá para arrastar */
 #sidebarResizer{width:12px;margin-left:-6px;margin-right:-6px;cursor:col-resize;flex:none;position:relative;z-index:5;touch-action:none}
@@ -520,7 +550,6 @@ body.zen #zenExit{display:inline-flex;align-items:center}
 /* rodar C# é só no PC: no celular o aviso fica no painel .NET, não na barra */
 @media (max-width:760px){#statusCompanion{display:none!important}}
 @media (max-width:760px){
-  #btnPluginsTop{display:inline-flex}
   body[data-view="plugins"] #sidebar,body[data-view="problems"] #sidebar,body[data-view="outline"] #sidebar,body[data-view="settings"] #sidebar{display:flex}
   .plug-btn,.outline-row{min-height:46px}
   #paletteBackdrop{padding-top:4vh}
@@ -567,26 +596,37 @@ body.simple #simpleBadge{display:inline-block}
   #statusbar{gap:8px}
   #statusMode{max-width:38vw}
 }
+/* com mouse, as faixas do editor ficam finas como no VS Code (no toque continuam com 44 px) */
+@media (pointer:fine) and (min-width:761px){
+  #rail{gap:1px;padding:4px 0}
+  #rail button{min-height:46px}
+  #rail .rail-logo{min-height:42px!important}
+  .tab{min-height:35px;padding:0 3px 0 12px}
+  .tab .close{width:26px;height:26px}
+  #breadcrumbs{min-height:26px;padding:0 8px}
+  #breadcrumbs button{min-height:22px;padding:1px 6px}
+  #breadcrumbs .nav-btn{min-width:26px;min-height:22px;padding:0;border:none;background:none}
+}
+header .hbtn{white-space:nowrap}
+.so-cel{display:none}
+@media (max-width:760px){.so-pc{display:none}.so-cel{display:inline}}
+@media (max-width:380px){header .logo h1{display:none}}
 </style>
 </head>
 <body data-view="editor">
-<header>
-  <div class="logo">
+<header id="titlebar">
+  <div class="logo" aria-hidden="true">
     <div class="logo-mark">&lt;/&gt;</div>
-    <h1>Nosso Code<small>o código é nosso</small></h1>
+    <h1>Nosso Code</h1>
   </div>
-  <span class="badge" id="versionBadge"></span>
-  <span class="badge" id="simpleBadge">modo simples</span>
-  <span id="saveStatus" aria-live="polite"></span>
+  <button class="tb-btn" id="btnToggleSidebar" title="Mostrar/ocultar a barra lateral (Ctrl+B)" aria-label="Mostrar ou ocultar a barra lateral" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M6 2.5v11"/><path class="cheio" d="M2 3h4v10H2z"/></svg></button>
   <div class="spacer"></div>
-  <button class="hbtn" id="btnHome" title="Tela inicial">⌂ Início</button>
-  <button class="hbtn" id="btnFolderTop">📁 Abrir pasta</button>
+  <button id="cmdCenter" title="Procurar arquivo, classe (#) ou comando (>) — Ctrl+P" aria-label="Procurar arquivo, classe ou comando"><span aria-hidden="true">🔎</span><span id="cmdCenterTxt">Nosso Code</span><kbd>Ctrl+P</kbd></button>
+  <div class="spacer"></div>
   <button class="hbtn primary" id="btnRunTop" style="display:none" title="Executar o C# com o .NET da sua máquina (F5)">▶ Executar</button>
-  <button class="hbtn primary" id="btnPreviewTop">▶ Prévia</button>
-  <select class="hbtn" id="themeSelect" aria-label="Tema"></select>
-  <button class="hbtn" id="btnPluginsTop" data-simple-hide title="Plugins (Ctrl+Shift+X)">🔌 Plugins</button>
-  <button class="hbtn primary" id="btnInstall" title="Instalar o Nosso Code neste aparelho">⬇ Instalar app</button>
-  <button class="hbtn" id="btnHelpTop" title="Ajuda">? Ajuda</button>
+  <button class="hbtn primary" id="btnPreviewTop" title="Prévia ao vivo do site">▶ Prévia</button>
+  <button class="hbtn primary" id="btnInstall" title="Instalar o Nosso Code neste aparelho">⬇ <span class="so-pc">Instalar app</span><span class="so-cel">Instalar</span></button>
+  <button class="tb-btn" id="railConsole" title="Mostrar/ocultar as Mensagens do código (console da prévia)" aria-label="Mostrar ou ocultar as Mensagens do código"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 9.5h13"/></svg></button>
 </header>
 
 <div id="updateBanner" role="alert">
@@ -597,24 +637,26 @@ body.simple #simpleBadge{display:inline-block}
 
 <div id="main">
   <nav id="rail" aria-label="Seções">
+    <button id="btnHome" class="rail-logo" title="Tela inicial (Nosso Code)" aria-label="Tela inicial"><span class="logo-mark" aria-hidden="true">&lt;/&gt;</span></button>
     <button data-panel="files" title="Arquivos" aria-label="Arquivos"><span aria-hidden="true">🗂</span><span class="rail-label">Arquivos</span></button>
     <button data-panel="search" title="Buscar em todos os arquivos" aria-label="Buscar em todos os arquivos"><span aria-hidden="true">🔎</span><span class="rail-label">Buscar</span></button>
-    <button data-panel="templates" title="Modelos de projeto" aria-label="Modelos de projeto"><span aria-hidden="true">🧩</span><span class="rail-label">Modelos</span></button>
-    <button data-panel="dotnet" title="Rodar C# com o .NET da sua máquina (Companion)" aria-label="Rodar C# com o .NET da sua máquina"><span aria-hidden="true">⚙</span><span class="rail-label">.NET</span></button>
+    <button data-panel="git" data-simple-hide title="Git local (GitHub) — Ctrl+Shift+G" aria-label="Git local (GitHub) — Ctrl+Shift+G"><span aria-hidden="true">🌿</span><span class="rail-label">Git</span><span class="rail-selo" id="seloGit" hidden></span></button>
+    <button data-panel="dotnet" title="Rodar C# com o .NET da sua máquina (Companion)" aria-label="Rodar C# com o .NET da sua máquina"><span aria-hidden="true" class="rail-cs">C#</span><span class="rail-label">.NET</span></button>
     <button data-panel="tests" data-simple-hide title="Testes (dotnet test): rodar e ver ✅ ❌ ⏭" aria-label="Testes"><span aria-hidden="true">🧪</span><span class="rail-label">Testes</span></button>
     <button data-panel="http" data-simple-hide title="Requisições: testar API REST (GET, POST…) e arquivos .http" aria-label="Requisições: testar API"><span aria-hidden="true">🌐</span><span class="rail-label">API</span></button>
-    <button data-panel="git" data-simple-hide title="Git local (GitHub) — Ctrl+Shift+G" aria-label="Git local (GitHub) — Ctrl+Shift+G"><span aria-hidden="true">🌿</span><span class="rail-label">Git</span></button>
-    <button data-panel="plugins" data-simple-hide title="Plugins — Ctrl+Shift+X" aria-label="Plugins — Ctrl+Shift+X"><span aria-hidden="true">🔌</span><span class="rail-label">Plugins</span></button>
+    <button id="btnPluginsTop" data-panel="plugins" data-simple-hide title="Plugins — Ctrl+Shift+X" aria-label="Plugins — Ctrl+Shift+X"><span aria-hidden="true">🔌</span><span class="rail-label">Plugins</span></button>
     <button data-panel="outline" data-simple-hide title="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O" aria-label="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O"><span aria-hidden="true">🏛</span><span class="rail-label">Classes</span></button>
-    <button data-panel="problems" data-simple-hide title="Problemas do código" aria-label="Problemas do código"><span aria-hidden="true">⚠</span><span class="rail-label">Erros</span></button>
-    <button data-panel="settings" data-simple-hide title="Configurações e atalhos — Ctrl+," aria-label="Configurações e atalhos — Ctrl+,"><span aria-hidden="true">⚙</span><span class="rail-label">Ajustes</span></button>
-    <button id="railPreview" title="Prévia ao vivo" aria-label="Prévia ao vivo"><span aria-hidden="true">▶</span><span class="rail-label">Prévia</span></button>
-    <button id="railConsole" title="Mensagens do código (console da prévia)" aria-label="Mensagens do código"><span aria-hidden="true">⌨</span><span class="rail-label">Mensagens</span></button>
+    <button data-panel="problems" data-simple-hide title="Problemas do código" aria-label="Problemas do código"><span aria-hidden="true">⚠</span><span class="rail-label">Erros</span><span class="rail-selo" id="seloErros" hidden></span></button>
+    <button data-panel="templates" title="Modelos de projeto" aria-label="Modelos de projeto"><span aria-hidden="true">🧩</span><span class="rail-label">Modelos</span></button>
     <div class="spacer"></div>
-    <button id="railHelp" title="Como faço para…?" aria-label="Ajuda"><span aria-hidden="true">?</span><span class="rail-label">Ajuda</span></button>
+    <button id="btnHelpTop" title="Como faço para…?" aria-label="Ajuda"><span aria-hidden="true">?</span><span class="rail-label">Ajuda</span></button>
+    <button data-panel="settings" data-simple-hide title="Configurações e atalhos — Ctrl+," aria-label="Configurações e atalhos — Ctrl+,"><span aria-hidden="true">⚙</span><span class="rail-label">Ajustes</span></button>
   </nav>
 
   <aside id="sidebar">
+    <div id="sideBrand"><b>Nosso Code</b><span class="badge" id="versionBadge"></span><span class="badge" id="simpleBadge">modo simples</span><span class="grow"></span>
+      <button class="exp-act" id="btnSideClose" title="Fechar a barra lateral (Ctrl+B)" aria-label="Fechar a barra lateral"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button></div>
+    <div id="themeHolder" hidden><select class="hbtn" id="themeSelect" aria-label="Tema"></select></div>
     <section class="side-panel active" id="panel-files">
       <div class="side-head exp-head"><h2>Explorador</h2><span class="grow"></span>
         <button class="exp-act" id="btnOpenFolder2" title="Abrir pasta do PC" aria-label="Abrir pasta do PC"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4l1.5 1.5h7.5v8h-13z"/></svg></button>
@@ -854,6 +896,7 @@ body.simple #simpleBadge{display:inline-block}
   <button id="statusProblems" title="Problemas do código">⚠ 0</button>
   <button id="statusCompanion" title="Companion: o programinha que roda o .NET da sua máquina"></button>
   <span class="spacer"></span>
+  <span id="saveStatus" aria-live="polite"></span>
   <span id="statusSaved" class="ok"></span>
 </div>
 
@@ -905,7 +948,7 @@ body.simple #simpleBadge{display:inline-block}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.6.1";
+const APP_VERSION="0.6.2";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -1474,6 +1517,7 @@ function renderTree(){
     :mode==="git"&&gitState.repo?(gitState.repo.full_name+" · branch "+gitState.branch+" · "+files.length+" arquivos")
     :"Guardado neste aparelho · "+files.length+" arquivos";
   $("#wsName").textContent=nomeProj;
+  $("#cmdCenterTxt").textContent=nomeProj||"Nosso Code";
   $("#expProjToggle").title=detalhe;
   const filtro=filtroArvore?normalizarBusca(filtroArvore):"";
   const casa=p=>!filtro||normalizarBusca(p.split("/").pop()).includes(filtro);
@@ -2149,12 +2193,13 @@ $("#btnPreviewTop").addEventListener("click",()=>{
   if(window.innerWidth<=760){setMobileView("preview");refreshPreview();$("#consolePane").classList.add("open");}
   else setPreview(!$("#previewPane").classList.contains("open"));
 });
-$("#railPreview").addEventListener("click",()=>setPreview(!$("#previewPane").classList.contains("open")));
 $("#btnRefreshPreview").addEventListener("click",refreshPreview);
 $("#btnClosePreview").addEventListener("click",()=>{setPreview(false);setMobileView("editor");});
 $("#btnClearConsole").addEventListener("click",()=>{$("#consoleLog").innerHTML="";});
 $("#btnCloseConsole").addEventListener("click",()=>{$("#consolePane").classList.remove("open");if(editor)setTimeout(()=>editor.layout(),60);});
 $("#railConsole").addEventListener("click",()=>{$("#consolePane").classList.toggle("open");if(editor)setTimeout(()=>editor.layout(),60);});
+/* o botão de Mensagens do topo acende quando o painel está aberto */
+new MutationObserver(()=>{const ab=$("#consolePane").classList.contains("open");$("#railConsole").classList.toggle("aberto",ab);$("#railConsole").setAttribute("aria-pressed",String(ab));}).observe($("#consolePane"),{attributes:true,attributeFilter:["class"]});
 </script>
 <script>
 /* ---------- pasta local real ---------- */
@@ -2358,13 +2403,13 @@ async function reopenLastFolder(){
   hideHome();
   await loadFolder(dir,lsGet(LS_FOLDER_TABS));
 }
-$("#btnFolderTop").addEventListener("click",openFolder);
 $("#btnOpenFolder2").addEventListener("click",openFolder);
 $("#moreFolder").addEventListener("click",openFolder);
 $("#homeFolder").addEventListener("click",async()=>{hideHome();await openFolder();});
 
 /* ---------- navegação / painéis ---------- */
 function showPanel(name){
+  if(typeof setSidebarVisivel==="function"&&document.body.classList.contains("hide-sidebar"))setSidebarVisivel(true);
   $$(".side-panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+name));
   $$("#rail button[data-panel]").forEach(b=>b.classList.toggle("active",b.dataset.panel===name));
   if(name==="templates")renderTemplates();
@@ -2376,7 +2421,11 @@ function showPanel(name){
   if(name==="http"&&typeof renderReq==="function")renderReq();
   if(name==="tests"&&typeof renderTestes==="function")renderTestes();
 }
-$$("#rail button[data-panel]").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.panel)));
+/* como no VS Code: clicar no ícone do painel que já está aberto fecha a barra lateral */
+$$("#rail button[data-panel]").forEach(b=>b.addEventListener("click",()=>{
+  if(b.classList.contains("active")&&!document.body.classList.contains("hide-sidebar")&&window.innerWidth>760){setSidebarVisivel(false);return;}
+  showPanel(b.dataset.panel);
+}));
 function setMobileView(view){
   document.body.dataset.view=view;
   $$("#mobileNav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
@@ -2393,7 +2442,6 @@ $("#morePlugins").addEventListener("click",()=>{showPanel("plugins");setMobileVi
 $("#moreOutline").addEventListener("click",()=>{showPanel("outline");setMobileView("outline");});
 $("#moreProblems").addEventListener("click",()=>{showPanel("problems");setMobileView("problems");});
 $("#moreSettings").addEventListener("click",()=>{showPanel("settings");setMobileView("settings");});
-$("#btnPluginsTop").addEventListener("click",()=>{hideHome();showPanel("plugins");setMobileView("plugins");});
 $("#homePlugins").addEventListener("click",()=>{hideHome();showPanel("plugins");setMobileView("plugins");});
 $("#statusProblems").addEventListener("click",()=>{showPanel("problems");setMobileView("problems");});
 $("#btnCloseSplit").addEventListener("click",()=>toggleSplit());
@@ -2406,8 +2454,8 @@ $("#moreCsharp").addEventListener("click",()=>abrirPainelDotnet());
 $("#homeCsharp").addEventListener("click",()=>abrirPainelDotnet());
 $("#moreHome").addEventListener("click",showHome);
 $("#btnHome").addEventListener("click",showHome);
+$("#cmdCenter").addEventListener("click",()=>{hideHome();openPalette("files");});
 $("#btnHelpTop").addEventListener("click",showHelp);
-$("#railHelp").addEventListener("click",showHelp);
 $("#homeHelp").addEventListener("click",showHelp);
 function showHome(){updateHome();$("#home").classList.remove("hidden");}
 function hideHome(){$("#home").classList.add("hidden");if(editor)setTimeout(()=>editor.layout(),60);}
@@ -3218,7 +3266,7 @@ function currentThemeId(){return document.documentElement.getAttribute("data-plu
 const LS_PLUGINS="nosso-code-plugins-v1", LS_SETTINGS="nosso-code-settings-v1", LS_KEYBINDS="nosso-code-keybinds-v1";
 
 /* ---------- configurações do editor ---------- */
-const DEFAULT_SETTINGS={fontSize:14,fontFamily:"Consolas, 'Courier New', monospace",tabSize:2,wordWrap:"off",minimap:true,lineNumbers:"on",saveOnBlur:true,crt:true,uiScale:"m",simpleMode:false,folderMaxFiles:400,compactFolders:true,previewTabs:true,stickyScroll:true,bracketColors:true,indentGuides:true,showWhitespace:false,trimTrailing:false,finalNewline:false,zoom:0};
+const DEFAULT_SETTINGS={fontSize:14,fontFamily:"Consolas, 'Courier New', monospace",tabSize:2,wordWrap:"off",minimap:true,lineNumbers:"on",saveOnBlur:true,crt:true,uiScale:"m",simpleMode:false,folderMaxFiles:400,compactFolders:true,railIcons:false,previewTabs:true,stickyScroll:true,bracketColors:true,indentGuides:true,showWhitespace:false,trimTrailing:false,finalNewline:false,zoom:0};
 function loadSettings(){return Object.assign({},DEFAULT_SETTINGS,lsGet(LS_SETTINGS)||{});}
 let ncSettings=loadSettings();
 function saveSettings(){lsSet(LS_SETTINGS,ncSettings);applyEditorSettings();}
@@ -3244,6 +3292,7 @@ function applyEditorSettings(){
     wordWrap:ncSettings.wordWrap,minimap:{enabled:minimapShouldShow(),size:"proportional",showSlider:"mouseover"},lineNumbers:ncSettings.lineNumbers,
     stickyScroll:{enabled:ncSettings.stickyScroll!==false},bracketPairColorization:{enabled:ncSettings.bracketColors!==false},
     guides:{indentation:ncSettings.indentGuides!==false,bracketPairs:false},renderWhitespace:ncSettings.showWhitespace?"all":"selection"};
+  document.body.classList.toggle("rail-icones",!!ncSettings.railIcons);
   /* zoom (Ctrl + / Ctrl − / Ctrl 0): letras do app e do editor */
   const fz=typeof fatorZoom==="function"?fatorZoom():1;
   opts.fontSize=Math.round(ncSettings.fontSize*fz);
@@ -3738,7 +3787,7 @@ const COMMANDS=[
  {id:"openFolder",title:"Abrir pasta do PC",cat:"Arquivo",vs:"ctrl+k ctrl+o",nc:"alt+shift+a",run:openFolder},
  {id:"closeTab",title:"Fechar aba",cat:"Arquivo",vs:"ctrl+w",nc:"alt+w",run:()=>{if(activePath)closeTab(activePath);},reserved:"O Chrome usa Ctrl+W para fechar a aba do navegador; no app instalado ele pode funcionar. Alternativa nossa: Alt+W."},
  {id:"nextTab",title:"Próxima aba",cat:"Arquivo",vs:"ctrl+tab",nc:"alt+tab",run:()=>{if(openTabs.length<2)return;const i=openTabs.indexOf(activePath);openFile(openTabs[(i+1)%openTabs.length]);},reserved:"Ctrl+Tab troca de aba no Chrome; alternativa nossa: Alt+Tab aqui dentro pode trocar de janela — use a paleta ou clique na aba."},
- {id:"toggleSidebar",title:"Mostrar/ocultar barra lateral",cat:"Painéis",vs:"ctrl+b",nc:"ctrl+b",run:()=>{document.body.classList.toggle("hide-sidebar");if(editor)setTimeout(()=>editor.layout(),60);}},
+ {id:"toggleSidebar",title:"Mostrar/ocultar barra lateral",cat:"Painéis",vs:"ctrl+b",nc:"ctrl+b",run:()=>alternarSidebar()},
  {id:"togglePanel",title:"Painel inferior (console)",cat:"Painéis",vs:"ctrl+j",nc:"ctrl+j",run:()=>{$("#consolePane").classList.toggle("open");if(editor)setTimeout(()=>editor.layout(),60);}},
  {id:"toggleConsole",title:"Console da prévia",cat:"Painéis",vs:"ctrl+`",nc:"ctrl+`",run:()=>{$("#consolePane").classList.toggle("open");if(editor)setTimeout(()=>editor.layout(),60);}},
  {id:"preview",title:"Prévia ao vivo",cat:"Nosso Code",vs:"alt+shift+v",nc:"alt+v",run:()=>$("#btnPreviewTop").click()},
@@ -3981,8 +4030,11 @@ $("#homeSimple").addEventListener("click",()=>setSimpleMode(!ncSettings.simpleMo
 let kbSearch="";
 function renderSettings(){
   const body=$("#settingsBody");if(!body)return;
+  $("#themeHolder").appendChild($("#themeSelect")); // o seletor de tema mora aqui nos Ajustes
   const s=ncSettings;
-  let h='<div class="plug-card"><h3>Editor</h3>'
+  let h='<div class="plug-card"><h3>Aparência</h3><div class="set-row"><label for="themeSelect">Tema</label><span id="setThemeSlot"></span></div>'
+    +'<label class="switch-row"><input type="checkbox" id="setRailIcons"'+(s.railIcons?" checked":"")+'> Barra da esquerda só com ícones (mais estreita, como no VS Code)</label></div>'
+    +'<div class="plug-card"><h3>Editor</h3>'
     +'<div class="set-row"><label for="setFontSize">Tamanho da fonte</label><input type="number" id="setFontSize" min="10" max="28" value="'+s.fontSize+'"></div>'
     +'<div class="set-row"><label for="setFontFamily">Fonte do código</label><select id="setFontFamily">'
     +["Consolas, 'Courier New', monospace","'Cascadia Code', Consolas, monospace","'JetBrains Mono', Consolas, monospace","ui-monospace, Menlo, monospace"]
@@ -4047,6 +4099,8 @@ function renderSettings(){
   bind("#setUiScale",e=>{ncSettings.uiScale=e.target.value;saveSettings();toast("Letras da interface: "+({p:"pequenas",m:"médias",g:"grandes"})[ncSettings.uiScale]);});
   bind("#setSimple",e=>setSimpleMode(e.target.checked,true));
   bind("#setSaveBlur",e=>{ncSettings.saveOnBlur=e.target.checked;saveSettings();});
+  $("#setThemeSlot").appendChild($("#themeSelect"));
+  bind("#setRailIcons",e=>{ncSettings.railIcons=e.target.checked;saveSettings();});
   for(const [id,k] of [["#setPreviewTabs","previewTabs"],["#setSticky","stickyScroll"],["#setBrackets","bracketColors"],["#setGuides","indentGuides"],["#setWhitespace","showWhitespace"],["#setTrim","trimTrailing"],["#setFinalNl","finalNewline"]])
     bind(id,e=>{ncSettings[k]=e.target.checked;saveSettings();});
   bind("#setCompact",e=>{ncSettings.compactFolders=e.target.checked;saveSettings();renderTree();});
@@ -6235,7 +6289,17 @@ $("#btnFallbackRetry").addEventListener("click",async()=>{
 /* ---------- barra lateral com largura livre ----------
    Arraste a borda (ou use ← → com ela em foco; Shift anda mais). Duplo clique
    volta aos 264 px. O tamanho fica lembrado neste aparelho. */
-const LS_SIDEBAR_W="nosso-code-sidebar-w",SIDEBAR_W_PADRAO=264,SIDEBAR_W_MIN=180;
+const LS_SIDEBAR_W="nosso-code-sidebar-w",SIDEBAR_W_PADRAO=264,SIDEBAR_W_MIN=180,LS_SIDEBAR_OCULTA="nosso-code-sidebar-oculta";
+function setSidebarVisivel(v,salvar=true){
+  document.body.classList.toggle("hide-sidebar",!v);
+  $("#btnToggleSidebar").setAttribute("aria-pressed",String(!!v));
+  if(salvar)try{localStorage.setItem(LS_SIDEBAR_OCULTA,v?"0":"1");}catch(e){}
+  if(editor)setTimeout(()=>editor.layout(),60);
+}
+function alternarSidebar(){setSidebarVisivel(document.body.classList.contains("hide-sidebar"));}
+$("#btnToggleSidebar").addEventListener("click",alternarSidebar);
+$("#btnSideClose").addEventListener("click",()=>setSidebarVisivel(false));
+try{if(localStorage.getItem(LS_SIDEBAR_OCULTA)==="1")setSidebarVisivel(false,false);}catch(e){}
 function sidebarMax(){return Math.max(SIDEBAR_W_MIN,Math.min(900,Math.round(window.innerWidth*0.7)));}
 function setSidebarWidth(w,salvar=true){
   const n=Math.round(Math.min(sidebarMax(),Math.max(SIDEBAR_W_MIN,Number(w)||SIDEBAR_W_PADRAO)));
@@ -6255,7 +6319,7 @@ function sidebarWidth(){return Math.round($("#sidebar").getBoundingClientRect().
   r.addEventListener("pointerdown",e=>{
     if(e.button!==0)return;
     e.preventDefault();
-    inicioX=e.clientX;inicioW=sidebarWidth();
+    inicioX=e.clientX;inicioW=sidebarWidth();alvo=inicioW;
     r.setPointerCapture(e.pointerId);
     r.classList.add("arrastando");document.body.classList.add("redimensionando");
   });
@@ -6268,6 +6332,7 @@ function sidebarWidth(){return Math.round($("#sidebar").getBoundingClientRect().
     if(!r.classList.contains("arrastando"))return;
     if(r.hasPointerCapture(e.pointerId))r.releasePointerCapture(e.pointerId);
     r.classList.remove("arrastando");document.body.classList.remove("redimensionando");
+    if(alvo<SIDEBAR_W_MIN-60){setSidebarWidth(inicioW);setSidebarVisivel(false);toast("Barra lateral fechada. Ctrl+B ou o botão no topo abre de novo.");return;}
     setSidebarWidth(sidebarWidth());
   };
   r.addEventListener("pointerup",soltar);r.addEventListener("pointercancel",soltar);
@@ -6942,6 +7007,12 @@ function estadoGit(){
   if(mode==="git"&&typeof computeGitChanges==="function")for(const c of computeGitChanges())if(c.status!=="D")m.set(c.path,c.status==="N"?"U":c.status);
   return m;
 }
+function atualizarSelos(nGit,nProb,temErro){
+  const pinta=(sel,n,titulo)=>{const el=$(sel);if(!el)return;el.hidden=!n;el.textContent=n>99?"99+":String(n);el.title=titulo;};
+  pinta("#seloGit",nGit,plural(nGit,"arquivo mudado","arquivos mudados"));
+  pinta("#seloErros",nProb,plural(nProb,"problema","problemas"));
+  const e=$("#seloErros");if(e)e.classList.toggle("erro",!!temErro);
+}
 const GIT_ROTULO={M:"modificado desde o último commit",U:"novo, ainda fora do Git"};
 function decorarArvore(){
   const tree=$("#tree");if(!tree)return;
@@ -6952,6 +7023,7 @@ function decorarArvore(){
     if(p.severity>=8)c.e++;else c.a++;
     prob.set(p.path,c);
   }
+  atualizarSelos(git.size,[...prob.values()].reduce((t,c)=>t+c.e+c.a,0),[...prob.values()].some(c=>c.e));
   const pastaGit=new Map(),pastaProb=new Map();
   for(const [p,s] of git)for(let d=paiDe(p);d;d=paiDe(d))if(pastaGit.get(d)!=="M")pastaGit.set(d,s);
   for(const [p,c] of prob)for(let d=paiDe(p);d;d=paiDe(d)){const x=pastaProb.get(d)||{e:0,a:0};x.e+=c.e;x.a+=c.a;pastaProb.set(d,x);}

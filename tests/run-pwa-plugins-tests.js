@@ -183,7 +183,7 @@ async function interceptServiceWorkerCdn(browser) {
   check('versão visível (version.json)', await page.evaluate(v => document.querySelector('#versionBadge').textContent.includes(v), VERSAO_CURTA));
   check('favicon ligado na página', await ev(() => !!document.querySelector('link[rel="icon"][href="favicon.ico"]')));
   check('manifest ligado na página', await ev(() => !!document.querySelector('link[rel="manifest"]')));
-  check('botão Plugins visível no topo', await ev(() => { const b = document.querySelector('#btnPluginsTop'); return b && b.offsetParent !== null; }));
+  check('botão Plugins visível no trilho', await ev(() => { const b = document.querySelector('#btnPluginsTop'); return b && b.offsetParent !== null; }));
   await page.click('#homeContinue'); await sleep(500);
 
   console.log('\n== service worker + offline ==');

@@ -1,1 +1,1 @@
-{"name":"v0.6.1","notes":"Explorador completo (cores do Git, erros na árvore, filtro, pastas compactas, editores abertos, imagens), editor no nível do VS Code (aba de prévia, fixar/arrastar abas, comparar, prévia de Markdown, .editorconfig, zoom, busca com filtros) e histórico local do arquivo","version":"0.6.1"}
+{"name":"v0.6.2","notes":"Barra de cima fina (centro de comandos), logo e nome no menu lateral, abrir e fechar a barra lateral, trilho no estilo do VS Code com contadores e faixas do editor mais finas no PC","version":"0.6.2"}

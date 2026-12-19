@@ -226,7 +226,7 @@ async function interceptServiceWorkerCdn(browser) {
     ]);
     Object.defineProperty(window, 'showDirectoryPicker', { value: async () => fake, configurable: true });
   });
-  await page.click('#btnFolderTop'); await sleep(1200);
+  await page.click('#btnOpenFolder2'); await sleep(1200);
   check('pasta (mock) abre em modo pasta', await page.evaluate(() => window.__nossoCode.mode) === 'folder');
   check('pasta (mock) ignora node_modules e imagem', await page.evaluate(() =>
     window.__nossoCode.files.length === 2 && window.__nossoCode.files.some(f => f.path === 'src/app.js')));
