@@ -1,6 +1,6 @@
 {
   "name": "nosso-code",
-  "version": "0.5.2",
+  "version": "0.6.1",
   "private": true,
   "description": "Nosso Code — editor de código no navegador. O código é nosso.",
   "scripts": {
@@ -15,7 +15,12 @@
     "test:companion-cs": "node tests/run-companion-xunit.js",
     "test:companion": "node tests/run-companion-tests.js",
     "test:validacao": "node tests/run-validacao-tests.js",
-    "test:v051": "node tests/run-v051-tests.js"
+    "test:v051": "node tests/run-v051-tests.js",
+    "test:v053": "node tests/run-v053-tests.js",
+    "test:v054": "node tests/run-v054-tests.js",
+    "test:v055": "node tests/run-v055-tests.js",
+    "test:v060": "node tests/run-v060-tests.js",
+    "test:v061": "node tests/run-v061-tests.js"
   },
   "devDependencies": {
     "monaco-editor": "0.52.2",

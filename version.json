@@ -1,1 +1,1 @@
-{"name":"v0.5.2","notes":"Explorador no estilo do VS Code, terminal dentro da saída e painéis com altura livre","version":"0.5.2"}
+{"name":"v0.6.1","notes":"Explorador completo (cores do Git, erros na árvore, filtro, pastas compactas, editores abertos, imagens), editor no nível do VS Code (aba de prévia, fixar/arrastar abas, comparar, prévia de Markdown, .editorconfig, zoom, busca com filtros) e histórico local do arquivo","version":"0.6.1"}

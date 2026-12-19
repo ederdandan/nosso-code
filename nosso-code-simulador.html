@@ -100,6 +100,11 @@ select.hbtn{appearance:none}
 .exp-bottom>summary::before{content:"›";position:absolute;left:9px;top:2px;font-size:15px;transition:transform .1s}
 .exp-bottom[open]>summary::before{transform:rotate(90deg)}
 .exp-bottom #safetyBox{padding:4px 10px 10px}
+#timelineBox{padding:2px 8px 8px}
+.tl-lista{list-style:none;margin:0;padding:0}
+.tl-lista li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px}
+.tl-quando{font-weight:600}.tl-motivo{color:var(--muted);flex:1;min-width:120px}
+.tl-acoes{display:flex;gap:4px}.tl-git{margin-top:6px}
 #ctxMenu{position:fixed;z-index:90;display:none;min-width:200px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 #ctxMenu.open{display:block}
 #ctxMenu button{display:flex;width:100%;justify-content:space-between;gap:16px;text-align:left;padding:5px 10px;border-radius:4px;font-size:13px;background:none;color:var(--text)}
@@ -120,6 +125,36 @@ body.redimensionando-v iframe{pointer-events:none}
 .tree-row.dirty .dot{visibility:visible}
 .ext{font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);flex:none;text-transform:uppercase}
 .folder-row{color:var(--muted);font-weight:600}
+.tree-row.apagado{opacity:.5}
+.tree-row .deco{flex:none;font-size:11px;padding-left:6px;opacity:.9}
+.tree-row.git-m .fname,.tree-row.git-m .deco{color:#e2c08d}
+.tree-row.git-u .fname,.tree-row.git-u .deco{color:#73c991}
+.tree-row.tem-aviso .fname,.tree-row.tem-aviso .deco{color:#cca700}
+.tree-row.tem-erro .fname,.tree-row.tem-erro .deco{color:#f14c4c}
+.tree-row .fname mark{background:rgba(234,92,0,.33);color:inherit;border-radius:2px}
+#treeFiltro{display:flex;align-items:center;gap:6px;padding:3px 8px;font-size:12px;border-bottom:1px solid var(--border);background:var(--panel2)}
+#treeFiltro[hidden]{display:none}
+#treeFiltro b{color:var(--accent)}
+#treeFiltroConta{color:var(--muted);flex:1}
+#treeFiltroLimpar{background:none;color:var(--muted);padding:0 4px;font-size:15px}
+#openEditors{max-height:30%;overflow:auto;flex:none}
+#panel-files.abertos-fechado #openEditors{display:none}
+.exp-conta{margin-left:6px;font-weight:400;color:var(--muted)}
+.aberto-item{padding-left:8px;cursor:pointer}
+.aberto-pasta{color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
+.aberto-fechar{background:none;color:var(--muted);padding:0 4px;visibility:hidden}
+.aberto-item:hover .aberto-fechar,.aberto-item:focus-within .aberto-fechar{visibility:visible}
+#imgViewer{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:var(--bg)}
+#imgViewer[hidden]{display:none}
+.img-barra{padding:4px 10px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.img-palco{flex:1;overflow:auto;display:grid;place-items:center;padding:16px;background-color:#fff;background-image:linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%),linear-gradient(45deg,#ccc 25%,transparent 25%,transparent 75%,#ccc 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.img-palco img{max-width:100%;max-height:100%;image-rendering:auto;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.tree-row.apagado:hover{opacity:.78}
+.tree-row.selecionado{background:var(--panel2);box-shadow:inset 2px 0 0 var(--accent)}
+.tree-row.recortado .fname{opacity:.55;font-style:italic}
+.tree-row.alvo-soltar{background:var(--soft);outline:1px dashed var(--accent);outline-offset:-1px}
+#tree.alvo-raiz{box-shadow:inset 0 0 0 1px var(--accent)}
+#ctxMenu{max-height:70vh;overflow:auto}
 .empty-note{padding:14px;color:var(--muted);font-size:13px;line-height:1.5}
 /* busca */
 #replaceInput{margin:0 12px 8px;min-height:44px;border-radius:9px;border:1px solid var(--border);background:var(--input);color:var(--text);padding:8px 11px;font-size:14px;width:calc(100% - 24px)}
@@ -152,6 +187,25 @@ body.redimensionando-v iframe{pointer-events:none}
 #tabs{display:flex;overflow-x:auto;background:var(--panel);border-bottom:1px solid var(--border);scrollbar-width:thin;flex:none}
 .tab{display:flex;align-items:center;gap:7px;padding:4px 4px 4px 13px;font-size:13px;color:var(--muted);border-right:1px solid var(--border);white-space:nowrap;min-height:48px}
 .tab.active{background:var(--bg);color:var(--text);box-shadow:inset 0 2px 0 var(--accent)}
+.tab.previa>span:first-child{font-style:italic}
+.tab.alvo-aba{box-shadow:inset 2px 0 0 var(--accent)}
+.tab.fixada .close{font-size:12px}
+#mdPreview{display:none;flex:1;min-width:0;border-left:2px solid var(--border);flex-direction:column;background:var(--bg)}
+#mdPreview.open{display:flex}
+.md-barra{display:flex;align-items:center;gap:8px;padding:4px 8px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border)}
+.md-corpo{flex:1;overflow:auto;padding:14px 22px;line-height:1.6;font-size:14px;color:var(--text)}
+.md-corpo h1,.md-corpo h2{border-bottom:1px solid var(--border);padding-bottom:4px}
+.md-corpo code{background:var(--panel2);padding:1px 4px;border-radius:4px;font-family:Consolas,monospace;font-size:.92em}
+.md-corpo pre{background:var(--panel2);padding:10px;border-radius:6px;overflow:auto}
+.md-corpo pre code{background:none;padding:0}
+.md-corpo blockquote{border-left:3px solid var(--accent);margin:0;padding:2px 12px;color:var(--muted)}
+.md-corpo table{border-collapse:collapse}.md-corpo th,.md-corpo td{border:1px solid var(--border);padding:4px 8px}
+.md-corpo img{max-width:100%}.md-corpo a{color:var(--accent)}
+.busca-opcoes{display:flex;gap:4px;margin:4px 0}
+.busca-opt{min-width:30px;padding:2px 6px;border-radius:4px;background:var(--panel2);color:var(--muted);border:1px solid var(--border);font:600 12px ui-monospace,Consolas,monospace}
+.busca-opt[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#statusEol{background:none;color:inherit;font:inherit;padding:0 6px}
+#statusLang[role=button]{cursor:pointer}
 .tab .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);visibility:hidden}
 .tab.dirty .dot{visibility:visible}
 .tab .close{width:44px;height:44px;flex:none;border-radius:6px;color:var(--muted);font-size:14px}
@@ -565,23 +619,38 @@ body.simple #simpleBadge{display:inline-block}
       <div class="side-head exp-head"><h2>Explorador</h2><span class="grow"></span>
         <button class="exp-act" id="btnOpenFolder2" title="Abrir pasta do PC" aria-label="Abrir pasta do PC"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4l1.5 1.5h7.5v8h-13z"/></svg></button>
       </div>
+      <div class="exp-sec-head" id="expOpenHead">
+        <button class="exp-sec-toggle" id="expOpenToggle" aria-expanded="false" aria-controls="openEditors"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg><span>Editores abertos</span><span class="exp-conta" id="expOpenConta"></span></button>
+      </div>
+      <div id="openEditors" role="list" aria-label="Editores abertos"></div>
       <div class="exp-sec-head" id="expProjHead">
         <button class="exp-sec-toggle" id="expProjToggle" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg><span id="wsName"></span></button>
         <div class="exp-acts">
           <button class="exp-act" id="btnNewFile" title="Novo arquivo (aceita pasta/arquivo)" aria-label="Novo arquivo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3 M8 7.5v5 M5.5 10h5"/></svg></button>
+          <button class="exp-act" id="btnNewFolder" title="Nova pasta" aria-label="Nova pasta"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4l1.5 1.5h7.5v8h-13z M8 7v4.5 M5.8 9.2h4.4"/></svg></button>
           <button class="exp-act" id="btnRename" title="Renomear (F2)" aria-label="Renomear"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l1-3.5 7.5-7.5 2.5 2.5-7.5 7.5z M9.5 4l2.5 2.5"/></svg></button>
           <button class="exp-act" id="btnDelete" title="Excluir (Delete)" aria-label="Excluir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11 M6 4V2.5h4V4 M4 4l.7 9.5h6.6L12 4 M6.7 6.5v5 M9.3 6.5v5"/></svg></button>
+          <button class="exp-act" id="btnRefreshTree" title="Atualizar o Explorador (reler a pasta)" aria-label="Atualizar o Explorador"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7 M13 2.5v3h-3"/></svg></button>
           <button class="exp-act" id="btnCollapseAll" title="Recolher todas as pastas" aria-label="Recolher todas as pastas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h9v9h-9z M5.5 7h5 M5.5 13.5h9v-9"/></svg></button>
         </div>
       </div>
-      <div id="tree" role="tree" tabindex="0" aria-label="Arquivos do projeto"></div>
+      <div id="treeFiltro" hidden><span>Filtro:</span> <b id="treeFiltroTexto"></b> <span id="treeFiltroConta"></span><button id="treeFiltroLimpar" title="Limpar o filtro (Esc)" aria-label="Limpar o filtro">×</button></div>
+      <div id="tree" role="tree" tabindex="0" aria-label="Arquivos do projeto (digite para filtrar)"></div>
+      <details class="exp-bottom" id="expTimeline"><summary id="expTimelineSum">Linha do tempo</summary><div id="timelineBox"></div></details>
       <details class="exp-bottom" id="expSafety"><summary id="expSafetySum"></summary><div id="safetyBox"></div></details>
     </section>
 
     <section class="side-panel" id="panel-search">
       <div class="side-head"><h2>Buscar nos arquivos</h2></div>
       <input id="searchInput" type="search" placeholder="Texto para procurar…" aria-label="Texto para procurar">
+      <div class="busca-opcoes" role="group" aria-label="Opções da busca">
+        <button id="buscaCaixa" class="busca-opt" aria-pressed="false" title="Diferenciar maiúsculas de minúsculas">Aa</button>
+        <button id="buscaPalavra" class="busca-opt" aria-pressed="false" title="Só a palavra inteira"><u>ab</u></button>
+        <button id="buscaRegex" class="busca-opt" aria-pressed="false" title="Expressão regular (regex), ex.: class \w+">.*</button>
+      </div>
       <input id="replaceInput" type="text" placeholder="Substituir por…" aria-label="Texto de substituição">
+      <input id="buscaIncluir" type="text" placeholder="Arquivos para incluir (ex.: src/**, *.cs)" aria-label="Arquivos para incluir na busca">
+      <input id="buscaExcluir" type="text" placeholder="Arquivos para excluir (ex.: *.min.js, testes/)" aria-label="Arquivos para excluir da busca">
       <div class="search-tools">
         <button id="btnReplaceAll" class="primary">Substituir em todos</button>
         <span id="replaceCount" aria-live="polite"></span>
@@ -679,6 +748,7 @@ body.simple #simpleBadge{display:inline-block}
     <div id="editorSplit" class="open">
     <div id="editorWrap">
       <div id="editor"></div>
+      <div id="imgViewer" hidden><div class="img-barra" id="imgInfo"></div><div class="img-palco"><img id="imgView" alt=""></div></div>
       <div id="editorFallback">
         <div class="box">
           <h2>O editor não carregou 😕</h2>
@@ -692,6 +762,7 @@ body.simple #simpleBadge{display:inline-block}
         <button class="tool-btn" id="btnCloseSplit">Fechar divisão</button></div>
       <div id="splitEditor"></div>
     </div>
+    <div id="mdPreview" aria-label="Prévia do Markdown"><div class="md-barra"><span id="mdPreviewTitulo">Prévia do Markdown</span><span class="spacer"></span><button class="tool-btn" id="mdFechar" title="Fechar a prévia (Ctrl+Shift+V)">Fechar prévia</button></div><div id="mdPreviewCorpo" class="md-corpo"></div></div>
     </div>
     <div id="consolePane">
       <div class="pane-resizer" data-pane="consolePane" role="separator" aria-orientation="horizontal" tabindex="0" title="Arraste para mudar a altura · duplo clique volta ao padrão" aria-label="Altura do console (arraste ou setas ↑ ↓)"></div>
@@ -778,6 +849,7 @@ body.simple #simpleBadge{display:inline-block}
   <span id="statusMode">📱 Projeto neste aparelho</span>
   <span id="statusFile"></span>
   <span id="statusLang"></span>
+  <button id="statusEol" title="Fim de linha: toque para trocar" hidden>LF</button>
   <span id="statusPos"></span>
   <button id="statusProblems" title="Problemas do código">⚠ 0</button>
   <button id="statusCompanion" title="Companion: o programinha que roda o .NET da sua máquina"></button>
@@ -833,7 +905,7 @@ body.simple #simpleBadge{display:inline-block}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.5.2";
+const APP_VERSION="0.6.1";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -1051,6 +1123,18 @@ let folderDirHandle=null;
 const fileHandles=new Map(); // path -> FileSystemFileHandle (modo pasta)
 const dirty=new Set();
 const collapsed=new Set();
+const pastas=new Set();      // pastas conhecidas mesmo sem arquivo (vazias também)
+let extrasPasta=[];          // modo pasta: o que aparece apagado (binário, grande, bin/obj…)
+const arquivosIgnorados=new Set(); // modo pasta: arquivos que o .gitignore ignora (abrem, mas apagados)
+const selecao=new Set();     // itens selecionados na árvore (Ctrl+clique, Shift+clique)
+let ancoraSelecao=null;      // ponto de partida do Shift+clique
+let areaTransf=null;
+let filtroArvore="";         // texto digitado com a árvore em foco (filtra os nomes)
+let imagemAtiva=null;
+let abaPrevia=null;          // aba de prévia (itálico): o próximo clique no Explorador troca por outra
+const abasFixadas=new Set(); // abas fixadas (📌), sempre à esquerda        // imagem aberta no visualizador (aba própria)
+const IMG_EXTS=new Set(["png","jpg","jpeg","gif","svg","ico","webp","bmp","avif"]);
+function ehImagem(p){return IMG_EXTS.has(extOf(p));}         // {modo:"copiar"|"recortar",itens:[caminhos]} do Ctrl+C/Ctrl+X na árvore
 let editor=null, monacoReady=false;
 const models=new Map();      // path -> monaco model
 let saveTimer=null;
@@ -1229,6 +1313,8 @@ function b64ToBytes(b64){
 /* ---------- salvar sempre ---------- */
 function markDirty(path){
   markEdited();
+  if(path===abaPrevia)abaPrevia=null; // editou: a aba deixa de ser prévia
+  if(typeof agendarPreviaMd==="function")agendarPreviaMd();
   const fresh=!dirty.has(path);
   dirty.add(path);
   if(fresh){renderTabs();renderTreeDots();}
@@ -1244,8 +1330,15 @@ function persist(){
   persistChain=run;
   return run;
 }
+/* outra tarefa (reler a pasta) na mesma fila das gravações: nunca lê no meio de uma gravação */
+function enfileirarGravacao(fn){
+  const run=persistChain.catch(()=>false).then(fn);
+  persistChain=run.then(()=>true,()=>false);
+  return run;
+}
 function workspaceSnapshot(){
   const snap={files,openTabs,activePath,savedAt:Date.now()};
+  if(pastas.size&&mode!=="folder")snap.pastas=[...pastas];
   if(mode==="git")snap.mode="git";
   if(mode==="folder"){snap.mode="folder";snap.folderName=folderName;}
   return snap;
@@ -1254,15 +1347,17 @@ async function persistNow(){
   clearTimeout(saveTimer);
   const t=nowTime();let ok=true;
   if(mode==="folder"){
-    const failed=[],conflicts=[];
+    const failed=[],conflicts=[],salvos=[];
     for(const p of [...dirty]){
-      const h=fileHandles.get(p),f=fileByPath(p);
-      if(!h||!f){dirty.delete(p);continue;}
+      let h=fileHandles.get(p);const f=fileByPath(p);
+      if(!f){dirty.delete(p);continue;}
+      if(!h){try{h=await criarArquivoNoDisco(p);fileHandles.set(p,h);}catch(e){failed.push(p);continue;}}
       const r=await writeFolderFile(p,f,h);
-      if(r==="ok")dirty.delete(p);
+      if(r==="ok"){dirty.delete(p);salvos.push(p);}
       else if(r==="conflict")conflicts.push(p);
       else failed.push(p);
     }
+    if(salvos.length&&typeof registrarHistorico==="function")registrarHistorico(salvos);
     if(failed.length||conflicts.length){
       ok=false;
       $("#saveStatus").textContent="⚠ NÃO salvou na pasta: "+failed.concat(conflicts).join(", ");
@@ -1273,6 +1368,7 @@ async function persistNow(){
     ok=await storeSet(LS_WS,workspaceSnapshot());
     if(ok){
       pending.forEach(p=>dirty.delete(p));
+      if(pending.length&&typeof registrarHistorico==="function")registrarHistorico(pending);
       const n=mode==="git"?computeGitChanges().length:0;
       $("#saveStatus").textContent=(mode==="git"?"Salvo neste aparelho ✓ ":"Salvo ✓ ")+t+(n?" · "+alteracoes(n)+" para enviar":"");
     }else{
@@ -1329,7 +1425,7 @@ async function askFolderConflict(p){
     const dec=decodeBytes(new Uint8Array(await disk.arrayBuffer()));
     const trash=trashItems();
     trash.unshift({path:p,content:f.content,deletedAt:new Date().toLocaleString("pt-BR")+" (versão trocada pela do disco)"});
-    await storeSet(LS_TRASH,trash.slice(0,20));
+    await storeSet(LS_TRASH,trash.slice(0,LIXEIRA_MAX));
     f.content=dec.content;delete f.encoding;delete f.bom;Object.assign(f,dec);
     folderMeta.set(p,disk.lastModified);dirty.delete(p);
     setModelContent(p,f.content);
@@ -1351,86 +1447,163 @@ function iconeArquivo(p){
   if(nome===".gitignore")return ICONES_ARQ.gitignore;
   return ICONES_ARQ[extOf(p)]||["≡","#9aa4b2"];
 }
+/* o que aparece apagado na árvore e por quê (nada some sem avisar) */
+const TEXTO_APAGADO={
+  binario:{curto:"não é texto: fica só no disco",longo:"não é um arquivo de texto (imagem, fonte, programa compilado…). Ele continua intacto no disco; o Nosso Code edita só texto. Para usar numa página, chame pelo caminho (ex.: <code>&lt;img src=\"…\"&gt;</code>)."},
+  grande:{curto:"maior que 512 KB: fica só no disco",longo:"tem mais de 512 KB. Para o editor não travar, ele fica fora; continua intacto no disco. Se precisar mexer, abra num editor do computador."},
+  ilegivel:{curto:"não consegui ler",longo:"não pôde ser lido. Talvez outro programa esteja com ele aberto ou falte permissão. Toque em ↻ Atualizar para tentar de novo."},
+  pulada:{curto:"pasta gerada: não é lida",longo:"é uma pasta de arquivos gerados ou baixados (como <b>bin</b>, <b>obj</b> e <b>node_modules</b>). Quem cuida dela são o dotnet, o npm e companhia; o Nosso Code não lê o que está dentro, para continuar leve. Ela continua intacta no disco."},
+  ignorada:{curto:"ignorada pelo .gitignore",longo:"está na lista do arquivo <b>.gitignore</b> do projeto (o Git não guarda o que está nela). O Nosso Code também não lê o que está dentro; ela continua intacta no disco."}
+};
+function explicarApagado(x){
+  if(!x)return;
+  const t=TEXTO_APAGADO[x.tipo]||TEXTO_APAGADO.binario;
+  showModal({title:(x.pasta?"Pasta ":"Arquivo ")+x.path.split("/").pop(),body:"<b>"+esc(x.path)+"</b> "+t.longo,okText:"Entendi",noCancel:true});
+}
+function todasAsPastas(){
+  const s=new Set(pastas);
+  for(const f of files){const partes=f.path.split("/");for(let i=1;i<partes.length;i++)s.add(partes.slice(0,i).join("/"));}
+  return s;
+}
+function pastaExiste(p){return pastas.has(p)||files.some(f=>f.path.startsWith(p+"/"))||extrasPasta.some(x=>x.path===p||x.path.startsWith(p+"/"));}
 let treeRevelado=null;
 function renderTree(){
   const tree=$("#tree");tree.innerHTML="";
   const nomeProj=mode==="folder"?folderName:mode==="git"&&gitState.repo?gitState.repo.name:"Meu projeto";
-  const detalhe=mode==="folder"?("Pasta do PC: "+folderName+" · "+files.length+" arquivos de texto · salvar grava direto nela")
+  const detalhe=mode==="folder"?("Pasta do PC: "+folderName+" · "+files.length+" arquivos de texto · salvar grava direto nela · atualiza sozinho quando algo muda por fora (↻ relê na hora)")
     :mode==="git"&&gitState.repo?(gitState.repo.full_name+" · branch "+gitState.branch+" · "+files.length+" arquivos")
     :"Guardado neste aparelho · "+files.length+" arquivos";
   $("#wsName").textContent=nomeProj;
   $("#expProjToggle").title=detalhe;
-  if(!files.length){tree.innerHTML='<p class="empty-note">Nenhum arquivo ainda. Toque em <b>Novo arquivo</b> (ícone acima) ou comece de um modelo.</p>';updateFileTools();return;}
+  const filtro=filtroArvore?normalizarBusca(filtroArvore):"";
+  const casa=p=>!filtro||normalizarBusca(p.split("/").pop()).includes(filtro);
+  const realce=nome=>{
+    if(!filtro)return esc(nome);
+    const i=normalizarBusca(nome).indexOf(filtro);
+    return i<0?esc(nome):esc(nome.slice(0,i))+"<mark>"+esc(nome.slice(i,i+filtro.length))+"</mark>"+esc(nome.slice(i+filtro.length));
+  };
+  const compactar=!(typeof ncSettings!=="undefined"&&ncSettings.compactFolders===false);
+  if(!files.length&&!pastas.size&&!extrasPasta.length){tree.innerHTML='<p class="empty-note">Nenhum arquivo ainda. Toque em <b>Novo arquivo</b> (ícone acima) ou comece de um modelo.</p>';updateFileTools();return;}
   /* o arquivo aberto sempre aparece: abre as pastas dele (como o "revelar" do VS Code) */
   if(activePath&&activePath!==treeRevelado){
     treeRevelado=activePath;
     const partes=activePath.split("/");
     for(let i=1;i<partes.length;i++)collapsed.delete(partes.slice(0,i).join("/"));
   }
-  const root={dirs:{},files:[]};
-  for(const f of files){
-    const parts=f.path.split("/");let node=root;
-    for(let i=0;i<parts.length-1;i++){node.dirs[parts[i]]=node.dirs[parts[i]]||{dirs:{},files:[]};node=node.dirs[parts[i]];}
-    node.files.push(f);
+  const root={dirs:{},files:[],extras:[]};
+  const garantir=caminho=>{let node=root;for(const parte of caminho.split("/")){node.dirs[parte]=node.dirs[parte]||{dirs:{},files:[],extras:[]};node=node.dirs[parte];}return node;};
+  for(const f of files){if(!casa(f.path))continue;const i=f.path.lastIndexOf("/");(i<0?root:garantir(f.path.slice(0,i))).files.push(f);}
+  for(const p of pastas)if(casa(p))garantir(p);
+  for(const x of extrasPasta){
+    if(!casa(x.path))continue;
+    if(x.pasta){garantir(x.path).apagada=x;continue;}
+    const i=x.path.lastIndexOf("/");(i<0?root:garantir(x.path.slice(0,i))).extras.push(x);
   }
   const cmp=(a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base",numeric:true});
   const guias=d=>"<span class='guia'></span>".repeat(d);
   const chev='<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg>';
+  /* arrastar só com mouse/caneta: no celular, segurar o dedo abre o menu "Mover para…" */
+  const arrastavel=!window.matchMedia||window.matchMedia("(pointer:fine)").matches;
   function renderNode(node,prefix,depth){
     for(const name of Object.keys(node.dirs).sort(cmp)){
-      const dirPath=prefix?prefix+"/"+name:name;
-      const aberta=!collapsed.has(dirPath);
+      let dirPath=prefix?prefix+"/"+name:name;
+      const apagada=node.dirs[name].apagada;
+      if(apagada){
+        const b=document.createElement("button");b.className="tree-row folder-row apagado";
+        b.dataset.extra=dirPath;b.setAttribute("role","treeitem");b.setAttribute("aria-expanded","false");b.tabIndex=-1;b.draggable=arrastavel;
+        b.innerHTML=guias(depth)+chev+"<span class='fname'>"+esc(name)+"</span>";
+        b.title=dirPath+" · "+TEXTO_APAGADO[apagada.tipo].curto;
+        b.addEventListener("click",e=>cliqueNaArvore(e,dirPath,()=>explicarApagado(apagada)));
+        tree.appendChild(b);continue;
+      }
+      /* pastas compactas: src/app/models numa linha só quando cada uma só tem a próxima */
+      let filho=node.dirs[name],rotulo=name;
+      if(compactar)for(;;){
+        const ks=Object.keys(filho.dirs);
+        if(filho.files.length||filho.extras.length||ks.length!==1||filho.dirs[ks[0]].apagada)break;
+        rotulo+="/"+ks[0];dirPath+="/"+ks[0];filho=filho.dirs[ks[0]];
+      }
+      const aberta=!!filtro||!collapsed.has(dirPath);
       const b=document.createElement("button");b.className="tree-row folder-row"+(aberta?" aberta":"");
-      b.dataset.dir=dirPath;b.setAttribute("role","treeitem");b.setAttribute("aria-expanded",aberta);b.tabIndex=-1;
-      b.innerHTML=guias(depth)+chev+"<span class='fname'>"+esc(name)+"</span>";
+      b.dataset.dir=dirPath;b.setAttribute("role","treeitem");b.setAttribute("aria-expanded",aberta);b.tabIndex=-1;b.draggable=arrastavel;
+      b.innerHTML=guias(depth)+chev+"<span class='fname'>"+realce(rotulo)+"</span>";
       b.title=dirPath;
-      b.addEventListener("click",()=>{aberta?collapsed.add(dirPath):collapsed.delete(dirPath);renderTree();});
+      b.addEventListener("click",e=>cliqueNaArvore(e,dirPath,()=>{aberta?collapsed.add(dirPath):collapsed.delete(dirPath);renderTree();}));
       tree.appendChild(b);
-      if(aberta)renderNode(node.dirs[name],dirPath,depth+1);
+      if(aberta)renderNode(filho,dirPath,depth+1);
     }
-    for(const f of node.files.slice().sort((a,b)=>cmp(a.path.split("/").pop(),b.path.split("/").pop()))){
+    const itens=node.files.map(f=>({nome:f.path.split("/").pop(),f})).concat(node.extras.map(x=>({nome:x.path.split("/").pop(),x})));
+    for(const it of itens.sort((a,b)=>cmp(a.nome,b.nome))){
+      if(it.x){
+        const x=it.x,[txt,cor]=iconeArquivo(x.path);
+        const img=ehImagem(x.path)&&(x.tipo==="binario"||x.tipo==="grande");
+        const b=document.createElement("button");b.className="tree-row"+(img?(x.path===imagemAtiva?" active":""):" apagado");
+        b.dataset.extra=x.path;b.setAttribute("role","treeitem");b.tabIndex=-1;b.draggable=arrastavel;
+        b.innerHTML=guias(depth)+"<span class='sem-chev'></span><span class='ext' style='--fi:"+cor+"'>"+esc(txt)+"</span><span class='fname'>"+realce(it.nome)+"</span>";
+        b.title=x.path+" · "+(img?"imagem: toque para ver":TEXTO_APAGADO[x.tipo].curto);
+        b.addEventListener("click",e=>cliqueNaArvore(e,x.path,()=>img?abrirImagem(x.path):explicarApagado(x)));
+        tree.appendChild(b);continue;
+      }
+      const f=it.f;
       const b=document.createElement("button");
-      b.className="tree-row"+(f.path===activePath?" active":"")+(dirty.has(f.path)?" dirty":"");
-      b.dataset.path=f.path;b.setAttribute("role","treeitem");b.tabIndex=-1;
+      b.className="tree-row"+(f.path===activePath?" active":"")+(dirty.has(f.path)?" dirty":"")+(arquivosIgnorados.has(f.path)?" apagado":"");
+      b.dataset.path=f.path;b.setAttribute("role","treeitem");b.tabIndex=-1;b.draggable=arrastavel;
       const plugIco=typeof pluginIconFor==="function"?pluginIconFor(f.path):null;
       const [txt,cor]=iconeArquivo(f.path);
-      b.innerHTML=guias(depth)+"<span class='sem-chev'></span>"+(plugIco?"<img class='tree-ico' alt='' src=\""+plugIco+"\">":"<span class='ext' style='--fi:"+cor+"'>"+esc(txt)+"</span>")+"<span class='fname'>"+esc(f.path.split("/").pop())+"</span><span class='dot'></span>";
-      b.title=f.path+(dirty.has(f.path)?" · ainda salvando":"");
-      b.addEventListener("click",()=>{openFile(f.path);setMobileView("editor");});
+      b.innerHTML=guias(depth)+"<span class='sem-chev'></span>"+(plugIco?"<img class='tree-ico' alt='' src=\""+plugIco+"\">":"<span class='ext' style='--fi:"+cor+"'>"+esc(txt)+"</span>")+"<span class='fname'>"+realce(f.path.split("/").pop())+"</span><span class='dot'></span>";
+      b.title=f.path+(dirty.has(f.path)?" · ainda salvando":"")+(arquivosIgnorados.has(f.path)?" · ignorado pelo .gitignore (abre normalmente)":"");
+      b.addEventListener("click",e=>cliqueNaArvore(e,f.path,()=>{abrirPrevia(f.path);setMobileView("editor");}));
+      b.addEventListener("dblclick",()=>fixarPrevia(f.path));
       tree.appendChild(b);
     }
   }
   renderNode(root,"",0);
+  if(filtro&&!tree.children.length)tree.innerHTML='<p class="empty-note">Nenhum nome com “'+esc(filtroArvore)+'”. Esc limpa o filtro.</p>';
+  marcarSelecao();
   updateFileTools();
+  if(typeof decorarArvore==="function"){decorarArvore();agendarStatusGit();}
 }
-function renderTreeDots(){$$("#tree .tree-row[data-path]").forEach(r=>r.classList.toggle("dirty",dirty.has(r.dataset.path)));}
+function renderTreeDots(){
+  $$("#tree .tree-row[data-path]").forEach(r=>r.classList.toggle("dirty",dirty.has(r.dataset.path)));
+  if(typeof agendarDecoracao==="function"){agendarDecoracao();agendarStatusGit();}
+}
 function renderTabs(){
   const tabs=$("#tabs");tabs.innerHTML="";
   for(const p of openTabs){
     const d=document.createElement("div");
-    d.className="tab"+(p===activePath?" active":"")+(dirty.has(p)?" dirty":"");
-    d.setAttribute("role","tab");
+    const fixa=abasFixadas.has(p);
+    d.className="tab"+(p===(imagemAtiva||activePath)?" active":"")+(dirty.has(p)?" dirty":"")+(p===abaPrevia?" previa":"")+(fixa?" fixada":"");
+    d.setAttribute("role","tab");d.dataset.path=p;d.draggable=true;
+    d.title=p+(p===abaPrevia?" · aba de prévia (dois cliques fixam)":"")+(fixa?" · fixada":"");
     d.innerHTML="<span>"+esc(p.split("/").pop())+"</span><span class='dot'></span>";
-    const close=document.createElement("button");close.className="close";close.textContent="×";close.title="Fechar aba";
-    close.addEventListener("click",e=>{e.stopPropagation();closeTab(p);});
+    const close=document.createElement("button");close.className="close";close.textContent=fixa?"📌":"×";close.title=fixa?"Desafixar":"Fechar aba";
+    close.addEventListener("click",e=>{e.stopPropagation();if(abasFixadas.has(p))alternarFixada(p);else closeTab(p);});
     d.appendChild(close);
     d.addEventListener("click",()=>openFile(p));
+    d.addEventListener("dblclick",()=>fixarPrevia(p));
+    d.addEventListener("auxclick",e=>{if(e.button===1){e.preventDefault();closeTab(p);}});
+    d.addEventListener("contextmenu",e=>{e.preventDefault();menuDaAba(p,e.clientX,e.clientY);});
     tabs.appendChild(d);
   }
-  $("#statusFile").textContent=activePath||"";
+  if(typeof renderEditoresAbertos==="function")renderEditoresAbertos();
+  $("#statusFile").textContent=imagemAtiva||activePath||"";
+  if(typeof renderStatusEol==="function")renderStatusEol();
   $("#statusLang").textContent=activePath?langLabel(activePath)+" · "+encodingLabel(fileByPath(activePath)):"";
   $("#statusMode").textContent=mode==="folder"?("📁 Pasta: "+folderName)
     :mode==="git"&&gitState.repo?("🌿 Git: "+gitState.repo.full_name+" @ "+gitState.branch)
     :"📱 Projeto neste aparelho";
 }
 function updateFileTools(){
-  const folder=mode==="folder";
-  $("#btnRename").disabled=folder||!activePath;
-  $("#btnDelete").disabled=folder||!activePath;
-  $("#btnRename").title=folder?"Na pasta real, renomear fica para o gerenciador de arquivos (segurança)":"Renomear arquivo aberto";
-  $("#btnDelete").title=folder?"O Nosso Code nunca apaga arquivos da sua pasta":"Excluir arquivo aberto";
+  const tem=!!activePath||selecao.size>0;
+  $("#btnRename").disabled=!tem;
+  $("#btnDelete").disabled=!tem;
+  $("#btnRename").title="Renomear o item selecionado (F2)";
+  $("#btnDelete").title=mode==="folder"?"Excluir o selecionado (Delete) · apaga na pasta do PC, com Desfazer":"Excluir o selecionado (Delete)";
 }
 function closeTab(p){
+  if(p===abaPrevia)abaPrevia=null;
+  abasFixadas.delete(p);
+  if(p===imagemAtiva&&typeof fecharVisualizador==="function")fecharVisualizador();
   openTabs=openTabs.filter(x=>x!==p);
   if(activePath===p){
     activePath=openTabs[openTabs.length-1]||null;
@@ -1456,8 +1629,11 @@ function ensureModel(f){
   return m;
 }
 function openFile(path,line){
-  const f=fileByPath(path);if(!f)return;
+  const f=fileByPath(path);
+  if(!f){if(ehImagem(path)&&typeof abrirImagem==="function")abrirImagem(path);return;}
+  if(imagemAtiva&&typeof fecharVisualizador==="function")fecharVisualizador();
   activePath=path;
+  selecao.clear();selecao.add(path);ancoraSelecao=path;
   if(!openTabs.includes(path))openTabs.push(path);
   renderTabs();renderTree();saveWorkspaceMeta();
   if(monacoReady&&editor){
@@ -1468,6 +1644,8 @@ function openFile(path,line){
     editor.focus();
   }
   if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();
+  if(typeof renderTimeline==="function"&&$("#expTimeline").open){timelineArquivo=null;renderTimeline();}
+  if(typeof aplicarEditorconfig==="function"&&monacoReady){aplicarEditorconfig(path,models.get(path));atualizarPreviaMd();renderStatusEol();}
   if(typeof renderOutline==="function"&&$("#panel-outline").classList.contains("active"))renderOutline();
   if(typeof refreshMinimap==="function")refreshMinimap();
 }
@@ -1487,6 +1665,9 @@ function setWorkspace(newFiles,newMode){
   // desanexa os editores antes de descartar modelos (evita erro "Canceled" do Monaco)
   detachModel(null);
   folderMeta.clear();conflictOverride.clear();
+  if(typeof desligarVigia==="function")desligarVigia();
+  if(typeof fecharVisualizador==="function")fecharVisualizador();
+  pastas.clear();extrasPasta=[];arquivosIgnorados.clear();
   for(const m of models.values()){try{m.dispose();}catch(e){}}
   models.clear();dirty.clear();
   files=newFiles;mode=newMode||"device";
@@ -1507,6 +1688,7 @@ function setWorkspace(newFiles,newMode){
 
 /* ---------- rede de segurança: backup do projeto + lixeira (auditoria UX) ---------- */
 function projectBackups(){return lsGet(LS_BACKUP)||[];}
+const LIXEIRA_MAX=60; // itens na lixeira do projeto (excluir uma pasta manda vários de uma vez)
 function trashItems(){return lsGet(LS_TRASH)||[];}
 /* Cópia de segurança antes de trocar de projeto. Devolve a entrada gravada ou
    null — e quem chama NUNCA diz "guardado" sem ter guardado de fato. */
@@ -1641,42 +1823,32 @@ async function newFile(pasta){
   renderTree();openFile(p);markDirty(p);
   toast("Arquivo criado: "+p);
 }
-async function renameFile(){
-  if(!activePath||mode==="folder")return;
-  const old=activePath;
-  const name=await showModal({title:"Renomear arquivo",body:"Novo nome para <b>"+esc(old)+"</b>:",input:old,okText:"Renomear"});
-  if(name===null)return;
-  const p=String(name).trim();if(p===old)return;
-  const err=validPath(p);if(err){toast(err);return;}
-  const f=fileByPath(old);f.path=p;
-  openTabs=openTabs.map(x=>x===old?p:x);
-  disposeModel(old);
-  activePath=p;renderTree();openFile(p);markDirty(p);
-  toast("Renomeado para "+p);
+async function newFolder(base){
+  const name=await showModal({title:"Nova pasta",body:"Nome da pasta, ex.: <b>src</b> ou <b>src/Models</b>."+(mode==="folder"?" Ela é criada de verdade na pasta do PC.":""),input:(typeof base==="string"&&base?base+"/":"")+"nova-pasta",okText:"Criar"});
+  if(name===null)return false;
+  const p=String(name).trim().replace(/\/+$/,"");
+  const err=validPath(p);if(err){toast(err);return false;}
+  if(pastaExiste(p)){toast("Já existe uma pasta com esse nome.");return false;}
+  if(mode==="folder"){
+    try{let dir=folderDirHandle;for(const parte of p.split("/"))dir=await dir.getDirectoryHandle(parte,{create:true});}
+    catch(e){toast("Não consegui criar a pasta no disco.");return false;}
+  }
+  const partes=p.split("/");
+  for(let i=1;i<=partes.length;i++){const d=partes.slice(0,i).join("/");pastas.add(d);collapsed.delete(d);}
+  if(mode!=="folder")saveWorkspaceMeta();
+  renderTree();
+  toast("Pasta criada: "+p);
+  return true;
 }
-function deleteFile(){
-  if(!activePath||mode==="folder")return;
-  const p=activePath;const f=fileByPath(p);const idx=files.indexOf(f);
-  files=files.filter(x=>x!==f);
-  openTabs=openTabs.filter(x=>x!==p);
-  disposeModel(p);
-  activePath=openTabs[openTabs.length-1]||(files[0]&&files[0].path)||null;
-  const trash=trashItems();
-  trash.unshift({path:p,content:f.content,deletedAt:new Date().toLocaleString("pt-BR")});
-  lsSet(LS_TRASH,trash.slice(0,20));
-  renderTree();renderTabs();renderSafetyBox();
-  if(activePath)openFile(activePath);saveWorkspaceMeta();
-  if(mode==="git")refreshGitAfterFileOp();
-  toast("Excluído: "+p+" (foi para a lixeira do projeto)","Desfazer",()=>{
-    files.splice(Math.min(idx,files.length),0,f);
-    lsSet(LS_TRASH,trashItems().filter(t=>!(t.path===p&&t.content===f.content)));
-    renderTree();openFile(p);saveWorkspaceMeta();renderSafetyBox();
-    if(mode==="git")refreshGitAfterFileOp();
-  });
-}
+/* renomear/excluir (botões, F2, Delete): o item selecionado na árvore, ou o arquivo aberto.
+   Funciona também na pasta do PC e com pastas (Fase 9). */
+function renameFile(){const alvo=alvosDaAcao();return alvo.length?renomearItem(alvo[0]):Promise.resolve(false);}
+function deleteFile(){return excluirItens(alvosDaAcao());}
 $("#btnNewFile").addEventListener("click",()=>newFile());
 $("#btnRename").addEventListener("click",renameFile);
 $("#btnDelete").addEventListener("click",deleteFile);
+$("#btnNewFolder").addEventListener("click",()=>newFolder());
+$("#btnRefreshTree").addEventListener("click",()=>atualizarExplorador());
 
 /* ---------- modelos ---------- */
 function myTemplates(){return lsGet(LS_TPL)||[];}
@@ -1745,11 +1917,15 @@ function runSearch(){
   const q=$("#searchInput").value.trim();
   const box=$("#searchResults");box.innerHTML="";
   if(!q){box.innerHTML='<p class="empty-note">Digite algo para procurar em todos os arquivos.</p>';return;}
+  const re=criarBuscador(q);
+  if(re.erro){box.innerHTML='<p class="empty-note">Expressão regular com erro: '+esc(re.erro)+'</p>';updateReplaceCount();return;}
   let count=0;
   for(const f of files){
+    if(!arquivoNaBusca(f.path))continue;
     const lines=f.content.split("\n");
     lines.forEach((ln,i)=>{
-      if(ln.toLowerCase().includes(q.toLowerCase())&&count<200){
+      re.lastIndex=0;
+      if(count<200&&re.test(ln)){
         count++;
         const b=document.createElement("button");b.className="search-hit";
         b.innerHTML="<b>"+esc(f.path)+":"+ (i+1) +"</b><span>"+esc(ln.trim().slice(0,120))+"</span>";
@@ -1765,10 +1941,11 @@ $("#searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch();
 $("#searchInput").addEventListener("input",()=>{updateReplaceCount();if($("#searchInput").value.trim().length>=2)runSearch();});
 function countOccurrences(q){
   if(!q)return {total:0,files:0};
-  const needle=q.toLowerCase();let total=0,fileCount=0;
+  const re=criarBuscador(q);if(!re||re.erro)return {total:0,files:0};
+  let total=0,fileCount=0;
   for(const f of files){
-    const hay=f.content.toLowerCase();let i=0,c=0;
-    while((i=hay.indexOf(needle,i))>=0){c++;i+=needle.length;}
+    if(!arquivoNaBusca(f.path))continue;
+    re.lastIndex=0;const c=(f.content.match(re)||[]).filter(x=>x!=="").length;
     if(c){total+=c;fileCount++;}
   }
   return {total,files:fileCount};
@@ -1793,12 +1970,15 @@ async function replaceAllInFiles(){
   if(!ok)return;
   await backupProject("Antes de substituir “"+q+"” ("+nowTime()+")");
   lastReplaceBackup=JSON.parse(JSON.stringify(files));
-  const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");
+  const re=criarBuscador(q);
   let changed=0;
   for(const f of files){
+    if(!arquivoNaBusca(f.path))continue;
+    re.lastIndex=0;
     if(re.test(f.content)){
       re.lastIndex=0;
-      f.content=f.content.replace(re,()=>replacement); // função: "$&", "$$" etc. entram literais
+      /* com regex, $1 funciona como no VS Code; sem regex, "$&", "$$" etc. entram literais */
+      f.content=buscaOpc.regex?f.content.replace(re,replacement):f.content.replace(re,()=>replacement);
       changed++;
       const m=models.get(f.path);if(m&&m.getValue()!==f.content)m.setValue(f.content);
       markDirty(f.path);
@@ -1980,29 +2160,84 @@ $("#railConsole").addEventListener("click",()=>{$("#consolePane").classList.togg
 /* ---------- pasta local real ---------- */
 const TEXT_EXTS=new Set(["html","htm","css","scss","js","mjs","ts","tsx","jsx","json","cs","py","md","txt","xml","sql","sh","yml","yaml","gitignore","env","csproj","sln","slnx","props","targets","http","rest","razor","cshtml","php","java","go","rs","dart","c","cpp","h","vue"]);
 const SKIP_DIRS=new Set(["node_modules",".git","dist","build",".next","vendor","bin","obj","TestResults",".vs","__pycache__",".idea",".cache",".venv","venv","coverage"]);
-const FOLDER_MAX_FILES=400,FOLDER_MAX_BYTES=512*1024;
-/* lê a pasta; devolve também o que ficou de fora, para avisar a pessoa */
+const FOLDER_MAX_BYTES=512*1024;
+/* limite de arquivos lidos da pasta (Ajustes; padrão 400) */
+function limiteArquivosPasta(){const n=typeof ncSettings!=="undefined"?Number(ncSettings.folderMaxFiles):0;return n>=100?n:400;}
+/* .gitignore da raiz: o que ele ignora aparece apagado (pastas nem são lidas) */
+function criarFiltroGitignore(texto){
+  const regras=[];
+  for(let l of String(texto||"").split(/\r?\n/)){
+    l=l.replace(/\s+$/,"");
+    if(!l||l.startsWith("#"))continue;
+    let neg=false;if(l.startsWith("!")){neg=true;l=l.slice(1);}
+    if(l.startsWith("\\"))l=l.slice(1);
+    let soPasta=false;if(l.endsWith("/")){soPasta=true;l=l.slice(0,-1);}
+    if(!l)continue;
+    const ancorada=l.includes("/");
+    if(l.startsWith("/"))l=l.slice(1);
+    let re="";
+    for(let i=0;i<l.length;i++){
+      const c=l[i];
+      if(c==="*"){
+        if(l[i+1]==="*"){i++;if(l[i+1]==="/"){i++;re+="(?:.*/)?";}else re+=".*";}
+        else re+="[^/]*";
+      }else if(c==="?")re+="[^/]";
+      else if(c==="["){const j=l.indexOf("]",i+1);if(j>i){re+="["+l.slice(i+1,j).replace(/^!/,"^").replace(/\\/g,"\\\\")+"]";i=j;}else re+="\\[";}
+      else re+=c.replace(/[.+^${}()|\\]/g,"\\$&");
+    }
+    try{regras.push({neg,soPasta,re:new RegExp((ancorada?"^":"(?:^|/)")+re+"$")});}catch(e){}
+  }
+  if(!regras.length)return null;
+  return (caminho,ehPasta)=>{let r=false;for(const g of regras){if(g.soPasta&&!ehPasta)continue;if(g.re.test(caminho))r=!g.neg;}return r;};
+}
+async function lerGitignore(dir){
+  try{const h=await dir.getFileHandle(".gitignore");return criarFiltroGitignore(await (await h.getFile()).text());}catch(e){return null;}
+}
+/* lê a pasta; devolve também o que ficou de fora, para avisar a pessoa e
+   desenhar apagado na árvore (nada some sem avisar). skipped.reuso = releitura:
+   arquivo com a mesma data no disco não é lido de novo. */
 async function walkFolder(dir,prefix,out,depth,skipped){
+  skipped.dirs=skipped.dirs||[];skipped.extras=skipped.extras||[];skipped.ignorados=skipped.ignorados||[];
+  if(depth===0&&!("ignorar" in skipped))skipped.ignorar=await lerGitignore(dir);
   if(depth>8)return;
   for await(const entry of dir.values()){
     const path=prefix?prefix+"/"+entry.name:entry.name;
+    const ign=!!(skipped.ignorar&&skipped.ignorar(path,entry.kind==="directory"));
     if(entry.kind==="directory"){
-      /* pastas de sistema/gerado ficam fora; .github, .vscode etc. entram */
-      if(SKIP_DIRS.has(entry.name))continue;
+      if(entry.name===".git")continue; // como no VS Code: a pasta interna do Git não aparece
+      /* pastas de sistema/gerado e as do .gitignore aparecem apagadas, sem ler o que tem dentro */
+      if(SKIP_DIRS.has(entry.name)||ign){skipped.extras.push({path,tipo:SKIP_DIRS.has(entry.name)?"pulada":"ignorada",pasta:true});continue;}
+      skipped.dirs.push(path);
       await walkFolder(entry,path,out,depth+1,skipped);
     }else if(entry.kind==="file"){
       const ext=extOf(entry.name);
-      if(ext&&!TEXT_EXTS.has(ext))continue;
-      if(out.length>=FOLDER_MAX_FILES){skipped.limit++;continue;}
+      if(ext&&!TEXT_EXTS.has(ext)){skipped.extras.push({path,tipo:"binario"});continue;}
+      if(out.length>=limiteArquivosPasta()){skipped.limit++;continue;}
       try{
         const file=await entry.getFile();
-        if(file.size>FOLDER_MAX_BYTES){skipped.big.push(path);continue;}
+        if(file.size>FOLDER_MAX_BYTES){skipped.big.push(path);skipped.extras.push({path,tipo:"grande"});continue;}
+        const conhecido=skipped.reuso&&folderMeta.get(path)===file.lastModified?fileByPath(path):null;
+        if(conhecido){
+          if(ign)skipped.ignorados.push(path);
+          out.push({path,handle:entry,lastModified:file.lastModified,content:conhecido.content,bom:conhecido.bom,encoding:conhecido.encoding,inalterado:true});
+          continue;
+        }
         const bytes=new Uint8Array(await file.arrayBuffer());
-        if(bytes.includes(0))continue; // binário
+        if(bytes.includes(0)){skipped.extras.push({path,tipo:"binario"});continue;}
+        if(ign)skipped.ignorados.push(path);
         out.push(Object.assign({path,handle:entry,lastModified:file.lastModified},decodeBytes(bytes)));
-      }catch(e){skipped.unreadable.push(path);}
+      }catch(e){skipped.unreadable.push(path);skipped.extras.push({path,tipo:"ilegivel"});}
     }
   }
+}
+/* guarda o que a leitura achou além dos arquivos de texto */
+function guardarEstruturaPasta(skipped){
+  pastas.clear();for(const d of skipped.dirs||[])pastas.add(d);
+  extrasPasta=(skipped.extras||[]).slice();
+  arquivosIgnorados.clear();for(const p of skipped.ignorados||[])arquivosIgnorados.add(p);
+}
+function assinaturaEstrutura(){
+  return [...pastas].sort().join("|")+"#"+extrasPasta.map(x=>x.tipo+":"+x.path).sort().join("|")+"#"+[...arquivosIgnorados].sort().join("|");
 }
 async function openFolder(){
   if(!folderSupported()){
@@ -2021,7 +2256,6 @@ async function loadFolder(dir,restoreTabs){
   const found=[],skipped={limit:0,big:[],unreadable:[]};
   try{await walkFolder(dir,"",found,0,skipped);}
   catch(e){toast("Não consegui ler essa pasta.");return false;}
-  if(!found.length){toast("Nenhum arquivo de texto encontrado nessa pasta.");return false;}
   if(mode!=="folder"){
     const safe=await backupBeforeReplacing("Antes de abrir a pasta "+dir.name+" ("+nowTime()+")");
     if(!safe.ok)return false;
@@ -2030,6 +2264,7 @@ async function loadFolder(dir,restoreTabs){
   for(const f of found)fileHandles.set(f.path,f.handle);
   setWorkspace(found.map(f=>{const o={path:f.path,content:f.content};if(f.bom)o.bom=true;if(f.encoding)o.encoding=f.encoding;return o;}),"folder");
   for(const f of found)folderMeta.set(f.path,f.lastModified);
+  guardarEstruturaPasta(skipped);renderTree();ligarVigia();
   if(restoreTabs&&restoreTabs.openTabs){
     const tabs=restoreTabs.openTabs.filter(p=>fileByPath(p));
     if(tabs.length){openTabs=tabs;openFile(restoreTabs.activePath&&fileByPath(restoreTabs.activePath)?restoreTabs.activePath:tabs[0]);}
@@ -2039,7 +2274,7 @@ async function loadFolder(dir,restoreTabs){
   $("#saveStatus").textContent="Pasta aberta ✓ "+nowTime();
   showPanel("files");setMobileView("editor");
   const left=[];
-  if(skipped.limit)left.push(plural(skipped.limit,"arquivo passou","arquivos passaram")+" do limite de "+FOLDER_MAX_FILES);
+  if(skipped.limit)left.push(plural(skipped.limit,"arquivo passou","arquivos passaram")+" do limite de "+limiteArquivosPasta()+" (dá para subir nos Ajustes)");
   if(skipped.big.length)left.push(plural(skipped.big.length,"arquivo maior","arquivos maiores")+" que 512 KB");
   if(skipped.unreadable.length)left.push(plural(skipped.unreadable.length,"arquivo ilegível","arquivos ilegíveis"));
   if(left.length){
@@ -2049,6 +2284,67 @@ async function loadFolder(dir,restoreTabs){
         +"Dica: abra uma subpasta do projeto para trabalhar em tudo dela.",okText:"Entendi",cancelText:"Fechar"});
   }else toast("Pasta aberta: "+dir.name+" ("+found.length+" arquivos). Salvar grava direto nela.");
   return true;
+}
+/* ---------- Fase 8: Explorador sempre em dia ----------
+   O que muda na pasta por fora (terminal, Explorador do Windows, Visual
+   Studio, git) aparece sozinho: vigia do navegador (FileSystemObserver, no
+   Chrome/Edge novos) ou, sem ela, uma conferência leve a cada 4 s com a
+   janela visível (só nome e data; o conteúdo só de quem mudou). Também relê
+   ao voltar para a janela e no ↻ Atualizar. */
+const VIGIA_INTERVALO=4000,VIGIA_FOCO_MIN=2000;
+const vigia={obs:null,timer:0,intervalo:0,ultima:0,fila:Promise.resolve(),pendentes:0};
+function vigiaModo(){return mode!=="folder"||!folderDirHandle?"desligada":vigia.obs?"vigia":vigia.intervalo?"conferencia":"desligada";}
+function relerPasta(motivo){
+  if(mode!=="folder"||!folderDirHandle)return Promise.resolve(null);
+  const auto=motivo!=="botao";
+  if(auto&&vigia.pendentes)return Promise.resolve(null);
+  vigia.ultima=Date.now();vigia.pendentes++;
+  const dir=folderDirHandle;
+  const run=vigia.fila.catch(()=>{}).then(()=>enfileirarGravacao(()=>mode==="folder"&&folderDirHandle===dir?recarregarDoDisco(null,{auto}):null));
+  vigia.fila=run.catch(()=>{}).then(()=>{vigia.pendentes--;});
+  return run;
+}
+function agendarReleitura(motivo,espera){clearTimeout(vigia.timer);vigia.timer=setTimeout(()=>relerPasta(motivo),espera==null?350:espera);}
+async function ligarVigia(){
+  desligarVigia();
+  if(mode!=="folder"||!folderDirHandle)return;
+  const dir=folderDirHandle;
+  if(typeof FileSystemObserver==="function"){
+    try{
+      const o=new FileSystemObserver(()=>agendarReleitura("vigia"));
+      await o.observe(dir,{recursive:true});
+      if(folderDirHandle!==dir||mode!=="folder"){o.disconnect();return;}
+      vigia.obs=o;
+    }catch(e){vigia.obs=null;}
+  }
+  if(!vigia.obs&&folderDirHandle===dir&&mode==="folder")vigia.intervalo=setInterval(()=>{
+    if(!document.hidden&&Date.now()-vigia.ultima>=VIGIA_INTERVALO)relerPasta("conferencia");
+  },1000);
+}
+function desligarVigia(){
+  clearTimeout(vigia.timer);clearInterval(vigia.intervalo);vigia.intervalo=0;
+  if(vigia.obs){try{vigia.obs.disconnect();}catch(e){}vigia.obs=null;}
+}
+function voltouParaJanela(){
+  if(mode!=="folder"||!folderDirHandle||Date.now()-vigia.ultima<VIGIA_FOCO_MIN)return;
+  agendarReleitura("foco",60);
+}
+window.addEventListener("focus",voltouParaJanela);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)voltouParaJanela();});
+async function atualizarExplorador(){
+  if(mode!=="folder"){
+    renderTree();
+    toast(mode==="git"?"O projeto do GitHub fica guardado neste aparelho e o Explorador já mostra tudo. Para trazer o que mudou no GitHub, use o painel Git.":"O Explorador já mostra tudo o que está guardado neste aparelho.");
+    return null;
+  }
+  const r=await relerPasta("botao");
+  if(!r){toast("Não consegui reler a pasta "+folderName+". Ela ainda existe? Se mudou de lugar, abra de novo.");return null;}
+  const partes=[];
+  if(r.novos.length)partes.push(plural(r.novos.length,"novo","novos"));
+  if(r.mudados.length)partes.push(plural(r.mudados.length,"mudou","mudaram"));
+  if(r.removidos.length)partes.push(plural(r.removidos.length,"sumiu","sumiram"));
+  toast(partes.length?"Explorador atualizado: "+partes.join(", ")+".":"Explorador em dia ✓");
+  return r;
 }
 /* depois de recarregar a página: reabrir a mesma pasta com um toque */
 async function reopenLastFolder(){
@@ -2721,12 +3017,16 @@ function openGitDiff(path){
   const cur=fileByPath(path);
   const original=base?base.content:"";
   const modified=cur?cur.content:"";
-  $("#diffTitle").textContent="Diferenças · "+path+(base&&!cur?" (excluído)":!base&&cur?" (novo)":"");
+  mostrarDiff("Diferenças · "+path+(base&&!cur?" (excluído)":!base&&cur?" (novo)":""),original,modified,path);
+}
+/* diff do Monaco lado a lado (Git, comparar dois arquivos, histórico local) */
+function mostrarDiff(titulo,original,modified,path){
+  $("#diffTitle").textContent=titulo;
   $("#diffBackdrop").classList.add("open");
   const fb=$("#diffFallback");
   if(monacoReady){
     fb.style.display="none";$("#diffEditor").style.display="block";
-    for(const m of diffModels){try{m.dispose();}catch(e){}}
+    const velhos=diffModels; // só descarta depois de trocar (senão o Monaco reclama)
     diffModels=[
       monaco.editor.createModel(original,langOf(path)),
       monaco.editor.createModel(modified,langOf(path))
@@ -2739,6 +3039,7 @@ function openGitDiff(path){
     }
     diffEditor.updateOptions({renderSideBySide:window.innerWidth>760});
     diffEditor.setModel({original:diffModels[0],modified:diffModels[1]});
+    for(const m of velhos){try{m.dispose();}catch(e){}}
     setTimeout(()=>diffEditor.layout(),60);
   }else{
     $("#diffEditor").style.display="none";fb.style.display="block";
@@ -2917,7 +3218,7 @@ function currentThemeId(){return document.documentElement.getAttribute("data-plu
 const LS_PLUGINS="nosso-code-plugins-v1", LS_SETTINGS="nosso-code-settings-v1", LS_KEYBINDS="nosso-code-keybinds-v1";
 
 /* ---------- configurações do editor ---------- */
-const DEFAULT_SETTINGS={fontSize:14,fontFamily:"Consolas, 'Courier New', monospace",tabSize:2,wordWrap:"off",minimap:true,lineNumbers:"on",saveOnBlur:true,crt:true,uiScale:"m",simpleMode:false};
+const DEFAULT_SETTINGS={fontSize:14,fontFamily:"Consolas, 'Courier New', monospace",tabSize:2,wordWrap:"off",minimap:true,lineNumbers:"on",saveOnBlur:true,crt:true,uiScale:"m",simpleMode:false,folderMaxFiles:400,compactFolders:true,previewTabs:true,stickyScroll:true,bracketColors:true,indentGuides:true,showWhitespace:false,trimTrailing:false,finalNewline:false,zoom:0};
 function loadSettings(){return Object.assign({},DEFAULT_SETTINGS,lsGet(LS_SETTINGS)||{});}
 let ncSettings=loadSettings();
 function saveSettings(){lsSet(LS_SETTINGS,ncSettings);applyEditorSettings();}
@@ -2940,7 +3241,13 @@ function applyEditorSettings(){
   const sh=$("#simpleHint");if(sh)sh.textContent=ncSettings.simpleMode?"Ligado: Git, Plugins e Problemas escondidos. Toque para mostrar tudo.":"Esconde Git, Plugins e Problemas para quem está começando";
   const hs=$("#homeSimple");if(hs)hs.textContent=ncSettings.simpleMode?"🌱 Modo simples ligado — mostrar tudo":"🌱 Modo simples: esconder o avançado";
   const opts={fontSize:ncSettings.fontSize,fontFamily:ncSettings.fontFamily,tabSize:ncSettings.tabSize,
-    wordWrap:ncSettings.wordWrap,minimap:{enabled:minimapShouldShow(),size:"proportional",showSlider:"mouseover"},lineNumbers:ncSettings.lineNumbers};
+    wordWrap:ncSettings.wordWrap,minimap:{enabled:minimapShouldShow(),size:"proportional",showSlider:"mouseover"},lineNumbers:ncSettings.lineNumbers,
+    stickyScroll:{enabled:ncSettings.stickyScroll!==false},bracketPairColorization:{enabled:ncSettings.bracketColors!==false},
+    guides:{indentation:ncSettings.indentGuides!==false,bracketPairs:false},renderWhitespace:ncSettings.showWhitespace?"all":"selection"};
+  /* zoom (Ctrl + / Ctrl − / Ctrl 0): letras do app e do editor */
+  const fz=typeof fatorZoom==="function"?fatorZoom():1;
+  opts.fontSize=Math.round(ncSettings.fontSize*fz);
+  document.body.style.setProperty("--ui-scale",String(({p:.92,m:1,g:1.18}[ncSettings.uiScale]||1)*fz));
   if(editor)editor.updateOptions(opts);
   if(splitEditor)splitEditor.updateOptions(opts);
   document.body.classList.toggle("crt-on",!!ncSettings.crt&&document.documentElement.getAttribute("data-theme")==="dos-tela-verde");
@@ -3384,6 +3691,7 @@ function toggleSplit(){
 }
 /* Ctrl+S: só diz "Salvo" depois de salvar de fato */
 async function saveNow(){
+  if(typeof aplicarAoSalvar==="function")try{aplicarAoSalvar(activePath);}catch(e){}
   const ok=await persist();
   if(ok)toast((mode==="folder"?"Salvo na pasta ✓ ":"Salvo ✓ ")+nowTime());
 }
@@ -3416,6 +3724,17 @@ const COMMANDS=[
  {id:"settings",title:"Configurações e atalhos",cat:"Painéis",vs:"ctrl+,",nc:"ctrl+,",run:()=>{hideHome();renderSettings();showPanel("settings");setMobileView("settings");}},
  {id:"save",title:"Salvar",cat:"Arquivo",vs:"ctrl+s",nc:"ctrl+s",run:saveNow},
  {id:"newFile",title:"Novo arquivo",cat:"Arquivo",vs:"ctrl+alt+n",nc:"alt+n",run:newFile},
+ {id:"newFolder",title:"Nova pasta",cat:"Arquivo",vs:"",nc:"",run:()=>newFolder()},
+ {id:"mdPreview",title:"Prévia do Markdown ao lado",cat:"Painéis",vs:"ctrl+shift+v",nc:"ctrl+shift+v",run:()=>alternarPreviaMd()},
+ {id:"mdPreviewSide",title:"Prévia do Markdown ao lado (acorde)",cat:"Painéis",vs:"ctrl+k v",nc:"ctrl+k v",run:()=>alternarPreviaMd()},
+ {id:"zoomIn",title:"Aumentar o zoom",cat:"Nosso Code",vs:"ctrl+=",nc:"ctrl+=",run:()=>mudarZoom(1)},
+ {id:"zoomOut",title:"Diminuir o zoom",cat:"Nosso Code",vs:"ctrl+-",nc:"ctrl+-",run:()=>mudarZoom(-1)},
+ {id:"zoomReset",title:"Zoom normal",cat:"Nosso Code",vs:"ctrl+0",nc:"ctrl+0",run:()=>mudarZoom(0)},
+ {id:"timeline",title:"Linha do tempo do arquivo (histórico local)",cat:"Arquivo",vs:"",nc:"",run:()=>verHistorico()},
+ {id:"pinTab",title:"Fixar/desafixar a aba",cat:"Arquivo",vs:"",nc:"",run:()=>{const p=imagemAtiva||activePath;if(p)alternarFixada(p);}},
+ {id:"compareSelect",title:"Selecionar este arquivo para comparar",cat:"Arquivo",vs:"",nc:"",run:()=>{if(activePath)selecionarParaComparar(activePath);}},
+ {id:"compareWith",title:"Comparar este arquivo com o selecionado",cat:"Arquivo",vs:"",nc:"",run:()=>{if(activePath)compararCom(activePath);}},
+ {id:"refreshExplorer",title:"Atualizar o Explorador (reler a pasta)",cat:"Arquivo",vs:"",nc:"",run:()=>atualizarExplorador()},
  {id:"openFolder",title:"Abrir pasta do PC",cat:"Arquivo",vs:"ctrl+k ctrl+o",nc:"alt+shift+a",run:openFolder},
  {id:"closeTab",title:"Fechar aba",cat:"Arquivo",vs:"ctrl+w",nc:"alt+w",run:()=>{if(activePath)closeTab(activePath);},reserved:"O Chrome usa Ctrl+W para fechar a aba do navegador; no app instalado ele pode funcionar. Alternativa nossa: Alt+W."},
  {id:"nextTab",title:"Próxima aba",cat:"Arquivo",vs:"ctrl+tab",nc:"alt+tab",run:()=>{if(openTabs.length<2)return;const i=openTabs.indexOf(activePath);openFile(openTabs[(i+1)%openTabs.length]);},reserved:"Ctrl+Tab troca de aba no Chrome; alternativa nossa: Alt+Tab aqui dentro pode trocar de janela — use a paleta ou clique na aba."},
@@ -3525,6 +3844,9 @@ document.addEventListener("keydown",e=>{
   if(chordStart){chordPending=combo;clearTimeout(chordTimer);chordTimer=setTimeout(()=>chordPending=null,1200);e.preventDefault();return;}
   const cmd=COMMANDS.find(c=>comboFor(c)===combo);
   if(!cmd)return;
+  /* foco na árvore do Explorador: F2, Delete, Ctrl+C/X/V e setas são dela (como no VS Code) */
+  if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#tree")
+    &&["f2","delete","ctrl+c","ctrl+x","ctrl+v","enter","arrowup","arrowdown","arrowleft","arrowright"].includes(combo))return;
   const inEditor=document.activeElement&&document.activeElement.closest&&document.activeElement.closest(".monaco-editor");
   const inInput=/INPUT|TEXTAREA|SELECT/.test(document.activeElement&&document.activeElement.tagName||"")&&!inEditor;
   if(cmd.native&&inEditor){e.preventDefault();e.stopPropagation();cmd.run();return;}
@@ -3675,6 +3997,16 @@ function renderSettings(){
     +'<option value="relative"'+(s.lineNumbers==="relative"?" selected":"")+'>Relativos</option></select></div>'
     +'<div class="set-row"><label for="setUiScale">Letras da interface</label><select id="setUiScale">'
     +'<option value="p"'+(s.uiScale==="p"?" selected":"")+'>Pequenas</option><option value="m"'+(s.uiScale==="m"?" selected":"")+'>Médias</option><option value="g"'+(s.uiScale==="g"?" selected":"")+'>Grandes</option></select></div>'
+    +'<div class="set-row"><label for="setFolderMax">Pasta do PC: ler até</label><select id="setFolderMax">'
+    +[400,1000,2000,5000].map(n=>'<option value="'+n+'"'+(Number(s.folderMaxFiles)===n?" selected":"")+'>'+n+' arquivos</option>').join("")+'</select></div>'
+    +'<label class="switch-row"><input type="checkbox" id="setPreviewTabs"'+(s.previewTabs!==false?" checked":"")+'> Aba de prévia (um clique abre em itálico; dois cliques fixam)</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setSticky"'+(s.stickyScroll!==false?" checked":"")+'> Rolagem fixa (o cabeçalho da classe/método fica no topo)</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setBrackets"'+(s.bracketColors!==false?" checked":"")+'> Cores nos pares de chaves e parênteses</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setGuides"'+(s.indentGuides!==false?" checked":"")+'> Guias de indentação</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setWhitespace"'+(s.showWhitespace?" checked":"")+'> Mostrar espaços e tabulações</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setTrim"'+(s.trimTrailing?" checked":"")+'> Ao salvar (Ctrl+S): tirar espaços no fim da linha</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setFinalNl"'+(s.finalNewline?" checked":"")+'> Ao salvar (Ctrl+S): garantir linha vazia no fim do arquivo</label>'
+    +'<label class="switch-row"><input type="checkbox" id="setCompact"'+(s.compactFolders!==false?" checked":"")+'> Pastas compactas no Explorador (src/app/models numa linha)</label>'
     +'<label class="switch-row"><input type="checkbox" id="setSimple"'+(s.simpleMode?" checked":"")+'> 🌱 Modo simples (esconde Git, Plugins e Problemas)</label>'
     +'<label class="switch-row"><input type="checkbox" id="setMinimap"'+(s.minimap?" checked":"")+'> Minimapa (mapa do código; só em telas largas)</label>'
     +'<label class="switch-row"><input type="checkbox" id="setSaveBlur"'+(s.saveOnBlur?" checked":"")+'> Salvar ao sair do editor</label>'
@@ -3715,6 +4047,10 @@ function renderSettings(){
   bind("#setUiScale",e=>{ncSettings.uiScale=e.target.value;saveSettings();toast("Letras da interface: "+({p:"pequenas",m:"médias",g:"grandes"})[ncSettings.uiScale]);});
   bind("#setSimple",e=>setSimpleMode(e.target.checked,true));
   bind("#setSaveBlur",e=>{ncSettings.saveOnBlur=e.target.checked;saveSettings();});
+  for(const [id,k] of [["#setPreviewTabs","previewTabs"],["#setSticky","stickyScroll"],["#setBrackets","bracketColors"],["#setGuides","indentGuides"],["#setWhitespace","showWhitespace"],["#setTrim","trimTrailing"],["#setFinalNl","finalNewline"]])
+    bind(id,e=>{ncSettings[k]=e.target.checked;saveSettings();});
+  bind("#setCompact",e=>{ncSettings.compactFolders=e.target.checked;saveSettings();renderTree();});
+  bind("#setFolderMax",e=>{ncSettings.folderMaxFiles=Number(e.target.value)||400;saveSettings();toast("Pasta do PC: até "+ncSettings.folderMaxFiles+" arquivos. Vale a partir da próxima leitura (↻ Atualizar no Explorador).");});
   bind("#setCrt",e=>{ncSettings.crt=e.target.checked;saveSettings();});
   bind("#kbProfile",e=>setKeybindProfile(e.target.value,true));
   $("#setInstall").addEventListener("click",installApp);
@@ -4963,12 +5299,14 @@ async function compRaizAtual(){
 }
 
 /* ---------- reler o disco depois de dotnet new/sln/add ---------- */
-async function recarregarDoDisco(raiz){
-  let lista=[],todos=null,completo=true;
+async function recarregarDoDisco(raiz,opcoes){
+  const auto=!!(opcoes&&opcoes.auto);
+  let lista=[],todos=null,completo=true,estruturaMudou=false;
   if(mode==="folder"&&folderDirHandle){
-    const found=[],skipped={limit:0,big:[],unreadable:[]};
+    const found=[],skipped={limit:0,big:[],unreadable:[],reuso:true};
     try{await walkFolder(folderDirHandle,"",found,0,skipped);}
-    catch(e){toast("Não consegui reler a pasta.");return null;}
+    catch(e){if(!auto)toast("Não consegui reler a pasta.");return null;}
+    const antes=assinaturaEstrutura();guardarEstruturaPasta(skipped);estruturaMudou=antes!==assinaturaEstrutura();
     for(const f of found)fileHandles.set(f.path,f.handle);
     lista=found.map(f=>({path:f.path,content:f.content,bom:f.bom,encoding:f.encoding,lastModified:f.lastModified}));
     completo=!skipped.limit;
@@ -4986,9 +5324,9 @@ async function recarregarDoDisco(raiz){
       todos=new Set(j.todos||[]);completo=!j.cortado;
     }catch(e){toast("Não consegui falar com o Companion.");return null;}
   }
-  return aplicarDoDisco(lista,todos,completo);
+  return aplicarDoDisco(lista,todos,completo,!auto||estruturaMudou);
 }
-function aplicarDoDisco(lista,todos,completo){
+function aplicarDoDisco(lista,todos,completo,desenhar=true){
   const novos=[],mudados=[],removidos=[];
   for(const d of lista){
     if(!d.path||d.path.startsWith("/")||/[\\\u0000-\u001f]/.test(d.path)||d.path.split("/").some(x=>!x||x===".."))continue;
@@ -4996,8 +5334,12 @@ function aplicarDoDisco(lista,todos,completo){
     if(!f){
       const o={path:d.path,content:d.content};if(d.bom)o.bom=true;if(d.encoding)o.encoding=d.encoding;
       files.push(o);novos.push(d.path);
-    }else if(f.content!==d.content){f.content=d.content;setModelContent(d.path,d.content);mudados.push(d.path);}
-    if(mode==="folder"&&d.lastModified)folderMeta.set(d.path,d.lastModified);
+    }else if(f.content!==d.content){
+      /* com alteração não salva aqui, não troca: se o disco mudou mesmo, pergunta (conflito) */
+      if(dirty.has(d.path)){if(mode==="folder"&&d.lastModified&&folderMeta.get(d.path)!==d.lastModified)askFolderConflict(d.path);continue;}
+      f.content=d.content;setModelContent(d.path,d.content);mudados.push(d.path);
+    }
+    if(mode==="folder"&&d.lastModified&&!dirty.has(d.path))folderMeta.set(d.path,d.lastModified);
   }
   if(completo&&todos){
     for(const f of files.slice()){
@@ -5014,6 +5356,7 @@ function aplicarDoDisco(lista,todos,completo){
     else saveWorkspaceMeta();
     if(mode==="git"&&typeof refreshGitAfterFileOp==="function")refreshGitAfterFileOp();
   }
+  if(!mudou&&!desenhar)return {novos,mudados,removidos};
   renderTree();renderTabs();renderCompStatus();
   if(typeof renderTestes==="function"&&$("#panel-tests").classList.contains("active"))renderTestes();
   return {novos,mudados,removidos};
@@ -5862,7 +6205,7 @@ function initMonaco(){
         if(w)goToDefinition(w.word);
       }
     });
-    monaco.editor.onDidChangeMarkers(()=>{if(typeof renderProblems==="function")renderProblems();});
+    monaco.editor.onDidChangeMarkers(()=>{if(typeof renderProblems==="function")renderProblems();if(typeof agendarDecoracao==="function")agendarDecoracao();});
     editor.addCommand(monaco.KeyMod.CtrlCmd|monaco.KeyCode.KeyS,saveNow);
     editor.addCommand(monaco.KeyCode.F12,()=>goToDefinition());
     editor.addCommand(monaco.KeyMod.Shift|monaco.KeyCode.F12,()=>findReferences());
@@ -5941,7 +6284,7 @@ function sidebarWidth(){return Math.round($("#sidebar").getBoundingClientRect().
 
 /* ---------- Explorador (estilo VS Code) ---------- */
 $("#btnCollapseAll").addEventListener("click",()=>{
-  for(const f of files){const partes=f.path.split("/");for(let i=1;i<partes.length;i++)collapsed.add(partes.slice(0,i).join("/"));}
+  for(const p of todasAsPastas())collapsed.add(p);
   treeRevelado=activePath;renderTree();
 });
 $("#expProjToggle").addEventListener("click",()=>{
@@ -5960,32 +6303,536 @@ function abrirCtxMenu(x,y,itens){
   const primeiro=m.querySelector("button:not(:disabled)");if(primeiro)primeiro.focus();
 }
 function copiarTexto(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado: "+t),()=>toast("Não consegui copiar."));}
-$("#tree").addEventListener("contextmenu",e=>{
-  const row=e.target.closest(".tree-row");
-  e.preventDefault();
-  const pasta=mode==="folder";
-  if(row&&row.dataset.path){
-    const p=row.dataset.path;
-    openFile(p);
-    const dir=p.includes("/")?p.slice(0,p.lastIndexOf("/")):"";
-    abrirCtxMenu(e.clientX,e.clientY,[
-      {rotulo:"Novo arquivo aqui…",acao:()=>newFile(dir)},"-",
-      {rotulo:"Renomear…",tecla:"F2",desligado:pasta,acao:renameFile},
-      {rotulo:"Excluir",tecla:"Delete",desligado:pasta,acao:deleteFile},"-",
-      {rotulo:"Copiar caminho relativo",acao:()=>copiarTexto(p)},
-      {rotulo:"Copiar nome",acao:()=>copiarTexto(p.split("/").pop())}]);
-  }else if(row&&row.dataset.dir){
-    const d=row.dataset.dir;
-    abrirCtxMenu(e.clientX,e.clientY,[
-      {rotulo:"Novo arquivo nesta pasta…",acao:()=>newFile(d)},"-",
-      {rotulo:collapsed.has(d)?"Expandir":"Recolher",acao:()=>{collapsed.has(d)?collapsed.delete(d):collapsed.add(d);renderTree();}},
-      {rotulo:"Copiar caminho relativo",acao:()=>copiarTexto(d)}]);
+/* ---------- Fase 9: mexer em arquivos (também na pasta do PC), arrastar e soltar ----------
+   Renomear, mover, excluir, copiar/colar e duplicar arquivos e pastas, em
+   todos os modos. Na pasta do PC mexe no disco de verdade: move com
+   handle.move() quando o navegador deixa; senão copia e apaga o original.
+   Excluir guarda antes os arquivos de texto na lixeira do projeto e uma cópia
+   de tudo (até 50 MB) na memória para o Desfazer. */
+function paiDe(p){const i=p.lastIndexOf("/");return i<0?"":p.slice(0,i);}
+function nomeDe(p){return p.slice(p.lastIndexOf("/")+1);}
+function dentroDe(p,base){return p===base||p.startsWith(base+"/");}
+function chaveDaLinha(r){return r?(r.dataset.path||r.dataset.dir||r.dataset.extra||null):null;}
+function tipoDe(p){if(fileByPath(p))return "arquivo";const x=extrasPasta.find(i=>i.path===p);return x&&!x.pasta?"arquivo":"pasta";}
+function existeMem(p){return !!fileByPath(p)||pastaExiste(p);}
+/* o item da ação: se faz parte da seleção, vale a seleção toda (sem repetir o que está dentro de outro) */
+function alvosDaAcao(p){
+  const lista=p&&!selecao.has(p)?[p]:(selecao.size?[...selecao]:(activePath?[activePath]:[]));
+  const vivos=lista.filter(a=>existeMem(a));
+  return vivos.filter(a=>!vivos.some(b=>b!==a&&dentroDe(a,b)));
+}
+/* pasta onde colar/soltar: a própria pasta, ou a pasta do arquivo */
+function pastaDoAlvo(p){
+  if(p===undefined){const s=[...selecao];p=s[s.length-1]||activePath||"";}
+  if(!p)return "";
+  return tipoDe(p)==="arquivo"?paiDe(p):p;
+}
+function cliqueNaArvore(e,p,acao){
+  if(Date.now()-toqueLongo<800)return; // o dedo segurou: o menu já abriu
+  if(e.ctrlKey||e.metaKey){selecao.has(p)?selecao.delete(p):selecao.add(p);ancoraSelecao=p;marcarSelecao();updateFileTools();return;}
+  if(e.shiftKey&&ancoraSelecao){
+    const linhas=$$("#tree .tree-row").map(chaveDaLinha);
+    const a=linhas.indexOf(ancoraSelecao),b=linhas.indexOf(p);
+    if(a>=0&&b>=0){selecao.clear();for(let i=Math.min(a,b);i<=Math.max(a,b);i++)selecao.add(linhas[i]);marcarSelecao();updateFileTools();return;}
+  }
+  selecao.clear();selecao.add(p);ancoraSelecao=p;
+  acao();marcarSelecao();
+}
+function marcarSelecao(){
+  const recorte=areaTransf&&areaTransf.modo==="recortar"?areaTransf.itens:[];
+  $$("#tree .tree-row").forEach(r=>{
+    const p=chaveDaLinha(r);
+    r.classList.toggle("selecionado",selecao.has(p)&&(selecao.size>1||!r.classList.contains("active")));
+    r.classList.toggle("recortado",recorte.includes(p));
+    r.setAttribute("aria-selected",String(selecao.has(p)));
+  });
+}
+
+/* --- disco (modo pasta) --- */
+async function dirNoDisco(caminho,criar){let d=folderDirHandle;if(caminho)for(const p of caminho.split("/"))d=await d.getDirectoryHandle(p,criar?{create:true}:{});return d;}
+async function handleNoDisco(caminho){
+  const d=await dirNoDisco(paiDe(caminho)),n=nomeDe(caminho);
+  try{return await d.getFileHandle(n);}catch(e){if(e&&e.name==="TypeMismatchError")return await d.getDirectoryHandle(n);throw e;}
+}
+async function existeNoDisco(caminho){try{await handleNoDisco(caminho);return true;}catch(e){return false;}}
+async function criarArquivoNoDisco(caminho){const d=await dirNoDisco(paiDe(caminho),true);return d.getFileHandle(nomeDe(caminho),{create:true});}
+async function copiarHandle(origem,destinoDir,nome){
+  if(origem.kind==="file"){
+    const arq=await origem.getFile();const h=await destinoDir.getFileHandle(nome,{create:true});
+    const w=await h.createWritable();await w.write(arq);await w.close();return h;
+  }
+  const d=await destinoDir.getDirectoryHandle(nome,{create:true});
+  for await(const x of origem.values())await copiarHandle(x,d,x.name);
+  return d;
+}
+async function moverNoDisco(de,para){
+  /* só maiúscula/minúscula: no Windows é o mesmo arquivo, então passa por um nome provisório */
+  if(de!==para&&de.toLowerCase()===para.toLowerCase()){
+    const tmp=para+".nc-renomeando-"+Date.now();
+    await moverNoDisco(de,tmp);return moverNoDisco(tmp,para);
+  }
+  const h=await handleNoDisco(de);
+  const destino=await dirNoDisco(paiDe(para),true);
+  if(typeof h.move==="function"){
+    try{if(paiDe(de)===paiDe(para))await h.move(nomeDe(para));else await h.move(destino,nomeDe(para));return;}
+    catch(e){if(!await existeNoDisco(de)||await existeNoDisco(para))throw e;} // sem suporte (ex.: pasta): copia e apaga
+  }
+  await copiarHandle(h,destino,nomeDe(para));
+  await (await dirNoDisco(paiDe(de))).removeEntry(nomeDe(de),{recursive:true});
+}
+async function apagarNoDisco(caminho){await (await dirNoDisco(paiDe(caminho))).removeEntry(nomeDe(caminho),{recursive:true});}
+async function capturarNoDisco(caminho,saida,limite){
+  const andar=async(x,p)=>{
+    if(x.kind==="file"){
+      const a=await x.getFile();limite.total+=a.size;
+      if(limite.total>limite.max){limite.estourou=true;return;}
+      saida.push({path:p,bytes:new Uint8Array(await a.arrayBuffer())});
+    }else{saida.push({path:p,pasta:true});for await(const y of x.values())await andar(y,p+"/"+y.name);}
+  };
+  await andar(await handleNoDisco(caminho),caminho);
+}
+
+/* --- memória (todos os modos) --- */
+function renomearNaMemoria(de,para){
+  const troca=p=>dentroDe(p,de)?para+p.slice(de.length):p;
+  for(const f of files.filter(f=>dentroDe(f.path,de))){
+    const a=f.path,b=troca(a);
+    disposeModel(a);f.path=b;
+    if(dirty.delete(a))dirty.add(b);
+    if(fileHandles.has(a)){fileHandles.set(b,fileHandles.get(a));fileHandles.delete(a);}
+    if(folderMeta.has(a)){folderMeta.set(b,folderMeta.get(a));folderMeta.delete(a);}
+    if(arquivosIgnorados.delete(a))arquivosIgnorados.add(b);
+  }
+  for(const s of [pastas,collapsed,selecao])for(const p of [...s])if(dentroDe(p,de)){s.delete(p);s.add(troca(p));}
+  extrasPasta=extrasPasta.map(x=>dentroDe(x.path,de)?Object.assign({},x,{path:troca(x.path)}):x);
+  openTabs=openTabs.map(troca);
+  if(activePath)activePath=troca(activePath);
+  /* fora da pasta do PC, a pasta de origem continua (como no VS Code), mesmo vazia */
+  if(mode!=="folder")for(const base of [paiDe(de),paiDe(para)])for(let p=base;p;p=paiDe(p))pastas.add(p);
+}
+function removerDaMemoria(caminho){
+  for(const f of files.filter(f=>dentroDe(f.path,caminho))){disposeModel(f.path);dirty.delete(f.path);fileHandles.delete(f.path);folderMeta.delete(f.path);arquivosIgnorados.delete(f.path);}
+  files=files.filter(f=>!dentroDe(f.path,caminho));
+  for(const s of [pastas,collapsed,selecao])for(const p of [...s])if(dentroDe(p,caminho))s.delete(p);
+  extrasPasta=extrasPasta.filter(x=>!dentroDe(x.path,caminho));
+  openTabs=openTabs.filter(p=>!dentroDe(p,caminho));
+  if(activePath&&dentroDe(activePath,caminho))activePath=null;
+  if(mode!=="folder")for(let p=paiDe(caminho);p;p=paiDe(p))pastas.add(p);
+}
+function guardarNaLixeira(caminho,motivo){
+  const itens=files.filter(f=>dentroDe(f.path,caminho));
+  if(!itens.length)return;
+  const trash=trashItems(),quando=new Date().toLocaleString("pt-BR")+(motivo?" "+motivo:"");
+  for(const f of itens)trash.unshift({path:f.path,content:f.content,deletedAt:quando});
+  lsSet(LS_TRASH,trash.slice(0,LIXEIRA_MAX));
+}
+/* grava o pendente e depois mexe, na mesma fila da gravação e da vigia (nada se atropela) */
+async function operacaoNaPasta(fn){
+  if(mode==="folder"&&!await persist()){toast("⚠ Antes, resolva o que não foi salvo na pasta.");return false;}
+  return enfileirarGravacao(fn);
+}
+async function depoisDeMexer(){
+  if(mode==="folder")await recarregarDoDisco(null);
+  else{saveWorkspaceMeta();if(mode==="git"&&typeof refreshGitAfterFileOp==="function")refreshGitAfterFileOp();}
+  openTabs=openTabs.filter(p=>fileByPath(p)||(ehImagem(p)&&extrasPasta.some(x=>x.path===p)));
+  if(imagemAtiva&&!openTabs.includes(imagemAtiva))fecharVisualizador();
+  if(!activePath||!fileByPath(activePath))activePath=openTabs[openTabs.length-1]||(files[0]&&files[0].path)||null;
+  if(imagemAtiva){renderTree();renderTabs();}
+  else if(activePath)openFile(activePath);
+  else{renderTree();renderTabs();detachModel(null);if(typeof renderBreadcrumbs==="function")renderBreadcrumbs();}
+  renderSafetyBox();updateFileTools();
+}
+
+/* --- ações --- */
+async function renomearItem(caminho){
+  caminho=caminho||alvosDaAcao()[0];
+  if(!caminho||!existeMem(caminho))return false;
+  const pasta=tipoDe(caminho)==="pasta";
+  const name=await showModal({title:pasta?"Renomear pasta":"Renomear arquivo",
+    body:"Novo nome para <b>"+esc(caminho)+"</b>. Dá para mudar de pasta também, ex.: <b>src/"+esc(nomeDe(caminho))+"</b>.",input:caminho,okText:"Renomear"});
+  if(name===null)return false;
+  const p=String(name).trim().replace(/\/+$/,"");
+  if(p===caminho)return false;
+  if(dentroDe(p,caminho)){toast("Não dá para pôr uma pasta dentro dela mesma.");return false;}
+  const err=validPath(p);if(err){toast(err);return false;}
+  const soCaixa=p.toLowerCase()===caminho.toLowerCase();
+  if(!soCaixa&&(existeMem(p)||(mode==="folder"&&await existeNoDisco(p)))){toast("Já existe “"+p+"”. Escolha outro nome.");return false;}
+  const ok=await operacaoNaPasta(async()=>{
+    if(mode==="folder"){try{await moverNoDisco(caminho,p);}catch(e){toast("Não consegui renomear no disco"+(e&&e.name?" ("+e.name+")":"")+". Nada mudou.");return false;}}
+    renomearNaMemoria(caminho,p);
+    await depoisDeMexer();
+    return true;
+  });
+  if(ok)toast("Renomeado para "+p);
+  return ok;
+}
+async function moverItens(itens,destino){
+  destino=destino||"";
+  const planos=[];
+  for(const de of itens||[]){
+    if(!existeMem(de))continue;
+    if(dentroDe(destino,de)){toast("Não dá para pôr “"+nomeDe(de)+"” dentro dela mesma.");continue;}
+    const para=(destino?destino+"/":"")+nomeDe(de);
+    if(para!==de)planos.push({de,para});
+  }
+  if(!planos.length)return 0;
+  const conflitos=[];
+  for(const pl of planos)if(existeMem(pl.para)||(mode==="folder"&&await existeNoDisco(pl.para)))conflitos.push(pl);
+  if(conflitos.length){
+    const ok=await showModal({title:"Já existe com o mesmo nome",
+      body:"Em <b>"+esc(destino||"(raiz do projeto)")+"</b> já existe:<ul>"+conflitos.map(c=>"<li><b>"+esc(nomeDe(c.para))+"</b></li>").join("")+"</ul>Substituir? O que for substituído vai para a lixeira do projeto (se for texto).",
+      okText:"Substituir",cancelText:"Pular esses"});
+    for(const c of conflitos){if(ok===true)c.substituir=true;else planos.splice(planos.indexOf(c),1);}
+    if(!planos.length)return 0;
+  }
+  return operacaoNaPasta(async()=>{
+    let n=0;
+    for(const pl of planos){
+      try{
+        if(pl.substituir){
+          guardarNaLixeira(pl.para,"(substituído ao mover)");
+          if(mode==="folder")await apagarNoDisco(pl.para).catch(()=>{});
+          removerDaMemoria(pl.para);
+        }
+        if(mode==="folder")await moverNoDisco(pl.de,pl.para);
+        renomearNaMemoria(pl.de,pl.para);n++;
+      }catch(e){toast("Não consegui mover “"+pl.de+"”"+(e&&e.name?" ("+e.name+")":"")+".");}
+    }
+    if(destino)collapsed.delete(destino);
+    await depoisDeMexer();
+    if(n)toast((n===1?"Movido: "+nomeDe(planos[0].de):"Movidos "+n+" itens")+" → "+(destino||"raiz do projeto"));
+    return n;
+  });
+}
+async function nomeLivre(p,ocupado){
+  if(!await ocupado(p))return p;
+  const pai=paiDe(p),nome=nomeDe(p);
+  const dot=nome.lastIndexOf(".");
+  const base=dot>0?nome.slice(0,dot):nome,ext=dot>0?nome.slice(dot):"";
+  for(let i=1;i<1000;i++){
+    const n=(pai?pai+"/":"")+base+(i===1?" (cópia)":" (cópia "+i+")")+ext;
+    if(!await ocupado(n))return n;
+  }
+  return null;
+}
+async function copiarItens(itens,destino){
+  destino=destino||"";
+  const reservados=new Set(),planos=[];
+  const ocupado=async p=>reservados.has(p)||existeMem(p)||(mode==="folder"&&await existeNoDisco(p));
+  for(const de of itens||[]){
+    if(!existeMem(de))continue;
+    if(destino!==paiDe(de)&&dentroDe(destino,de)){toast("Não dá para copiar “"+nomeDe(de)+"” para dentro dela mesma.");continue;}
+    const para=await nomeLivre((destino?destino+"/":"")+nomeDe(de),ocupado);
+    if(!para)continue;
+    reservados.add(para);planos.push({de,para,pasta:tipoDe(de)==="pasta"});
+  }
+  if(!planos.length)return 0;
+  return operacaoNaPasta(async()=>{
+    let n=0;
+    for(const pl of planos){
+      try{
+        if(mode==="folder")await copiarHandle(await handleNoDisco(pl.de),await dirNoDisco(paiDe(pl.para),true),nomeDe(pl.para));
+        else{
+          for(const f of files.filter(f=>dentroDe(f.path,pl.de))){const o=JSON.parse(JSON.stringify(f));o.path=pl.para+f.path.slice(pl.de.length);files.push(o);}
+          for(const d of [...pastas])if(dentroDe(d,pl.de))pastas.add(pl.para+d.slice(pl.de.length));
+          if(pl.pasta)pastas.add(pl.para);
+        }
+        n++;
+      }catch(e){toast("Não consegui copiar “"+pl.de+"”"+(e&&e.name?" ("+e.name+")":"")+".");}
+    }
+    if(destino)collapsed.delete(destino);
+    await depoisDeMexer();
+    if(n)toast(n===1?"Copiado: "+planos[0].para:"Copiados "+n+" itens para "+(destino||"a raiz do projeto"));
+    return n;
+  });
+}
+function copiarParaArea(modo,itens){
+  itens=(itens||alvosDaAcao()).filter(Boolean);
+  if(!itens.length)return;
+  areaTransf={modo,itens};marcarSelecao();
+  toast((modo==="recortar"?"Recortado":"Copiado")+": "+(itens.length===1?itens[0]:itens.length+" itens")+". Escolha a pasta e cole (Ctrl+V).");
+}
+async function colar(destino){
+  if(!areaTransf){toast("Nada para colar. Copie (Ctrl+C) ou recorte (Ctrl+X) na árvore antes.");return 0;}
+  if(destino===undefined)destino=pastaDoAlvo();
+  const {modo,itens}=areaTransf;
+  if(modo==="recortar"){areaTransf=null;marcarSelecao();return moverItens(itens,destino);}
+  return copiarItens(itens,destino);
+}
+async function excluirItens(itens){
+  itens=(itens||alvosDaAcao()).filter(p=>p&&existeMem(p));
+  if(!itens.length)return false;
+  const temPasta=itens.some(p=>tipoDe(p)==="pasta");
+  if(mode==="folder"||temPasta||itens.length>1){
+    const ok=await showModal({title:itens.length>1?"Excluir "+itens.length+" itens?":"Excluir "+(temPasta?"a pasta":"o arquivo")+"?",
+      body:"<ul>"+itens.slice(0,12).map(p=>"<li><b>"+esc(p)+(tipoDe(p)==="pasta"?"/":"")+"</b></li>").join("")+(itens.length>12?"<li>…</li>":"")+"</ul>"
+        +(mode==="folder"?"Apaga <b>de verdade na pasta do PC</b>. Antes, os arquivos de texto vão para a lixeira do projeto, e logo depois dá para <b>Desfazer</b>.":"Os arquivos vão para a lixeira do projeto e dá para <b>Desfazer</b>."),
+      okText:"Excluir",danger:true});
+    if(ok!==true)return false;
+  }
+  return operacaoNaPasta(async()=>{
+    const copia=[],limite={total:0,max:50*1024*1024,estourou:false},lembrar={files:[],pastas:[]},feitos=[];
+    for(const p of itens){
+      try{
+        if(mode==="folder"){await capturarNoDisco(p,copia,limite).catch(()=>{});await apagarNoDisco(p);}
+        for(const f of files)if(dentroDe(f.path,p))lembrar.files.push({f,i:files.indexOf(f)});
+        for(const d of pastas)if(dentroDe(d,p))lembrar.pastas.push(d);
+        guardarNaLixeira(p);removerDaMemoria(p);feitos.push(p);
+      }catch(e){toast("Não consegui excluir “"+p+"” no disco"+(e&&e.name?" ("+e.name+")":"")+". Ele continua lá.");}
+    }
+    if(!feitos.length)return false;
+    await depoisDeMexer();
+    toast(feitos.length===1?"Excluído: "+feitos[0]+" (foi para a lixeira do projeto)":"Excluídos "+feitos.length+" itens (os de texto foram para a lixeira do projeto)",
+      "Desfazer",()=>desfazerExclusao(feitos,lembrar,copia,limite));
+    return true;
+  });
+}
+async function desfazerExclusao(feitos,lembrar,copia,limite){
+  const voltou=new Set(lembrar.files.map(x=>x.f.path+"\u0000"+x.f.content));
+  lsSet(LS_TRASH,trashItems().filter(t=>!voltou.has(t.path+"\u0000"+t.content)));
+  if(mode==="folder"){
+    await operacaoNaPasta(async()=>{
+      for(const x of copia){
+        try{
+          if(x.pasta){await dirNoDisco(x.path,true);continue;}
+          const h=await criarArquivoNoDisco(x.path);const w=await h.createWritable();await w.write(x.bytes);await w.close();
+        }catch(e){}
+      }
+      await recarregarDoDisco(null);
+    });
   }else{
-    abrirCtxMenu(e.clientX,e.clientY,[
-      {rotulo:"Novo arquivo…",acao:()=>newFile()},
-      {rotulo:"Recolher todas as pastas",acao:()=>$("#btnCollapseAll").click()}]);
+    for(const x of lembrar.files.sort((a,b)=>a.i-b.i))if(!fileByPath(x.f.path))files.splice(Math.min(x.i,files.length),0,x.f);
+    for(const d of lembrar.pastas)pastas.add(d);
+    await depoisDeMexer();
+  }
+  if(feitos.length===1&&fileByPath(feitos[0]))openFile(feitos[0]);
+  renderSafetyBox();
+  toast(limite.estourou?"Exclusão desfeita em parte: o que passou de 50 MB não cabia na memória (os arquivos de texto estão na lixeira do projeto).":"Exclusão desfeita.");
+}
+
+/* --- arrastar dentro da árvore --- */
+const ARRASTO_TIPO="application/x-nosso-code-itens";
+let timerAbrirPasta=0,pastaSobMouse=null;
+function destinoDoEvento(e){
+  const row=e.target.closest&&e.target.closest(".tree-row");
+  if(!row)return "";
+  if(row.dataset.dir)return row.dataset.dir;
+  const p=chaveDaLinha(row);
+  if(row.dataset.extra&&tipoDe(p)==="pasta")return null; // bin/obj… não recebem
+  return paiDe(p);
+}
+function marcarAlvo(dest){
+  $$("#tree .alvo-soltar").forEach(r=>r.classList.remove("alvo-soltar"));
+  $("#tree").classList.toggle("alvo-raiz",dest==="");
+  if(dest){const r=$('#tree .tree-row[data-dir="'+CSS.escape(dest)+'"]');if(r)r.classList.add("alvo-soltar");}
+}
+function limparAlvo(){clearTimeout(timerAbrirPasta);pastaSobMouse=null;marcarAlvo(null);$("#tree").classList.remove("alvo-raiz");}
+$("#tree").addEventListener("dragstart",e=>{
+  const p=chaveDaLinha(e.target.closest&&e.target.closest(".tree-row"));if(!p)return;
+  const itens=alvosDaAcao(p);
+  e.dataTransfer.effectAllowed="copyMove";
+  e.dataTransfer.setData(ARRASTO_TIPO,JSON.stringify(itens));
+  e.dataTransfer.setData("text/plain",itens.join("\n"));
+});
+$("#tree").addEventListener("dragend",limparAlvo);
+$("#tree").addEventListener("dragover",e=>{
+  const tipos=[...(e.dataTransfer?e.dataTransfer.types:[])];
+  const interno=tipos.includes(ARRASTO_TIPO);
+  if(!interno&&!tipos.includes("Files"))return;
+  const dest=destinoDoEvento(e);
+  e.preventDefault();e.stopPropagation();
+  if(dest===null){e.dataTransfer.dropEffect="none";marcarAlvo(null);return;}
+  e.dataTransfer.dropEffect=interno&&!e.ctrlKey?"move":"copy";
+  marcarAlvo(dest);
+  /* segurar em cima de uma pasta fechada: ela abre */
+  const row=e.target.closest(".tree-row"),d=row&&row.dataset.dir||null;
+  if(d!==pastaSobMouse){
+    clearTimeout(timerAbrirPasta);pastaSobMouse=d;
+    if(d&&collapsed.has(d))timerAbrirPasta=setTimeout(()=>{collapsed.delete(d);renderTree();marcarAlvo(d);},600);
   }
 });
+$("#tree").addEventListener("dragleave",e=>{if(!e.relatedTarget||!$("#tree").contains(e.relatedTarget))limparAlvo();});
+$("#tree").addEventListener("drop",e=>{
+  const dt=e.dataTransfer;if(!dt)return;
+  const dest=destinoDoEvento(e);
+  e.preventDefault();e.stopPropagation();limparAlvo();
+  if(dest===null)return;
+  if([...dt.types].includes(ARRASTO_TIPO)){
+    let itens=[];try{itens=JSON.parse(dt.getData(ARRASTO_TIPO));}catch(_){}
+    if(Array.isArray(itens)&&itens.length){if(e.ctrlKey)copiarItens(itens,dest);else moverItens(itens,dest);}
+    return;
+  }
+  soltarDeFora(dt,dest);
+});
+
+/* --- soltar arquivos e pastas vindos do Windows --- */
+const SOLTAR_MAX=2000;
+async function listarHandle(h,p,lista){
+  if(lista.length>=SOLTAR_MAX)return;
+  if(h.kind==="file"){lista.push({path:p,file:await h.getFile()});return;}
+  lista.push({path:p,pasta:true});
+  for await(const x of h.values()){if(x.kind==="directory"&&(SKIP_DIRS.has(x.name)||x.name===".git")){lista.pulados=(lista.pulados||0)+1;continue;}await listarHandle(x,p+"/"+x.name,lista);}
+}
+async function listarEntrada(en,p,lista){
+  if(lista.length>=SOLTAR_MAX)return;
+  if(en.isFile){lista.push({path:p,file:await new Promise((ok,erro)=>en.file(ok,erro))});return;}
+  lista.push({path:p,pasta:true});
+  const leitor=en.createReader();
+  for(;;){
+    const parte=await new Promise((ok,erro)=>leitor.readEntries(ok,erro));
+    if(!parte.length)break;
+    for(const x of parte){if(x.isDirectory&&(SKIP_DIRS.has(x.name)||x.name===".git")){lista.pulados=(lista.pulados||0)+1;continue;}await listarEntrada(x,p+"/"+x.name,lista);}
+  }
+}
+/* os pedidos ao navegador saem antes de qualquer await: depois do "drop" o DataTransfer fecha */
+function soltarDeFora(dt,dest){
+  const itens=[...(dt.items||[])].filter(i=>i.kind==="file");
+  const fontes=itens.map(i=>{
+    let handle=Promise.resolve(null);
+    try{if(typeof i.getAsFileSystemHandle==="function")handle=Promise.resolve(i.getAsFileSystemHandle()).catch(()=>null);}catch(_){}
+    let entrada=null;try{entrada=typeof i.webkitGetAsEntry==="function"?i.webkitGetAsEntry():null;}catch(_){}
+    return {handle,entrada,arquivo:i.getAsFile()};
+  });
+  if(!fontes.length)[...(dt.files||[])].forEach(f=>fontes.push({handle:Promise.resolve(null),entrada:null,arquivo:f}));
+  return gravarSoltos(fontes,dest||"");
+}
+async function gravarSoltos(fontes,dest){
+  const lista=[];
+  for(const f of fontes){
+    const h=await f.handle;
+    try{
+      if(h)await listarHandle(h,h.name,lista);
+      else if(f.entrada&&f.entrada.isDirectory)await listarEntrada(f.entrada,f.entrada.name,lista);
+      else if(f.arquivo)lista.push({path:f.arquivo.name,file:f.arquivo});
+    }catch(e){}
+  }
+  if(!lista.length){toast("Não consegui ler o que foi solto.");return 0;}
+  const alvo=p=>(dest?dest+"/":"")+p;
+  const conflitos=[];
+  for(const x of lista)if(!x.pasta&&(fileByPath(alvo(x.path))||(mode==="folder"&&await existeNoDisco(alvo(x.path)))))conflitos.push(x.path);
+  let substituir=true;
+  if(conflitos.length){
+    const ok=await showModal({title:"Substituir arquivos?",
+      body:"Em <b>"+esc(dest||"(raiz do projeto)")+"</b> já existe:<ul>"+conflitos.slice(0,10).map(c=>"<li><b>"+esc(c)+"</b></li>").join("")+(conflitos.length>10?"<li>…</li>":"")+"</ul>A versão de agora vai para a lixeira do projeto (se for texto).",
+      okText:"Substituir",cancelText:"Pular esses"});
+    substituir=ok===true;
+  }
+  return operacaoNaPasta(async()=>{
+    let n=0,pulados=0,naoTexto=0;
+    for(const x of lista){
+      const p=alvo(x.path);
+      try{
+        if(x.pasta){if(mode==="folder")await dirNoDisco(p,true);else pastas.add(p);continue;}
+        const existe=conflitos.includes(x.path);
+        if(existe&&!substituir){pulados++;continue;}
+        if(existe)guardarNaLixeira(p,"(substituído ao soltar)");
+        if(mode==="folder"){const h=await criarArquivoNoDisco(p);const w=await h.createWritable();await w.write(x.file);await w.close();n++;continue;}
+        const bytes=new Uint8Array(await x.file.arrayBuffer());
+        if(bytes.includes(0)||x.file.size>FOLDER_MAX_BYTES){naoTexto++;continue;}
+        const dec=decodeBytes(bytes),f=fileByPath(p);
+        if(f){delete f.bom;delete f.encoding;Object.assign(f,dec);setModelContent(p,f.content);}
+        else{const o={path:p,content:dec.content};if(dec.bom)o.bom=true;if(dec.encoding)o.encoding=dec.encoding;files.push(o);}
+        n++;
+      }catch(e){pulados++;}
+    }
+    if(dest)collapsed.delete(dest);
+    await depoisDeMexer();
+    const extra=[];
+    if(pulados)extra.push(plural(pulados,"pulado","pulados"));
+    if(naoTexto)extra.push(plural(naoTexto,"não é texto e ficou de fora","não são texto e ficaram de fora")+" (só a pasta do PC guarda esses)");
+    if(lista.pulados)extra.push(plural(lista.pulados,"pasta gerada (bin, node_modules…) não veio","pastas geradas (bin, node_modules…) não vieram"));
+    toast((n?plural(n,"arquivo chegou","arquivos chegaram")+" em "+(dest||"raiz do projeto"):"Nada foi gravado")+(extra.length?" · "+extra.join(" · "):""));
+    return n;
+  });
+}
+/* soltar uma pasta na janela (fora da árvore): abrir como projeto, como no VS Code */
+async function oferecerAbrirPasta(nome,promessaHandle){
+  if(!promessaHandle||!folderSupported()){
+    showModal({title:"Abrir a pasta “"+nome+"”",body:"Abrir uma pasta do computador só funciona no <b>Chrome ou Edge do PC</b>. Para pôr os arquivos dentro do projeto, solte a pasta em cima do <b>Explorador</b>.",okText:"Entendi",noCancel:true});
+    return false;
+  }
+  const h=await Promise.resolve(promessaHandle).catch(()=>null);
+  if(!h||h.kind!=="directory"){toast("Não consegui abrir essa pasta.");return false;}
+  const ok=await showModal({title:"Abrir a pasta “"+h.name+"”?",
+    body:"Você soltou uma pasta na janela. Abrir como projeto? Salvar passa a gravar direto nela."+(mode==="folder"?"":" O projeto de agora fica guardado como cópia de segurança.")+"<br><br>Para só copiar os arquivos para dentro do projeto, solte em cima do <b>Explorador</b>.",
+    okText:"Abrir como projeto"});
+  if(ok!==true)return false;
+  try{let perm=await h.queryPermission({mode:"readwrite"});if(perm!=="granted")perm=await h.requestPermission({mode:"readwrite"});if(perm!=="granted"){toast("Sem permissão para mexer na pasta "+h.name+".");return false;}}catch(e){}
+  return loadFolder(h);
+}
+document.addEventListener("dragover",e=>{
+  if(e.dataTransfer&&[...e.dataTransfer.types].includes("Files")){e.preventDefault();e.dataTransfer.dropEffect="copy";}
+});
+document.addEventListener("drop",e=>{
+  const dt=e.dataTransfer;
+  if(!dt||![...dt.types].includes("Files"))return;
+  e.preventDefault(); // o navegador não troca a página pelo arquivo solto
+  const itens=[...dt.items].filter(i=>i.kind==="file");
+  let en=null;try{en=itens.length===1&&typeof itens[0].webkitGetAsEntry==="function"?itens[0].webkitGetAsEntry():null;}catch(_){}
+  if(en&&en.isDirectory){
+    const hp=typeof itens[0].getAsFileSystemHandle==="function"?itens[0].getAsFileSystemHandle():null;
+    oferecerAbrirPasta(en.name,hp);return;
+  }
+  soltarDeFora(dt,""); // arquivos soltos fora da árvore vão para a raiz do projeto
+});
+
+/* --- menu de contexto e toque longo (celular) --- */
+let toqueLongo=0,toqueTimer=0,toqueIni=null;
+function menuMoverPara(itens,x,y){
+  const cmpPt=(a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base",numeric:true});
+  const destinos=["",...[...todasAsPastas()].sort(cmpPt)].filter(d=>!itens.some(i=>dentroDe(d,i))&&!itens.every(i=>paiDe(i)===d));
+  if(!destinos.length){toast("Não há outra pasta para onde mover.");return;}
+  abrirCtxMenu(x,y,destinos.slice(0,60).map(d=>({rotulo:"📁 "+(d||"(raiz do projeto)"),acao:()=>moverItens(itens,d)})));
+}
+function menuDoItem(p,x,y){
+  if(!p){
+    abrirCtxMenu(x,y,[
+      {rotulo:"Novo arquivo…",acao:()=>newFile()},
+      {rotulo:"Nova pasta…",acao:()=>newFolder()},"-",
+      {rotulo:"Colar",tecla:"Ctrl+V",desligado:!areaTransf,acao:()=>colar("")},"-",
+      {rotulo:"Atualizar o Explorador",acao:()=>atualizarExplorador()},
+      {rotulo:"Recolher todas as pastas",acao:()=>$("#btnCollapseAll").click()}]);
+    return;
+  }
+  if(!selecao.has(p)){selecao.clear();selecao.add(p);ancoraSelecao=p;marcarSelecao();updateFileTools();}
+  const alvo=alvosDaAcao(p),varios=alvo.length>1;
+  const extra=extrasPasta.find(i=>i.path===p);
+  const pasta=tipoDe(p)==="pasta",dir=pasta?p:paiDe(p);
+  const lista=[];
+  if(!varios&&!extra)lista.push({rotulo:pasta?"Novo arquivo nesta pasta…":"Novo arquivo aqui…",acao:()=>newFile(dir)},{rotulo:pasta?"Nova pasta dentro…":"Nova pasta aqui…",acao:()=>newFolder(dir)},"-");
+  lista.push({rotulo:varios?"Recortar "+alvo.length+" itens":"Recortar",tecla:"Ctrl+X",acao:()=>copiarParaArea("recortar",alvo)},
+    {rotulo:varios?"Copiar "+alvo.length+" itens":"Copiar",tecla:"Ctrl+C",acao:()=>copiarParaArea("copiar",alvo)},
+    {rotulo:"Colar",tecla:"Ctrl+V",desligado:!areaTransf||(!!extra&&pasta),acao:()=>colar(dir)});
+  if(!varios)lista.push({rotulo:"Duplicar",acao:()=>copiarItens([p],paiDe(p))});
+  if(!varios&&fileByPath(p)){
+    lista.push({rotulo:"Ver histórico (linha do tempo)",acao:()=>verHistorico(p)},{rotulo:"Abrir ao lado (dividir)",acao:()=>abrirAoLado(p)},{rotulo:"Selecionar para comparar",acao:()=>selecionarParaComparar(p)});
+    if(paraComparar&&paraComparar!==p&&fileByPath(paraComparar))lista.push({rotulo:"Comparar com “"+nomeDe(paraComparar)+"”",acao:()=>compararCom(p)});
+  }
+  lista.push({rotulo:"Mover para…",acao:()=>menuMoverPara(alvo,x,y)},"-");
+  if(!varios)lista.push({rotulo:"Renomear…",tecla:"F2",acao:()=>renomearItem(p)});
+  lista.push({rotulo:varios?"Excluir "+alvo.length+" itens":"Excluir",tecla:"Delete",acao:()=>excluirItens(alvo)},"-");
+  if(extra)lista.push({rotulo:"Por que está apagado?",acao:()=>explicarApagado(extra)});
+  if(pasta&&!extra)lista.push({rotulo:collapsed.has(p)?"Expandir":"Recolher",acao:()=>{collapsed.has(p)?collapsed.delete(p):collapsed.add(p);renderTree();}});
+  lista.push({rotulo:"Copiar caminho relativo",acao:()=>copiarTexto(p)});
+  if(!pasta)lista.push({rotulo:"Copiar nome",acao:()=>copiarTexto(nomeDe(p))});
+  abrirCtxMenu(x,y,lista);
+}
+$("#tree").addEventListener("contextmenu",e=>{
+  e.preventDefault();
+  if(Date.now()-toqueLongo<1000)return; // o toque longo já abriu o menu
+  const row=e.target.closest(".tree-row");
+  menuDoItem(row?chaveDaLinha(row):null,e.clientX,e.clientY);
+});
+/* celular: segurar o dedo num item abre o menu (com "Mover para…"); arrastar com o dedo não é confiável */
+$("#tree").addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="touch")return;
+  const row=e.target.closest(".tree-row");if(!row)return;
+  const p=chaveDaLinha(row);toqueIni={x:e.clientX,y:e.clientY};
+  clearTimeout(toqueTimer);
+  toqueTimer=setTimeout(()=>{toqueLongo=Date.now();if(navigator.vibrate)try{navigator.vibrate(15);}catch(_){}menuDoItem(p,toqueIni?toqueIni.x:0,toqueIni?toqueIni.y:0);},550);
+});
+$("#tree").addEventListener("pointermove",e=>{if(toqueIni&&Math.hypot(e.clientX-toqueIni.x,e.clientY-toqueIni.y)>10)clearTimeout(toqueTimer);});
+["pointerup","pointercancel"].forEach(t=>$("#tree").addEventListener(t,()=>{clearTimeout(toqueTimer);toqueIni=null;}));
 document.addEventListener("mousedown",e=>{if(!e.target.closest("#ctxMenu"))fecharCtxMenu();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharCtxMenu();});
 window.addEventListener("blur",fecharCtxMenu);
@@ -6001,9 +6848,605 @@ $("#tree").addEventListener("keydown",e=>{
   else if(e.key==="ArrowRight"&&atual.dataset.dir&&collapsed.has(atual.dataset.dir)){e.preventDefault();const d=atual.dataset.dir;collapsed.delete(d);renderTree();focar($('#tree .tree-row[data-dir="'+CSS.escape(d)+'"]'));}
   else if(e.key==="ArrowLeft"&&atual.dataset.dir&&!collapsed.has(atual.dataset.dir)){e.preventDefault();const d=atual.dataset.dir;collapsed.add(d);renderTree();focar($('#tree .tree-row[data-dir="'+CSS.escape(d)+'"]'));}
   else if(e.key==="Enter"&&atual.dataset.path){e.preventDefault();openFile(atual.dataset.path);}
-  else if(e.key==="F2"&&mode!=="folder"){e.preventDefault();if(atual.dataset.path)openFile(atual.dataset.path);renameFile();}
-  else if(e.key==="Delete"&&mode!=="folder"&&atual.dataset.path){e.preventDefault();openFile(atual.dataset.path);deleteFile();}
+  else if(e.key==="F2"){e.preventDefault();e.stopPropagation();renomearItem(chaveDaLinha(atual));}
+  else if(e.key==="Delete"){e.preventDefault();e.stopPropagation();excluirItens(alvosDaAcao(chaveDaLinha(atual)));}
+  else if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&["c","x","v"].includes(e.key.toLowerCase())){
+    e.preventDefault();e.stopPropagation();
+    const k=e.key.toLowerCase(),p=chaveDaLinha(atual);
+    if(k==="v")colar(pastaDoAlvo(p));else copiarParaArea(k==="x"?"recortar":"copiar",alvosDaAcao(p));
+  }
 });
+
+/* ---------- Fase 10: Explorador completo ----------
+   Cores do Git e marcas de Problemas na árvore (herdando nas pastas), filtro
+   digitando com a árvore em foco, "Editores abertos" e visualizar imagens. */
+
+/* --- Git: modo Git (base do GitHub) e modo pasta (lê .git/index, sem Companion) ---
+   No modo pasta compara o conteúdo com o "index" do Git (a área de preparo):
+   mostra o que o `git status` chamaria de modificado (M) e não rastreado (U).
+   Fim de linha CRLF no disco e LF no Git (core.autocrlf) não conta como mudança. */
+var gitPasta={mapa:new Map(),indice:null,cache:new Map(),timer:0,rodando:false,deNovo:false};
+async function lerIndiceGit(){
+  if(mode!=="folder"||!folderDirHandle)return null;
+  try{
+    const g=await folderDirHandle.getDirectoryHandle(".git");
+    const arq=await (await g.getFileHandle("index")).getFile();
+    const buf=new Uint8Array(await arq.arrayBuffer()),dv=new DataView(buf.buffer);
+    if(buf.length<12||String.fromCharCode(buf[0],buf[1],buf[2],buf[3])!=="DIRC")return null;
+    const ver=dv.getUint32(4),n=dv.getUint32(8);
+    if(ver<2||ver>3)return null; // a versão 4 comprime os caminhos: fica para o Git pelo Companion (Fase 14)
+    const m=new Map(),dec=new TextDecoder();let o=12;
+    for(let i=0;i<n&&o+62<=buf.length;i++){
+      let sha="";for(let k=o+40;k<o+60;k++)sha+=buf[k].toString(16).padStart(2,"0");
+      const flags=dv.getUint16(o+60);let p=o+62;
+      if(ver===3&&(flags&0x4000))p+=2;
+      const fim=buf.indexOf(0,p);if(fim<0)break;
+      const nome=dec.decode(buf.subarray(p,fim)),estagio=(flags>>12)&3;
+      if(estagio===0||!m.has(nome))m.set(nome,sha);
+      o+=Math.floor((fim-o+8)/8)*8;
+    }
+    return {mapa:m,data:arq.lastModified};
+  }catch(e){return null;}
+}
+async function shaDoBlob(bytes){
+  const cab=new TextEncoder().encode("blob "+bytes.length+"\0");
+  const t=new Uint8Array(cab.length+bytes.length);t.set(cab);t.set(bytes,cab.length);
+  const h=new Uint8Array(await crypto.subtle.digest("SHA-1",t));
+  let s="";for(const b of h)s+=b.toString(16).padStart(2,"0");return s;
+}
+function bytesDoArquivo(f){
+  if(f.encoding)return encodeFile(f);
+  const b=new TextEncoder().encode(f.content);
+  if(!f.bom)return b;
+  const t=new Uint8Array(b.length+3);t.set([0xEF,0xBB,0xBF]);t.set(b,3);return t;
+}
+async function calcularGitPasta(){
+  const idx=await lerIndiceGit();
+  const novo=new Map();
+  if(idx&&crypto.subtle){
+    if(!gitPasta.indice||gitPasta.indice.data!==idx.data)gitPasta.cache.clear();
+    gitPasta.indice=idx;
+    for(const f of files){
+      if(arquivosIgnorados.has(f.path))continue;
+      const sha=idx.mapa.get(f.path);
+      if(!sha){novo.set(f.path,"U");continue;}
+      const c=gitPasta.cache.get(f.path);
+      if(c&&c.content===f.content){if(c.estado)novo.set(f.path,c.estado);continue;}
+      let estado="M";
+      try{
+        const bytes=bytesDoArquivo(f);
+        if(await shaDoBlob(bytes)===sha)estado="";
+        else if(f.content.includes("\r\n")){
+          const lf=Object.assign({},f,{content:f.content.replace(/\r\n/g,"\n")});
+          if(await shaDoBlob(bytesDoArquivo(lf))===sha)estado="";
+        }
+      }catch(e){estado="";}
+      gitPasta.cache.set(f.path,{content:f.content,estado});
+      if(estado)novo.set(f.path,estado);
+    }
+  }else gitPasta.indice=null;
+  gitPasta.mapa=novo;
+}
+function agendarStatusGit(){
+  if(mode!=="folder"){if(gitPasta.mapa.size){gitPasta.mapa=new Map();decorarArvore();}return;}
+  clearTimeout(gitPasta.timer);
+  gitPasta.timer=setTimeout(async()=>{
+    if(gitPasta.rodando){gitPasta.deNovo=true;return;}
+    gitPasta.rodando=true;
+    try{await calcularGitPasta();decorarArvore();}finally{gitPasta.rodando=false;if(gitPasta.deNovo){gitPasta.deNovo=false;agendarStatusGit();}}
+  },300);
+}
+function estadoGit(){
+  if(mode==="folder")return gitPasta.mapa;
+  const m=new Map();
+  if(mode==="git"&&typeof computeGitChanges==="function")for(const c of computeGitChanges())if(c.status!=="D")m.set(c.path,c.status==="N"?"U":c.status);
+  return m;
+}
+const GIT_ROTULO={M:"modificado desde o último commit",U:"novo, ainda fora do Git"};
+function decorarArvore(){
+  const tree=$("#tree");if(!tree)return;
+  const git=estadoGit(),prob=new Map();
+  for(const p of currentProblems()){
+    if(p.severity<4||!p.path)continue;
+    const c=prob.get(p.path)||{e:0,a:0};
+    if(p.severity>=8)c.e++;else c.a++;
+    prob.set(p.path,c);
+  }
+  const pastaGit=new Map(),pastaProb=new Map();
+  for(const [p,s] of git)for(let d=paiDe(p);d;d=paiDe(d))if(pastaGit.get(d)!=="M")pastaGit.set(d,s);
+  for(const [p,c] of prob)for(let d=paiDe(p);d;d=paiDe(d)){const x=pastaProb.get(d)||{e:0,a:0};x.e+=c.e;x.a+=c.a;pastaProb.set(d,x);}
+  for(const r of tree.querySelectorAll(".tree-row")){
+    const p=r.dataset.path,d=r.dataset.dir;
+    if(!p&&!d)continue;
+    const g=p?git.get(p):pastaGit.get(d),pr=p?prob.get(p):pastaProb.get(d);
+    const erros=pr?pr.e:0,avisos=pr?pr.a:0;
+    r.classList.toggle("git-m",g==="M");r.classList.toggle("git-u",g==="U");
+    r.classList.toggle("tem-erro",erros>0);r.classList.toggle("tem-aviso",!erros&&avisos>0);
+    let b=r.querySelector(".deco");
+    if(!b){b=document.createElement("span");b.className="deco";r.insertBefore(b,r.querySelector(".dot"));}
+    const partes=[];
+    if(p){if(erros||avisos)partes.push(String(erros||avisos));if(g)partes.push(g);}
+    else if(erros||avisos||g)partes.push("●");
+    b.textContent=partes.join(", ");
+    const dica=[];
+    if(erros)dica.push(plural(erros,"erro","erros"));
+    if(avisos)dica.push(plural(avisos,"aviso","avisos"));
+    if(g)dica.push(p?GIT_ROTULO[g]:"tem arquivos mudados no Git");
+    b.title=dica.join(" · ");
+  }
+}
+var decoTimer=0;
+function agendarDecoracao(){clearTimeout(decoTimer);decoTimer=setTimeout(decorarArvore,150);}
+
+/* --- filtro digitando com a árvore em foco --- */
+function normalizarBusca(t){return String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+function ligarFiltroArvore(texto){
+  filtroArvore=texto;
+  const barra=$("#treeFiltro");
+  barra.hidden=!texto;
+  $("#treeFiltroTexto").textContent=texto;
+  renderTree();
+  const n=$$("#tree .tree-row[data-path],#tree .tree-row[data-extra]").length;
+  $("#treeFiltroConta").textContent=texto?(n?plural(n,"achado","achados"):"nada encontrado"):"";
+  $("#tree").focus();
+}
+$("#treeFiltroLimpar").addEventListener("click",()=>ligarFiltroArvore(""));
+$("#tree").addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Escape"&&filtroArvore){e.preventDefault();e.stopPropagation();ligarFiltroArvore("");return;}
+  if(e.key==="Backspace"&&filtroArvore){e.preventDefault();ligarFiltroArvore(filtroArvore.slice(0,-1));return;}
+  if(e.key.length===1&&(e.key!==" "||filtroArvore)){e.preventDefault();ligarFiltroArvore(filtroArvore+e.key);}
+});
+
+/* --- Editores abertos --- */
+function renderEditoresAbertos(){
+  const box=$("#openEditors");if(!box)return;
+  box.innerHTML="";
+  $("#expOpenConta").textContent=openTabs.length?String(openTabs.length):"";
+  for(const p of openTabs){
+    const b=document.createElement("div");
+    const ativo=p===(imagemAtiva||activePath);
+    b.className="tree-row aberto-item"+(ativo?" active":"")+(dirty.has(p)?" dirty":"");
+    b.setAttribute("role","listitem");b.tabIndex=0;b.title=p;
+    const [txt,cor]=iconeArquivo(p);
+    b.innerHTML="<span class='sem-chev'></span><span class='ext' style='--fi:"+cor+"'>"+esc(txt)+"</span><span class='fname'>"+esc(nomeDe(p))+"</span>"
+      +(paiDe(p)?"<span class='aberto-pasta'>"+esc(paiDe(p))+"</span>":"")+"<span class='dot'></span>";
+    const x=document.createElement("button");x.className="aberto-fechar";x.textContent="×";x.title="Fechar";x.setAttribute("aria-label","Fechar "+p);
+    x.addEventListener("click",e=>{e.stopPropagation();closeTab(p);});
+    b.appendChild(x);
+    b.addEventListener("click",()=>{openFile(p);setMobileView("editor");});
+    b.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();openFile(p);}});
+    box.appendChild(b);
+  }
+}
+(function(){
+  let aberto=false;try{aberto=localStorage.getItem("nosso-code-editores-abertos")==="1";}catch(e){}
+  const aplicar=()=>{$("#panel-files").classList.toggle("abertos-fechado",!aberto);$("#expOpenToggle").setAttribute("aria-expanded",String(aberto));};
+  aplicar();
+  $("#expOpenToggle").addEventListener("click",()=>{aberto=!aberto;try{localStorage.setItem("nosso-code-editores-abertos",aberto?"1":"0");}catch(e){}aplicar();});
+})();
+
+/* --- visualizar imagens (só a pasta do PC tem os bytes delas) --- */
+var urlImagem=null;
+function tamanhoLegivel(n){return n<1024?n+" bytes":n<1048576?(n/1024).toFixed(1).replace(".",",")+" KB":(n/1048576).toFixed(1).replace(".",",")+" MB";}
+async function abrirImagem(path){
+  if(mode!=="folder"||!folderDirHandle)return false;
+  let arq;
+  try{arq=await (await handleNoDisco(path)).getFile();}catch(e){toast("Não consegui ler a imagem "+path+".");return false;}
+  if(urlImagem)URL.revokeObjectURL(urlImagem);
+  urlImagem=URL.createObjectURL(extOf(path)==="svg"?new Blob([await arq.arrayBuffer()],{type:"image/svg+xml"}):arq);
+  imagemAtiva=path;
+  if(!openTabs.includes(path))openTabs.push(path);
+  const img=$("#imgView");
+  $("#imgInfo").textContent=path+" · "+tamanhoLegivel(arq.size);
+  img.onload=()=>{$("#imgInfo").textContent=path+" · "+img.naturalWidth+" × "+img.naturalHeight+" px · "+tamanhoLegivel(arq.size);};
+  img.onerror=()=>{$("#imgInfo").textContent=path+" · o navegador não conseguiu mostrar esta imagem";};
+  img.alt="Imagem "+nomeDe(path);
+  img.src=urlImagem;
+  $("#imgViewer").hidden=false;
+  selecao.clear();selecao.add(path);ancoraSelecao=path;
+  renderTabs();marcarSelecao();setMobileView("editor");
+  return true;
+}
+function fecharVisualizador(){
+  if(!imagemAtiva&&$("#imgViewer").hidden)return;
+  imagemAtiva=null;$("#imgViewer").hidden=true;
+  if(urlImagem){URL.revokeObjectURL(urlImagem);urlImagem=null;}
+  $("#imgView").removeAttribute("src");
+}
+
+/* ---------- Fase 11: editor no nível do VS Code ----------
+   Aba de prévia, fixar e arrastar abas, comparar arquivos, prévia de
+   Markdown ao lado, opções do Monaco, fim de linha e codificação na barra,
+   .editorconfig, zoom e busca com filtros. */
+
+/* --- aba de prévia (um clique abre em itálico; o próximo clique troca) --- */
+function abrirPrevia(path){
+  if(ncSettings.previewTabs===false||openTabs.includes(path)){openFile(path);return;}
+  if(abaPrevia&&abaPrevia!==path&&openTabs.includes(abaPrevia)&&!dirty.has(abaPrevia)&&!abasFixadas.has(abaPrevia)){
+    if(abaPrevia===imagemAtiva)fecharVisualizador();
+    openTabs.splice(openTabs.indexOf(abaPrevia),1,path);
+  }
+  abaPrevia=path;
+  if(ehImagem(path)&&!fileByPath(path))abrirImagem(path);else openFile(path);
+}
+function fixarPrevia(p){if(abaPrevia&&(!p||p===abaPrevia)){abaPrevia=null;renderTabs();}}
+function alternarFixada(p){
+  if(abasFixadas.has(p))abasFixadas.delete(p);
+  else{abasFixadas.add(p);if(p===abaPrevia)abaPrevia=null;}
+  /* fixadas ficam primeiro, na ordem em que estavam */
+  openTabs=openTabs.filter(x=>abasFixadas.has(x)).concat(openTabs.filter(x=>!abasFixadas.has(x)));
+  renderTabs();
+}
+function fecharVarias(lista){for(const p of lista)if(!abasFixadas.has(p))closeTab(p);}
+function menuDaAba(p,x,y){
+  const i=openTabs.indexOf(p),eArq=!!fileByPath(p);
+  const itens=[
+    {rotulo:"Fechar",tecla:"Ctrl+W",acao:()=>closeTab(p)},
+    {rotulo:"Fechar as outras",acao:()=>fecharVarias(openTabs.filter(x=>x!==p))},
+    {rotulo:"Fechar as da direita",desligado:i===openTabs.length-1,acao:()=>fecharVarias(openTabs.slice(i+1))},"-",
+    {rotulo:abasFixadas.has(p)?"Desafixar":"Fixar 📌",acao:()=>alternarFixada(p)},
+    {rotulo:"Abrir ao lado (dividir)",desligado:!eArq,acao:()=>abrirAoLado(p)},
+    {rotulo:"Ver histórico (linha do tempo)",desligado:!eArq,acao:()=>verHistorico(p)},"-",
+    {rotulo:"Selecionar para comparar",desligado:!eArq,acao:()=>selecionarParaComparar(p)}];
+  if(paraComparar&&paraComparar!==p&&eArq)itens.push({rotulo:"Comparar com “"+nomeDe(paraComparar)+"”",acao:()=>compararCom(p)});
+  itens.push("-",{rotulo:"Copiar caminho relativo",acao:()=>copiarTexto(p)},
+    {rotulo:"Revelar no Explorador",acao:()=>{showPanel("files");for(let d=paiDe(p);d;d=paiDe(d))collapsed.delete(d);selecao.clear();selecao.add(p);renderTree();const r=$('#tree [data-path="'+CSS.escape(p)+'"],#tree [data-extra="'+CSS.escape(p)+'"]');if(r)r.scrollIntoView({block:"nearest"});}});
+  abrirCtxMenu(x,y,itens);
+}
+function abrirAoLado(p){
+  const f=fileByPath(p);if(!f)return;
+  if(!monacoReady||!editor){toast("Editor ainda carregando…");return;}
+  if(!$("#splitWrap").classList.contains("open"))toggleSplit();
+  if(!splitEditor)return;
+  splitEditor.setModel(ensureModel(f));splitPath=p;
+  $("#splitTitle").textContent="Dividido · "+p;
+}
+/* arrastar abas: soltar sobre outra aba reordena; soltar no editor abre ao lado */
+const ABA_TIPO="application/x-nosso-code-aba";
+$("#tabs").addEventListener("dragstart",e=>{
+  const t=e.target.closest&&e.target.closest(".tab");if(!t)return;
+  e.dataTransfer.effectAllowed="move";e.dataTransfer.setData(ABA_TIPO,t.dataset.path);
+});
+$("#tabs").addEventListener("dragover",e=>{
+  if(![...e.dataTransfer.types].includes(ABA_TIPO))return;
+  e.preventDefault();e.dataTransfer.dropEffect="move";
+  $$("#tabs .tab").forEach(t=>t.classList.toggle("alvo-aba",t===e.target.closest(".tab")));
+});
+$("#tabs").addEventListener("dragleave",()=>$$("#tabs .tab").forEach(t=>t.classList.remove("alvo-aba")));
+$("#tabs").addEventListener("drop",e=>{
+  const p=e.dataTransfer.getData(ABA_TIPO);if(!p)return;
+  e.preventDefault();$$("#tabs .tab").forEach(t=>t.classList.remove("alvo-aba"));
+  const alvo=e.target.closest(".tab"),q=alvo?alvo.dataset.path:null;
+  if(q===p)return;
+  openTabs=openTabs.filter(x=>x!==p);
+  const i=q?openTabs.indexOf(q):openTabs.length;
+  openTabs.splice(i<0?openTabs.length:i,0,p);
+  renderTabs();saveWorkspaceMeta();
+});
+$("#editorSplit").addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes(ABA_TIPO)){e.preventDefault();e.dataTransfer.dropEffect="copy";}});
+$("#editorSplit").addEventListener("drop",e=>{
+  const p=e.dataTransfer.getData(ABA_TIPO);if(!p)return;
+  e.preventDefault();e.stopPropagation();abrirAoLado(p);
+});
+
+/* --- comparar dois arquivos --- */
+let paraComparar=null;
+function selecionarParaComparar(p){paraComparar=p;toast("Escolhido para comparar: "+p+". Agora, no outro arquivo: “Comparar com o selecionado”.");}
+function compararCom(p){
+  const a=fileByPath(paraComparar),b=fileByPath(p);
+  if(!a||!b||a===b){toast("Escolha antes um arquivo com “Selecionar para comparar”.");return;}
+  mostrarDiff(paraComparar+"  ↔  "+p,a.content,b.content,p);
+}
+
+/* --- prévia de Markdown ao lado (sem HTML do arquivo: o texto é escapado antes) --- */
+function urlSegura(u,soImagem){
+  const s=String(u).replace(/&amp;/g,"&");
+  if(/^\s*(javascript|data|vbscript):/i.test(s))return false;
+  return soImagem?/^https?:\/\//i.test(s):/^(https?:|mailto:|#|\.{0,2}\/|[\w.-]+(\/|$|#|\?))/i.test(s);
+}
+function mdParaHtml(md){
+  const linhas=String(md).replace(/\r\n?/g,"\n").split("\n"),out=[];let i=0;
+  const inline=t=>{
+    let s=esc(t);const cod=[];
+    s=s.replace(/`([^`]+)`/g,(_,c)=>{cod.push(c);return "\u0001"+(cod.length-1)+"\u0001";});
+    s=s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,alt,u)=>urlSegura(u,true)?'<img alt="'+alt+'" src="'+u+'">':"["+alt+"]");
+    s=s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,txt,u)=>urlSegura(u)?'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+txt+"</a>":txt);
+    s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/__([^_]+)__/g,"<strong>$1</strong>");
+    s=s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g,"$1<em>$2</em>").replace(/(^|[^\w])_([^_\s][^_]*?)_(?![\w])/g,"$1<em>$2</em>");
+    s=s.replace(/~~([^~]+)~~/g,"<del>$1</del>");
+    return s.replace(/\u0001(\d+)\u0001/g,(_,n)=>"<code>"+cod[n]+"</code>");
+  };
+  const LISTA=/^\s*([-*+]|\d+[.)])\s+/;
+  while(i<linhas.length){
+    const l=linhas[i];let m;
+    if(/^\s*```/.test(l)){const c=[];i++;while(i<linhas.length&&!/^\s*```/.test(linhas[i]))c.push(linhas[i++]);i++;out.push("<pre><code>"+esc(c.join("\n"))+"</code></pre>");continue;}
+    if((m=l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))){out.push("<h"+m[1].length+">"+inline(m[2])+"</h"+m[1].length+">");i++;continue;}
+    if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){out.push("<hr>");i++;continue;}
+    if(/^\s*>/.test(l)){const q=[];while(i<linhas.length&&/^\s*>/.test(linhas[i]))q.push(linhas[i++].replace(/^\s*>\s?/,""));out.push("<blockquote>"+mdParaHtml(q.join("\n"))+"</blockquote>");continue;}
+    if(LISTA.test(l)){
+      const ord=/^\s*\d/.test(l),itens=[];
+      while(i<linhas.length&&LISTA.test(linhas[i])){
+        let t=linhas[i++].replace(LISTA,"");const tarefa=t.match(/^\[( |x|X)\]\s+/);
+        itens.push("<li>"+(tarefa?'<input type="checkbox" disabled'+(tarefa[1]!==" "?" checked":"")+"> "+inline(t.slice(tarefa[0].length)):inline(t))+"</li>");
+      }
+      out.push((ord?"<ol>":"<ul>")+itens.join("")+(ord?"</ol>":"</ul>"));continue;
+    }
+    if(l.includes("|")&&i+1<linhas.length&&/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(linhas[i+1])){
+      const cel=s=>s.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      const cab=cel(l),rows=[];i+=2;
+      while(i<linhas.length&&linhas[i].includes("|")&&linhas[i].trim())rows.push(cel(linhas[i++]));
+      out.push("<table><thead><tr>"+cab.map(c=>"<th>"+inline(c)+"</th>").join("")+"</tr></thead><tbody>"+rows.map(r=>"<tr>"+r.map(c=>"<td>"+inline(c)+"</td>").join("")+"</tr>").join("")+"</tbody></table>");
+      continue;
+    }
+    if(!l.trim()){i++;continue;}
+    const par=[linhas[i++]];
+    while(i<linhas.length&&linhas[i].trim()&&!/^(#{1,6}\s|\s*```|\s*>)/.test(linhas[i])&&!LISTA.test(linhas[i]))par.push(linhas[i++]);
+    out.push("<p>"+par.map(inline).join(" ")+"</p>");
+  }
+  return out.join("\n");
+}
+let mdTimer=0;
+function previaMdAberta(){return $("#mdPreview").classList.contains("open");}
+function atualizarPreviaMd(){
+  if(!previaMdAberta())return;
+  const f=activePath&&fileByPath(activePath),corpo=$("#mdPreviewCorpo");
+  if(!f||extOf(activePath)!=="md"){$("#mdPreviewTitulo").textContent="Prévia do Markdown";corpo.innerHTML='<p class="empty-note">Abra um arquivo <b>.md</b> para ver a prévia aqui.</p>';return;}
+  $("#mdPreviewTitulo").textContent="Prévia · "+activePath;
+  corpo.innerHTML=mdParaHtml(f.content);
+}
+function agendarPreviaMd(){if(!previaMdAberta())return;clearTimeout(mdTimer);mdTimer=setTimeout(atualizarPreviaMd,200);}
+function alternarPreviaMd(){
+  const p=$("#mdPreview");
+  p.classList.toggle("open");
+  atualizarPreviaMd();
+  if(editor)setTimeout(()=>editor.layout(),60);
+}
+$("#mdFechar").addEventListener("click",alternarPreviaMd);
+
+/* --- .editorconfig da raiz --- */
+function globParaRegex(g){
+  let re="";
+  for(let i=0;i<g.length;i++){
+    const c=g[i];
+    if(c==="*"){if(g[i+1]==="*"){i++;if(g[i+1]==="/"){i++;re+="(?:.*/)?";}else re+=".*";}else re+="[^/]*";}
+    else if(c==="?")re+="[^/]";
+    else if(c==="{"){const j=g.indexOf("}",i);if(j>i){re+="(?:"+g.slice(i+1,j).split(",").map(x=>x.replace(/[.+^$()|[\]\\]/g,"\\$&").replace(/\*/g,"[^/]*")).join("|")+")";i=j;}else re+="\\{";}
+    else re+=c.replace(/[.+^$()|[\]\\]/g,"\\$&");
+  }
+  return re;
+}
+function casaGlob(g,caminho){
+  g=g.trim().replace(/\\/g,"/");if(!g)return false;
+  if(g.endsWith("/"))g=g.slice(0,-1);
+  const ancorada=g.includes("/");
+  if(g.startsWith("/"))g=g.slice(1);
+  try{return new RegExp((ancorada?"^":"(?:^|/)")+globParaRegex(g)+"(?:/.*)?$","i").test(caminho);}catch(e){return false;}
+}
+function regrasEditorconfig(p){
+  const f=fileByPath(".editorconfig");if(!f||!p)return {};
+  const r={};let secao=null;
+  for(let l of f.content.split(/\r?\n/)){
+    l=l.trim();if(!l||l[0]==="#"||l[0]===";")continue;
+    const s=l.match(/^\[(.*)\]$/);if(s){secao=s[1];continue;}
+    const kv=l.match(/^([^=:]+?)\s*[=:]\s*(.*?)\s*$/);if(!kv||secao===null)continue;
+    if(casaGlob(secao,p))r[kv[1].toLowerCase()]=kv[2].toLowerCase();
+  }
+  return r;
+}
+function aplicarEditorconfig(p,m){
+  if(!m)return;
+  const ec=regrasEditorconfig(p),o={};
+  if(ec.indent_style==="space"||ec.indent_style==="tab")o.insertSpaces=ec.indent_style==="space";
+  const tam=parseInt(ec.indent_size==="tab"||!ec.indent_size?ec.tab_width:ec.indent_size,10);
+  if(tam>0){o.tabSize=tam;o.indentSize=tam;}
+  if(Object.keys(o).length)m.updateOptions(o);
+}
+/* ao salvar (Ctrl+S): fim de linha, espaços no fim e linha final (Ajustes ou .editorconfig) */
+function aplicarAoSalvar(p){
+  const m=p&&models.get(p);if(!m||!monacoReady)return;
+  const ec=regrasEditorconfig(p);
+  const tirar=ec.trim_trailing_whitespace?ec.trim_trailing_whitespace==="true":!!ncSettings.trimTrailing;
+  const final=ec.insert_final_newline?ec.insert_final_newline==="true":!!ncSettings.finalNewline;
+  if(ec.end_of_line==="lf"||ec.end_of_line==="crlf"){
+    const crlf=ec.end_of_line==="crlf";
+    if((m.getEOL()==="\r\n")!==crlf)m.pushEOL(crlf?monaco.editor.EndOfLineSequence.CRLF:monaco.editor.EndOfLineSequence.LF);
+  }
+  const edits=[],n=m.getLineCount();
+  if(tirar&&extOf(p)!=="md")for(let l=1;l<n;l++){const t=m.getLineContent(l),x=t.match(/[ \t]+$/);if(x)edits.push({range:new monaco.Range(l,t.length-x[0].length+1,l,t.length+1),text:""});}
+  const ult=m.getLineContent(n),sobra=tirar&&extOf(p)!=="md"?(ult.match(/[ \t]+$/)||[""])[0]:"";
+  const precisaFinal=final&&ult.length>sobra.length;
+  if(sobra||precisaFinal)edits.push({range:new monaco.Range(n,ult.length-sobra.length+1,n,ult.length+1),text:precisaFinal?m.getEOL():""});
+  if(edits.length)m.pushEditOperations([],edits,()=>null);
+}
+
+/* --- fim de linha e codificação na barra de status --- */
+function renderStatusEol(){
+  const b=$("#statusEol");if(!b)return;
+  const m=activePath&&!imagemAtiva&&models.get(activePath);
+  b.hidden=!m;
+  if(m)b.textContent=m.getEOL()==="\r\n"?"CRLF":"LF";
+}
+$("#statusEol").addEventListener("click",()=>{
+  const m=activePath&&models.get(activePath);if(!m)return;
+  const r=$("#statusEol").getBoundingClientRect();
+  abrirCtxMenu(r.left,r.top-80,[
+    {rotulo:"LF (Linux, Mac, Git)",acao:()=>{m.pushEOL(monaco.editor.EndOfLineSequence.LF);renderStatusEol();toast("Fim de linha: LF. Salve para gravar.");}},
+    {rotulo:"CRLF (Windows)",acao:()=>{m.pushEOL(monaco.editor.EndOfLineSequence.CRLF);renderStatusEol();toast("Fim de linha: CRLF. Salve para gravar.");}}]);
+});
+$("#statusLang").setAttribute("role","button");$("#statusLang").tabIndex=0;
+$("#statusLang").title="Codificação do arquivo: toque para trocar";
+function menuCodificacao(){
+  const f=activePath&&fileByPath(activePath);if(!f)return;
+  const r=$("#statusLang").getBoundingClientRect();
+  const trocar=(bom,enc,nome)=>{delete f.bom;delete f.encoding;if(bom)f.bom=true;if(enc)f.encoding=enc;markDirty(f.path);renderTabs();toast("Codificação: "+nome+". Salve para gravar.");};
+  abrirCtxMenu(r.left,r.top-110,[
+    {rotulo:"UTF-8",acao:()=>trocar(false,null,"UTF-8")},
+    {rotulo:"UTF-8 com BOM",acao:()=>trocar(true,null,"UTF-8 com BOM")},
+    {rotulo:"Windows-1252 (projetos antigos)",acao:()=>trocar(false,"windows-1252","Windows-1252")}]);
+}
+$("#statusLang").addEventListener("click",menuCodificacao);
+$("#statusLang").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();menuCodificacao();}});
+
+/* --- zoom da interface (letras do app e do editor) --- */
+function fatorZoom(){const z=Number(ncSettings.zoom)||0;return Math.round((1+z*0.1)*100)/100;}
+function mudarZoom(passo){
+  ncSettings.zoom=passo===0?0:Math.max(-3,Math.min(6,(Number(ncSettings.zoom)||0)+passo));
+  saveSettings();toast("Zoom: "+Math.round(fatorZoom()*100)+"%");
+}
+
+/* --- busca com filtros (incluir/excluir, maiúsculas, palavra inteira, regex) --- */
+const buscaOpc={caixa:false,palavra:false,regex:false};
+function criarBuscador(q){
+  if(!q)return null;
+  let fonte=buscaOpc.regex?q:q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  if(buscaOpc.palavra)fonte="(?<![\\p{L}\\p{N}_])(?:"+fonte+")(?![\\p{L}\\p{N}_])";
+  try{return new RegExp(fonte,"gu"+(buscaOpc.caixa?"":"i"));}catch(e){return {erro:e.message};}
+}
+function arquivoNaBusca(p){
+  const inc=$("#buscaIncluir").value.split(",").map(s=>s.trim()).filter(Boolean);
+  const exc=$("#buscaExcluir").value.split(",").map(s=>s.trim()).filter(Boolean);
+  if(inc.length&&!inc.some(g=>casaGlob(g,p)))return false;
+  return !exc.some(g=>casaGlob(g,p));
+}
+for(const [id,chave] of [["#buscaCaixa","caixa"],["#buscaPalavra","palavra"],["#buscaRegex","regex"]]){
+  $(id).addEventListener("click",()=>{buscaOpc[chave]=!buscaOpc[chave];$(id).setAttribute("aria-pressed",String(buscaOpc[chave]));if($("#searchInput").value.trim())runSearch();else updateReplaceCount();});
+}
+["#buscaIncluir","#buscaExcluir"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter")runSearch();}));
+["#buscaIncluir","#buscaExcluir"].forEach(id=>$(id).addEventListener("input",()=>{if($("#searchInput").value.trim().length>=2)runSearch();}));
+
+/* ---------- Fase 12: histórico local do arquivo (Linha do tempo) ----------
+   A cada salvamento guarda uma versão do arquivo num banco próprio do
+   IndexedDB ("nosso-code-historico"), sem Git. Salvamentos seguidos em menos
+   de 30 s viram uma versão só (o salvar automático não enche o histórico).
+   Limites: 50 versões por arquivo e 2000 no total / 30 MB; as mais velhas saem. */
+const HIST={db:null,abrindo:null,porArquivo:50,total:2000,bytes:30*1024*1024,juntar:30000};
+function abrirHistorico(){
+  if(HIST.db)return Promise.resolve(HIST.db);
+  if(HIST.abrindo)return HIST.abrindo;
+  HIST.abrindo=new Promise(res=>{
+    try{
+      const r=indexedDB.open("nosso-code-historico",1);
+      r.onupgradeneeded=()=>{const st=r.result.createObjectStore("versoes",{keyPath:"id",autoIncrement:true});st.createIndex("chave","chave");st.createIndex("quando","quando");};
+      r.onsuccess=()=>{HIST.db=r.result;res(HIST.db);};
+      r.onerror=()=>res(null);r.onblocked=()=>res(null);
+    }catch(e){res(null);}
+  });
+  return HIST.abrindo;
+}
+function projetoDoHistorico(){return mode==="folder"?"pasta:"+folderName:mode==="git"&&gitState.repo?"git:"+gitState.repo.full_name:"aparelho";}
+function chaveHistorico(p){return projetoDoHistorico()+"|"+p;}
+async function histTx(modo,fn){
+  const db=await abrirHistorico();if(!db)return null;
+  return new Promise((res,rej)=>{
+    const tx=db.transaction("versoes",modo),st=tx.objectStore("versoes");let out;
+    Promise.resolve(fn(st)).then(v=>{out=v;},rej);
+    tx.oncomplete=()=>res(out);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error);
+  });
+}
+async function versoesDoArquivo(p){
+  const lista=await histTx("readonly",st=>idbReq(st.index("chave").getAll(chaveHistorico(p))))||[];
+  return lista.sort((a,b)=>b.quando-a.quando);
+}
+let histFila=Promise.resolve();
+function registrarHistorico(caminhos,motivo){
+  histFila=histFila.then(async()=>{
+    for(const p of caminhos){
+      const f=fileByPath(p);if(!f)continue;
+      try{await guardarVersao(p,f.content,motivo||"salvo");}catch(e){}
+    }
+    await limparHistorico().catch(()=>{});
+    if($("#expTimeline")&&$("#expTimeline").open&&caminhos.includes(timelineAlvo()))renderTimeline();
+  });
+  return histFila;
+}
+async function guardarVersao(p,content,motivo){
+  const chave=chaveHistorico(p),agora=Date.now();
+  const ultimas=await versoesDoArquivo(p);
+  const ult=ultimas[0];
+  if(ult&&ult.content===content)return false;
+  await histTx("readwrite",st=>{
+    if(ult&&motivo==="salvo"&&ult.motivo==="salvo"&&agora-ult.quando<HIST.juntar)st.put(Object.assign(ult,{content,quando:agora,tam:content.length}));
+    else st.add({chave,path:p,content,quando:agora,motivo,tam:content.length});
+    /* passa do limite por arquivo: sai a mais velha */
+    for(const v of ultimas.slice(HIST.porArquivo-1))st.delete(v.id);
+  });
+  return true;
+}
+async function limparHistorico(){
+  await histTx("readwrite",async st=>{
+    const todas=await idbReq(st.index("quando").getAll());
+    let n=todas.length,bytes=todas.reduce((s,v)=>s+(v.tam||0)*2,0);
+    for(const v of todas){ // da mais velha para a mais nova
+      if(n<=HIST.total&&bytes<=HIST.bytes)break;
+      st.delete(v.id);n--;bytes-=(v.tam||0)*2;
+    }
+  });
+}
+function quandoLegivel(t){
+  const s=Math.round((Date.now()-t)/1000);
+  if(s<60)return "agora há pouco";
+  if(s<3600)return "há "+plural(Math.round(s/60),"minuto","minutos");
+  if(s<86400)return "há "+plural(Math.round(s/3600),"hora","horas");
+  return new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+let timelineArquivo=null;
+function timelineAlvo(){return timelineArquivo&&fileByPath(timelineArquivo)?timelineArquivo:activePath;}
+const MOTIVO_HIST={salvo:"Salvo","antes de restaurar":"Antes de restaurar","do disco":"Veio do disco"};
+async function renderTimeline(){
+  const box=$("#timelineBox");if(!box)return;
+  const p=timelineAlvo();
+  $("#expTimelineSum").textContent="Linha do tempo"+(p?" · "+nomeDe(p):"");
+  if(!p||!fileByPath(p)){box.innerHTML='<p class="empty-note">Abra um arquivo para ver as versões dele.</p>';return;}
+  const versoes=await versoesDoArquivo(p);
+  if(timelineAlvo()!==p)return;
+  let h="";
+  if(!versoes.length)h+='<p class="empty-note">Ainda sem versões de <b>'+esc(p)+'</b>. Cada vez que o arquivo é salvo, uma versão fica guardada aqui, neste aparelho (sem precisar de Git).</p>';
+  else h+='<ul class="tl-lista">'+versoes.map(v=>'<li><span class="tl-quando" title="'+esc(new Date(v.quando).toLocaleString("pt-BR"))+'">'+esc(quandoLegivel(v.quando))+'</span><span class="tl-motivo">'+esc(MOTIVO_HIST[v.motivo]||v.motivo)+" · "+plural(v.content.split("\n").length,"linha","linhas")+'</span><span class="tl-acoes"><button class="tool-btn" data-tl-comparar="'+v.id+'">Comparar</button><button class="tool-btn" data-tl-restaurar="'+v.id+'">Restaurar</button></span></li>').join("")+"</ul>";
+  if(mode==="git"&&gitState.repo&&gitState.token)h+='<div class="tl-git"><button class="tool-btn" id="tlGit">🌿 Ver os commits deste arquivo no GitHub</button><div id="tlGitBox"></div></div>';
+  box.innerHTML=h;
+  const porId=id=>versoes.find(v=>String(v.id)===String(id));
+  box.querySelectorAll("[data-tl-comparar]").forEach(b=>b.addEventListener("click",()=>{const v=porId(b.dataset.tlComparar),f=fileByPath(p);if(v&&f)mostrarDiff(p+" · versão de "+quandoLegivel(v.quando)+"  ↔  agora",v.content,f.content,p);}));
+  box.querySelectorAll("[data-tl-restaurar]").forEach(b=>b.addEventListener("click",()=>restaurarVersao(p,porId(b.dataset.tlRestaurar))));
+  const g=$("#tlGit");if(g)g.addEventListener("click",()=>commitsDoArquivo(p));
+}
+async function restaurarVersao(p,v){
+  const f=fileByPath(p);if(!f||!v)return false;
+  if(f.content===v.content){toast("O arquivo já está igual a essa versão.");return false;}
+  await guardarVersao(p,f.content,"antes de restaurar"); // dá para voltar atrás
+  openFile(p);
+  const m=models.get(p);
+  if(m)m.pushEditOperations([],[{range:m.getFullModelRange(),text:v.content}],()=>null); // Ctrl+Z também desfaz
+  else{f.content=v.content;markDirty(p);}
+  await renderTimeline();
+  toast("Restaurada a versão de "+quandoLegivel(v.quando)+". A de antes ficou na linha do tempo.");
+  return true;
+}
+async function commitsDoArquivo(p){
+  const box=$("#tlGitBox");if(!box)return;
+  box.innerHTML='<p class="empty-note">Buscando no GitHub…</p>';
+  try{
+    const full=gitState.repo.full_name;
+    const lista=await gh("/repos/"+full+"/commits?path="+encodeURIComponent(p)+"&sha="+encodeURIComponent(gitState.branch)+"&per_page=15");
+    if(!lista.length){box.innerHTML='<p class="empty-note">Nenhum commit com este arquivo ainda.</p>';return;}
+    box.innerHTML='<ul class="tl-lista">'+lista.map(c=>'<li><span class="tl-quando">'+esc(quandoLegivel(new Date(c.commit.author.date).getTime()))+'</span><span class="tl-motivo">'+esc((c.commit.message||"").split("\n")[0].slice(0,70))+" · "+esc(c.commit.author.name||"")+'</span><span class="tl-acoes"><button class="tool-btn" data-tl-commit="'+esc(c.sha)+'">Comparar</button></span></li>').join("")+"</ul>";
+    box.querySelectorAll("[data-tl-commit]").forEach(b=>b.addEventListener("click",async()=>{
+      try{
+        const d=await gh("/repos/"+full+"/contents/"+p.split("/").map(encodeURIComponent).join("/")+"?ref="+b.dataset.tlCommit);
+        const antes=decodeBytes(b64ToBytes(d.content)).content,f=fileByPath(p);
+        mostrarDiff(p+" · commit "+b.dataset.tlCommit.slice(0,7)+"  ↔  agora",antes,f?f.content:"",p);
+      }catch(e){toast(e.message||"Não consegui buscar essa versão no GitHub.");}
+    }));
+  }catch(e){box.innerHTML='<p class="empty-note">'+esc(e.message||"Não consegui falar com o GitHub.")+'</p>';}
+}
+function verHistorico(p){
+  timelineArquivo=p||activePath;
+  showPanel("files");
+  const d=$("#expTimeline");d.open=true;
+  renderTimeline();
+  d.scrollIntoView({block:"nearest"});
+}
+$("#expTimeline").addEventListener("toggle",()=>{if($("#expTimeline").open)renderTimeline();});
 
 /* ---------- painéis de baixo (console da prévia e Saída do .NET) com altura livre ---------- */
 const PANE_ALT={consolePane:190,runPane:230},PANE_ALT_MIN=90;
@@ -6056,6 +7499,7 @@ window.addEventListener("resize",()=>{for(const id of Object.keys(PANE_ALT)){con
   const saved=lsGet(LS_WS);
   if(saved&&Array.isArray(saved.files)&&saved.files.length){
     files=saved.files;
+    (saved.pastas||[]).forEach(p=>pastas.add(p));
     if(saved.mode==="git")restoreGitState();
     openTabs=(saved.openTabs||[]).filter(p=>fileByPath(p));
     activePath=(saved.activePath&&fileByPath(saved.activePath))?saved.activePath:(openTabs[0]||files[0].path);
@@ -6104,6 +7548,14 @@ window.__nossoCode={
   restoreBackup,restoreBackupById,restoreTrash,backupProject,replaceAllInFiles,countOccurrences,
   buildPreview,isCsharpOnlyProject,companionPingTest,decodeBytes,encodeFile,persist,saveNow,storeGet:k=>lsGet(k),storeSet,storeReady:()=>!!idb,
   get dirty(){return [...dirty];},
+  moverItens,copiarItens,excluirItens,renomearItem,colar,copiarParaArea,oferecerAbrirPasta,soltarDeFora,gravarSoltos,
+  get selecao(){return [...selecao];},
+  versoesDoArquivo,restaurarVersao,verHistorico,registrarHistorico,renderTimeline,HIST,
+  abrirPrevia,alternarFixada,mostrarDiff,compararCom,selecionarParaComparar,mdParaHtml,alternarPreviaMd,regrasEditorconfig,aplicarAoSalvar,mudarZoom,criarBuscador,
+  get abaPrevia(){return abaPrevia;},get abasFixadas(){return [...abasFixadas];},get openTabs(){return openTabs.slice();},
+  abrirImagem,decorarArvore,ligarFiltroArvore,calcularGitPasta,get gitPasta(){return [...gitPasta.mapa];},get imagemAtiva(){return imagemAtiva;},get areaTransf(){return areaTransf;},
+  loadFolder,relerPasta,atualizarExplorador,newFolder,criarFiltroGitignore,vigiaModo,explicarApagado,
+  get pastas(){return [...pastas];},get extrasPasta(){return extrasPasta.slice();},get arquivosIgnorados(){return [...arquivosIgnorados];},
   get comp(){return comp;},get compCfg(){return compCfg;},compPing,compParear,procurarCompanion,setCompPorta,compAparelho,
   runDotnet,pararDotnet,enviarEntrada,compExecutar,compConferirPasta,configurarExecucao,setRunConfig,runOlaMundo,
   abrirPainelDotnet,renderDotnet,textoComando,RE_MSBUILD,projectHasCsharp,TEMPLATES,useTemplate,

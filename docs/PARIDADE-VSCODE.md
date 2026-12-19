@@ -50,6 +50,53 @@ Legenda: ✅ já tem · 🆕 v0.3 · 🔜 próxima etapa · ⛔ limite do navega
 | PWA instalável + offline | 🆕 | Manifest, ícones, service worker, aviso de atualização em um clique direto à última |
 | Atualização automática | 🆕 | Banner de nova versão, salva antes, nunca recarrega no meio do trabalho |
 
+## Análise de 18/12/2026 (v0.5.2): o que ainda falta
+
+Relato do Eder: criar uma pasta ou um projeto pela linha de comandos não
+aparece no Explorador (só reabrindo a pasta do PC) e não dá para arrastar
+arquivo para dentro de uma pasta. O passo a passo para resolver está nas
+**Fases 8 a 16** de [PROXIMOS-PASSOS.md](PROXIMOS-PASSOS.md).
+
+### Causa dos dois problemas (no `nosso-code-simulador.html`)
+
+1. **A pasta é lida uma vez só.** `loadFolder()` lê o disco ao abrir a
+   pasta. Depois disso, só `recarregarDoDisco()` relê, e apenas depois de
+   `dotnet new/sln/add` rodados pelo terminal do próprio Nosso Code ou pelos
+   assistentes. O que muda por fora (Windows Terminal, Explorador do Windows,
+   Visual Studio, `git` CLI) fica invisível: não há vigia da pasta, botão
+   ↻ Atualizar nem releitura ao voltar para a janela.
+2. **Pasta vazia nunca aparece.** `renderTree()` monta a árvore a partir dos
+   caminhos dos arquivos; pasta sem arquivo não existe para ela. Também não
+   há botão **Nova pasta** (só "pasta/arquivo" no Novo arquivo).
+3. **Filtros escondem coisas sem avisar.** `walkFolder()` pula `SKIP_DIRS`
+   (`bin`, `obj`, `.vs`…), aceita só as extensões de `TEXT_EXTS` (some
+   `.editorconfig`, `.png`, `.ico`…), para em 400 arquivos e 8 níveis.
+4. **Não existe arrastar e soltar.** Nenhum `dragstart`/`drop` no app: nem
+   mover dentro da árvore, nem soltar arquivos vindos do Windows, nem soltar
+   uma pasta para abri-la.
+5. **Extra:** no modo pasta do PC, **Renomear e Excluir ficam desligados**
+   (menu de contexto com `desligado:pasta`, F2/Delete bloqueados).
+
+### O que falta, por área
+
+Legenda: 🌐 dá no navegador · 🔌 precisa do Companion
+
+| Área | Falta | Onde | Fase |
+|---|---|---|---|
+| Explorador | ↻ Atualizar, releitura ao voltar para a janela, vigia automática (`FileSystemObserver`, com conferência periódica onde não houver) | 🌐 | 8 |
+| Explorador | Pastas vazias, Nova pasta, binários visíveis (apagados), respeitar `.gitignore`, limite configurável | 🌐 | 8 |
+| Explorador | Renomear, excluir e mover no modo pasta; arrastar e soltar (dentro da árvore, vindo do Windows, pasta na janela); copiar/recortar/colar/duplicar; seleção múltipla | 🌐 | 9 |
+| Explorador | Cores do Git (M/U/D) e marca de erro nos arquivos; filtro digitando; pastas compactas; seção Editores abertos; visualizar imagens | 🌐 | 10 |
+| Editor | Aba de prévia (itálico), fixar aba, arrastar abas, comparar dois arquivos, prévia de Markdown | 🌐 | 11 |
+| Editor | Sticky scroll, cores nos pares de chaves, guias de indentação, mostrar espaços, remover espaços no fim e nova linha final ao salvar, CRLF/LF na barra, `.editorconfig`, zoom da interface | 🌐 | 11 |
+| Busca | Filtros incluir/excluir por padrão (`src/**`, `*.cs`) | 🌐 | 11 |
+| Histórico | Histórico local por arquivo (Timeline) com comparar e restaurar | 🌐 | 12 |
+| Terminal | Vigia da pasta pelo Companion, terminal livre (git, npm, mkdir…), revelar no Explorador do Windows, abrir terminal externo | 🔌 | 13 |
+| Git | Git sobre a pasta local (`.git` real): log com gráfico, blame, stash, merge e conflitos | 🔌 | 14 |
+| Depuração | Depurador C# (netcoredbg/DAP), `launch.json`, `tasks.json` | 🔌 | 15 |
+| Linguagem | IntelliSense C# completo (Roslyn), CodeLens, dicas inline, refatorações, Ctrl+. | 🔌 | 16 |
+| Ambiente | Várias pastas num projeto, perfil sincronizado, Live Share P2P, notebooks | 🌐 | depois |
+
 ## Fases seguintes para uso profissional
 
 1. **Motor de extensões web** (`monaco-vscode-api` + Open VSX): Prettier,

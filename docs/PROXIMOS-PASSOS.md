@@ -1,4 +1,4 @@
-# Próximos passos: Companion e execução de C#
+# Próximos passos: Companion, C# e paridade com o VS Code
 
 Roteiro de trabalho em fases. Para avançar, numa conversa nova, peça:
 
@@ -8,6 +8,15 @@ Ao terminar uma fase, marque `[x]` no status dela e anote o que ficou
 decidido em **Decisões tomadas**, logo abaixo. Isso mantém este arquivo como
 a fonte da verdade entre as conversas.
 
+- **Fases 0 a 7:** Companion e execução de C# (feitas, com testes manuais
+  pendentes nas Fases 1 e 3).
+- **Fases 8 a 16:** paridade com o VS Code, começando pelo Explorador (8 a 12
+  feitas na v0.6.1, com teste manual pendente). O
+  diagnóstico que deu origem a elas está em
+  [`PARIDADE-VSCODE.md`](PARIDADE-VSCODE.md), seção **Análise de
+  18/12/2026**. As Fases 8 a 12 rodam só no navegador; da 13 em diante
+  precisam do Companion.
+
 ---
 
 ## Contexto para quem chega agora
@@ -15,8 +24,7 @@ a fonte da verdade entre as conversas.
 - **Nosso Code** é um editor de código no navegador (PWA), feito com o Monaco
   (o motor do VS Code). App principal: `nosso-code-simulador.html`, arquivo
   único. Publicado em `ederdandan.github.io/nosso-code`.
-- **Versão atual: v0.5.0** (Fases 5, 6 e 7: Requisições e `.http`, painel
-  Testes, Novo projeto .NET/referência/NuGet/terminal dotnet). Companion
+- **Versão atual: v0.6.1** (Fases 8 a 12: Explorador e editor no nível do VS Code, histórico local). Companion
   0.2.0. O projeto do usuário fica no IndexedDB e o modo pasta usa a
   File System Access API.
 - **Hoje o app executa:** HTML, CSS e JS, na prévia (iframe isolado) com
@@ -232,6 +240,118 @@ a fonte da verdade entre as conversas.
     `<form>` não dispara `submit`).
   - Testes: xUnit 115 (+26), `tests/run-validacao-tests.js` (20 cenários,
     34 verificações) no `npm test`.
+
+- 18/12/2026 (Fases 8 e 9, v0.5.4; as duas saíram juntas):
+  - **Vigia da pasta:** `FileSystemObserver` quando o navegador tem e aceita
+    o handle; senão, conferência a cada 4 s com a janela visível
+    (`vigiaModo()` diz qual está valendo). Também relê ao voltar para a janela
+    (no mínimo 2 s entre leituras) e no **↻ Atualizar** (cabeçalho, menu de
+    contexto e paleta). A releitura (`relerPasta`) entra na **mesma fila das
+    gravações** (`enfileirarGravacao`), então nunca lê no meio de um
+    salvamento. Arquivo com a mesma data no disco não é lido de novo
+    (`skipped.reuso`).
+  - Arquivo aberto **sem** alteração é trocado pela versão do disco em
+    silêncio; **com** alteração não salva, abre o aviso de conflito que já
+    existia (`askFolderConflict`). `aplicarDoDisco` nunca mais sobrescreve
+    texto não salvo.
+  - **Nada some sem avisar:** binário (pela extensão ou por ter byte zero),
+    arquivo acima de 512 KB, ilegível, pastas geradas (`SKIP_DIRS`) e pastas
+    do `.gitignore` da raiz aparecem **apagados** (`extrasPasta`); tocar
+    explica. Arquivo que o `.gitignore` ignora abre normalmente, só apagado.
+    `.git` não aparece (como no VS Code). O `.gitignore` aceita `*`, `**`,
+    `?`, `[...]`, `!`, `/` no começo e no fim (`criarFiltroGitignore`).
+  - **Pastas vazias** aparecem (`pastas`); fora do modo pasta ficam guardadas
+    no projeto (`snap.pastas`). **Nova pasta** no cabeçalho, no menu e na
+    paleta. Abrir uma pasta vazia do PC agora funciona.
+  - Limite de arquivos lidos da pasta nos Ajustes (400/1000/2000/5000,
+    `folderMaxFiles`).
+  - **Mexer em arquivos em todos os modos**, inclusive pasta do PC:
+    renomear (arquivo e pasta, aceita mudar de pasta), mover, excluir,
+    copiar/recortar/colar (Ctrl+C/X/V com a árvore em foco), duplicar,
+    "Mover para…". Mover usa `handle.move()`; se falhar e nada tiver mudado,
+    copia e apaga. Renomear só maiúscula/minúscula passa por nome provisório
+    (no Windows é o mesmo arquivo). Nome repetido: pergunta "Substituir" ou
+    "Pular esses"; o substituído vai para a lixeira. Copiar com nome
+    repetido vira "nome (cópia).ext", "(cópia 2)"…
+  - **Excluir na pasta do PC** pede confirmação; os de texto vão para a
+    lixeira do projeto (agora até 60 itens, `LIXEIRA_MAX`) e uma cópia de
+    tudo, binários inclusive, fica na memória (até 50 MB) para o
+    **Desfazer**. Fora da pasta do PC, excluir um arquivo só continua sem
+    pergunta (com Desfazer); pasta ou vários itens perguntam.
+  - Fora da pasta do PC, mover ou excluir arquivos **não apaga a pasta**
+    deles (fica vazia, como no VS Code).
+  - **Arrastar** com mouse/caneta (`pointer:fine`); destaque da pasta de
+    destino; pasta recolhida abre depois de 600 ms em cima; Ctrl ao soltar =
+    copiar; soltar no vazio = raiz. **Seleção múltipla** com Ctrl+clique e
+    Shift+clique. No celular, **segurar o dedo** abre o menu (com "Mover
+    para…").
+  - **Soltar do Windows** na árvore: `getAsFileSystemHandle()` (pastas
+    inteiras, sem `bin`/`obj`/`node_modules`/`.git`), senão
+    `webkitGetAsEntry()`, senão o `File`. Fora da pasta do PC só entra texto.
+    **Soltar uma pasta fora da árvore** oferece abrir como projeto; arquivos
+    soltos fora da árvore vão para a raiz.
+  - Com a árvore em foco, F2, Delete, Ctrl+C/X/V, Enter e setas são dela: o
+    atalho global (F2 = renomear símbolo) não rouba mais.
+  - Testes: `tests/run-v053-tests.js` (34) e `tests/run-v054-tests.js` (44),
+    com a pasta falsa em memória `tests/pasta-falsa.js` (serve para as
+    próximas fases).
+
+- 18/12/2026 (Fases 10, 11 e 12, v0.6.1; as três saíram juntas):
+  - **Cores do Git na pasta do PC sem Companion:** o app lê o `.git/index`
+    (versões 2 e 3) e compara o SHA-1 do blob de cada arquivo de texto: M =
+    diferente do que está preparado no Git, U = fora do index (menos o que o
+    `.gitignore` ignora). CRLF no disco com LF no Git (core.autocrlf) não
+    conta. Index versão 4, arquivo excluído (D) e status completo ficam para
+    o Git pelo Companion (Fase 14). No modo Git, as cores vêm da base do
+    GitHub (`computeGitChanges`). Pastas herdam a cor.
+  - **Problemas na árvore:** número de erros/avisos ao lado do nome (vermelho
+    / amarelo), e a pasta ganha um ●. Atualiza junto com os marcadores do
+    Monaco.
+  - **Filtro digitando** com a árvore em foco (marca o trecho achado; Esc ou
+    × limpa). **Pastas compactas** ligadas por padrão (Ajustes:
+    `compactFolders`). **Editores abertos** recolhível no topo do Explorador,
+    lembrado no aparelho.
+  - **Imagens** (png, jpg, gif, svg, ico, webp, bmp, avif) abrem numa aba
+    própria com tamanho em pixels, só na pasta do PC (é onde os bytes estão).
+    SVG é mostrado em `<img>`, então script dentro dele não roda.
+  - **Aba de prévia** (Ajustes: `previewTabs`): um clique no Explorador abre
+    em itálico e o próximo troca; dois cliques, editar ou fixar tornam a aba
+    normal. **Fixar** (📌, ficam à esquerda; o × vira 📌 e desafixa),
+    **arrastar abas** para reordenar ou para o editor (abre dividido), botão
+    do meio fecha, menu de contexto da aba (fechar outras/à direita, abrir
+    ao lado, comparar, revelar).
+  - **Comparar dois arquivos** usa o mesmo diff do Git (`mostrarDiff`). Achado
+    no caminho: o diff descartava os modelos antes de trocar e o Monaco dava
+    erro na segunda vez; agora descarta depois.
+  - **Prévia de Markdown** ao lado (Ctrl+Shift+V e Ctrl+K V), com conversor
+    próprio: o texto é escapado antes, link só `http(s)`, `mailto`, âncora ou
+    relativo, imagem só `http(s)`. Nada de HTML do arquivo entra na página.
+  - **Ajustes novos** ligados ao Monaco: rolagem fixa, cores nos pares, guias
+    de indentação, mostrar espaços; **ao salvar com Ctrl+S** (não no salvar
+    automático): tirar espaços do fim (menos em `.md`) e garantir linha
+    final. O **`.editorconfig` da raiz** manda na indentação (ao abrir) e em
+    `end_of_line`, `trim_trailing_whitespace` e `insert_final_newline` (ao
+    salvar).
+  - **Barra de status:** botão LF/CRLF (troca o fim de linha) e a codificação
+    clicável (UTF-8, UTF-8 com BOM, Windows-1252).
+  - **Zoom** (Ctrl+= / Ctrl+- / Ctrl+0) = letras da interface (`--ui-scale`)
+    e do editor, de 70% a 160%, guardado nos Ajustes. Não usa `zoom` do CSS
+    para não desalinhar o cursor do Monaco.
+  - **Busca:** Aa (maiúsculas), palavra inteira (com letras acentuadas), regex
+    (no substituir, `$1` funciona), "incluir" e "excluir" com glob, separados
+    por vírgula (`src/**`, `*.cs`, `testes/`).
+  - **Linha do tempo:** banco próprio no IndexedDB (`nosso-code-historico`),
+    para não mexer na versão do banco principal. Guarda a cada salvamento,
+    junta salvamentos com menos de 30 s, 50 versões por arquivo, 2000 no
+    total / 30 MB. Separada por projeto (aparelho, Git, pasta). Comparar e
+    Restaurar (desfaz com Ctrl+Z; a versão de antes fica guardada se ainda
+    não estava). No modo Git, botão para ver os commits do arquivo no GitHub
+    e comparar.
+  - Testes: `run-v055-tests.js` (21), `run-v060-tests.js` (31) e
+    `run-v061-tests.js` (13).
+  - **Fases 13 a 16 ficaram para conversas próprias:** precisam do Companion
+    (ConPTY + xterm.js, `git` da máquina, netcoredbg/DAP, Roslyn) e de teste
+    no PC. Não cabe fazer às pressas sem fingir que funciona.
 
 ---
 
@@ -504,13 +624,228 @@ classlib + console + testes ligados e um pacote NuGet, e rodar os testes.
 
 ---
 
+## Fase 8: Explorador sempre em dia
+
+Status: [x] (saiu junto com a Fase 9, na v0.5.4; teste manual no PC pendente)
+
+**Objetivo:** o que muda na pasta por fora (Windows Terminal, Explorador do
+Windows, Visual Studio, `git`) aparece no Nosso Code sem reabrir a pasta.
+Resolve o relato "criei pasta/projeto pela linha de comandos e não apareceu".
+
+Entregas:
+- Botão **↻ Atualizar** no cabeçalho do Explorador (ao lado de Recolher) e
+  item no menu de contexto e na paleta. Usa `recarregarDoDisco()`.
+- **Releitura ao voltar para a janela** (`focus`/`visibilitychange`), com
+  intervalo mínimo para não reler a cada clique.
+- **Vigia automática** com `FileSystemObserver` (Chrome/Edge) sobre
+  `folderDirHandle`. Onde não existir: conferência leve a cada poucos
+  segundos só com a janela visível (compara nomes e `lastModified`, sem ler
+  conteúdo à toa).
+- Arquivo **aberto e sem alteração** que mudou no disco: troca sozinho pela
+  versão do disco (como o VS Code). Com alteração não salva: mantém o aviso de
+  conflito que já existe (`askFolderConflict`).
+- **Pastas vazias** aparecem: `walkFolder()` devolve também a lista de pastas
+  e `renderTree()` passa a desenhar pastas sem arquivo.
+- Botão **Nova pasta** (ícone no cabeçalho e no menu de contexto); no modo
+  pasta cria de verdade com `getDirectoryHandle({create:true})`, nos outros
+  modos guarda a pasta no projeto.
+- **Nada some sem avisar:** binários e extensões fora de `TEXT_EXTS`
+  aparecem apagados na árvore (abrir explica que não é texto); pastas
+  puladas (`bin`, `obj`…) aparecem recolhidas e apagadas com a explicação;
+  respeitar o `.gitignore` da raiz; limite de 400 arquivos ajustável nos
+  Ajustes, com o aviso atual.
+
+Testes: suíte nova `tests/run-v053-tests.js` com pasta falsa em memória
+(criar arquivo e pasta "por fora" → aparece após foco/↻/vigia; pasta vazia
+aparece; arquivo aberto sem alteração é trocado; com alteração pede
+conflito; binário aparece apagado).
+
+**Pronto quando:** no PC, com a pasta aberta, `mkdir teste` e
+`dotnet new console -n X` rodados no Windows Terminal aparecem no
+Explorador em poucos segundos, sem reabrir nada.
+
+---
+
+## Fase 9: mexer em arquivos na pasta do PC e arrastar e soltar
+
+Status: [x] (v0.5.4; teste manual no PC pendente)
+
+**Objetivo:** fazer no Explorador tudo o que se faz no do VS Code com
+arquivos, inclusive na pasta real do PC.
+
+Entregas:
+- **Renomear, excluir e mover no modo pasta** (hoje desligados). Mover e
+  renomear com `handle.move()` quando houver; senão, copiar e apagar o
+  original. Excluir manda uma cópia para a lixeira do projeto antes de
+  `removeEntry()`, com Desfazer. Vale para arquivo **e pasta** (renomear
+  pasta atualiza abas e caminhos de tudo dentro).
+- **Arrastar dentro da árvore**: arquivo ou pasta solto sobre uma pasta (ou
+  na raiz) é movido, com destaque da pasta de destino, abertura automática
+  de pasta recolhida após segurar em cima e confirmação ao mover para fora
+  da pasta atual se houver arquivo com o mesmo nome.
+- **Soltar arquivos e pastas vindos do Windows** na árvore: gravados na pasta
+  onde soltou (`DataTransferItem.getAsFileSystemHandle()`; em modo
+  aparelho/Git, lidos como texto). Pergunta antes de substituir.
+- **Soltar uma pasta na janela** (fora da árvore): oferece abri-la como
+  projeto, como o VS Code.
+- **Copiar, recortar, colar e duplicar** (Ctrl+C/X/V na árvore, menu de
+  contexto), com "(cópia)" no nome quando já existir.
+- **Seleção múltipla** (Ctrl+clique, Shift+clique) para mover, excluir e
+  copiar vários de uma vez.
+- No celular: segurar o dedo abre o menu "Mover para…" (arrastar com o dedo
+  não é confiável).
+
+Testes: `tests/run-v054-tests.js` (renomear/mover/excluir no modo pasta com
+handles falsos, arrastar com `DragEvent` sintético, soltar arquivo externo,
+colar com nome repetido, desfazer exclusão).
+
+**Pronto quando:** na pasta real do PC dá para arrastar um `.cs` de uma
+pasta para outra, arrastar um arquivo do Explorador do Windows para dentro
+de uma pasta do projeto, renomear e excluir com Desfazer, e o disco
+confere.
+
+---
+
+## Fase 10: Explorador completo
+
+Status: [x] (saiu na v0.6.1, junto com as Fases 11 e 12; teste manual pendente)
+
+Entregas:
+- **Cores do Git** na árvore (M modificado, U novo, D excluído), herdando na
+  pasta, nos modos Git e pasta.
+- **Marca de erro/aviso** nos arquivos e pastas com Problemas.
+- **Filtro digitando** com a árvore em foco (como o VS Code).
+- **Pastas compactas** (`src/app/models` numa linha quando só têm uma
+  subpasta), com opção nos Ajustes.
+- Seção **Editores abertos** no topo do Explorador (recolhível).
+- **Visualizar imagens** (png, jpg, gif, svg, ico, webp) numa aba própria.
+
+**Pronto quando:** num projeto Git, os arquivos alterados aparecem
+coloridos, os com erro marcados, e uma imagem abre ao clicar.
+
+---
+
+## Fase 11: editor no nível do VS Code
+
+Status: [x] (v0.6.1; teste manual pendente)
+
+Entregas:
+- **Aba de prévia**: um clique abre em itálico e é substituída pelo próximo;
+  dois cliques ou editar fixa. **Fixar aba** (📌) e **arrastar abas** para
+  reordenar ou mandar para o outro lado da divisão.
+- **Comparar dois arquivos** (menu de contexto "Selecionar para comparar" /
+  "Comparar com o selecionado"), com o diff do Monaco.
+- **Prévia de Markdown** ao lado (Ctrl+Shift+V e Ctrl+K V).
+- Opções novas nos Ajustes, ligadas ao Monaco: rolagem fixa do cabeçalho
+  (sticky scroll), cores nos pares de chaves, guias de indentação, mostrar
+  espaços, remover espaços no fim da linha e garantir linha final ao salvar.
+- **Fim de linha CRLF/LF** e codificação na barra de status, clicáveis para
+  trocar; ler o `.editorconfig` (indentação, fim de linha, linha final).
+- **Zoom da interface** (Ctrl + / Ctrl − / Ctrl 0).
+- **Busca em todos os arquivos com filtros** "incluir" e "excluir"
+  (`src/**`, `*.cs`) e uso de expressão regular, maiúsculas e palavra
+  inteira, como no VS Code.
+
+**Pronto quando:** cada item acima funciona no PC e o celular continua
+utilizável (abas e opções novas não quebram o modo teclado).
+
+---
+
+## Fase 12: histórico local do arquivo (Timeline)
+
+Status: [x] (v0.6.1; teste manual pendente)
+
+Entregas:
+- A cada salvamento, guardar uma versão do arquivo no IndexedDB (limite por
+  arquivo e total, com limpeza das mais velhas).
+- Seção **Linha do tempo** no Explorador / menu de contexto "Ver histórico":
+  lista de versões com data, **comparar** com a atual e **restaurar**.
+- Também mostra os commits do Git do arquivo quando houver.
+
+**Pronto quando:** dá para voltar um arquivo para como estava há uma hora,
+sem Git.
+
+---
+
+## Fase 13: Companion 0.3: vigia da pasta e terminal livre
+
+Status: [ ] (Companion 0.3.0, protocolo 2)
+
+**Objetivo:** fechar o buraco "linha de comandos" de vez: qualquer comando, e
+o Companion avisando o app quando o disco muda.
+
+Entregas:
+- **Vigia da pasta** no Companion (`FileSystemWatcher`) com eventos em
+  streaming para o app, que relê só o que mudou. Funciona também fora do
+  Chrome/Edge e no modo projeto do Companion.
+- **Terminal livre**: PTY real (ConPTY no Windows) com xterm.js no painel
+  de baixo, várias abas de terminal, na pasta autorizada. Segurança: só
+  dentro da pasta autorizada, confirmação ao abrir o primeiro terminal da
+  sessão, log local; continua só em `127.0.0.1` com token.
+- **Revelar no Explorador do Windows** e **Abrir no terminal externo** no
+  menu de contexto.
+- Atualizar `docs/COMPANION.md` (riscos do terminal livre) e o assistente.
+
+Testes: xUnit do Companion (vigia, PTY, recusa fora da pasta) e suíte
+`tests/run-companion-terminal-tests.js`.
+
+**Pronto quando:** no terminal do Nosso Code, `git status`, `npm init -y` e
+`mkdir x` funcionam, e a árvore mostra o resultado sozinha.
+
+---
+
+## Fase 14: Git na pasta local
+
+Status: [ ] (depende da Fase 13)
+
+Entregas:
+- No modo pasta com `.git`, o painel Git usa o `git` da máquina pelo
+  Companion (sem token do GitHub): status, diff, commit, push/pull, branch.
+- **Histórico com gráfico**, **blame** na linha (texto apagado no fim da
+  linha), **stash**, **merge** com resolução de conflito no editor
+  (aceitar atual / recebida / ambas).
+
+**Pronto quando:** dá para trabalhar num repositório clonado no PC só pelo
+Nosso Code, incluindo resolver um conflito de merge.
+
+---
+
+## Fase 15: depurador C#
+
+Status: [ ] (depende da Fase 13)
+
+Entregas:
+- netcoredbg via Companion falando DAP: pontos de parada (clique na margem),
+  F5/F10/F11/Shift+F11, variáveis, pilha de chamadas, observação, console
+  de depuração.
+- `launch.json` e `tasks.json` lidos de `.vscode/` (subconjunto) para
+  configurar o que roda.
+
+**Pronto quando:** dá para parar num ponto de parada de uma API ASP.NET,
+ver as variáveis e seguir passo a passo.
+
+---
+
+## Fase 16: linguagem C# completa
+
+Status: [ ] (depende da Fase 13)
+
+Entregas:
+- Servidor de linguagem Roslyn pelo Companion: autocomplete semântico,
+  erros enquanto digita, ir à definição/referências de verdade.
+- **CodeLens** ("3 referências", "rodar teste"), **dicas inline** de
+  parâmetros e tipos, **ações rápidas** (Ctrl+.: usings, gerar método,
+  extrair método, renomear de verdade).
+
+**Pronto quando:** num projeto real, o autocomplete C# conhece as classes do
+projeto e dos pacotes NuGet, e Ctrl+. sugere o `using` que falta.
+
+---
+
 ## Depois (sem ordem definida)
 
-- Terminal livre (PTY + xterm.js): `git`, `npm`, qualquer comando, com
-  confirmação.
-- Depuração C# (breakpoints, passo a passo) via netcoredbg/DAP.
-- IntelliSense C# completo via servidor de linguagem (Roslyn LSP) no
-  Companion.
+- Várias pastas no mesmo projeto (multi-root).
+- Perfil exportável e sincronizado; programar junto (P2P); notebooks.
 - Sem instalar nada: C# de estudo em WebAssembly, Python via Pyodide,
   TypeScript convertido para JS antes da prévia.
 - Dívidas técnicas da auditoria:
