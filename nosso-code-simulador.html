@@ -69,12 +69,53 @@ select.hbtn{appearance:none}
 .tool-btn{min-height:36px;padding:5px 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);font-size:12.5px}
 .tool-btn:hover{border-color:var(--accent)}
 .tool-btn:disabled{opacity:.45;cursor:not-allowed}
-#wsName{padding:0 12px 8px;font-size:12.5px;color:var(--muted);word-break:break-all}
-#tree{overflow:auto;flex:1;padding:2px 6px 16px}
-.tree-row{display:flex;align-items:center;gap:7px;width:100%;text-align:left;padding:6px 8px;border-radius:8px;font-size:13.5px;min-height:34px;color:var(--text)}
+/* Explorador no estilo do VS Code */
+.exp-head{padding:9px 8px 6px 12px}
+.exp-head h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.exp-act{width:26px;height:24px;display:inline-grid;place-items:center;border-radius:5px;color:var(--muted);flex:none;padding:0;background:none}
+.exp-act:hover{background:var(--panel2);color:var(--text)}
+.exp-act:disabled{opacity:.35;cursor:default;background:none}
+.exp-act svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.exp-sec-head{display:flex;align-items:center;padding:0 4px 0 0;min-height:24px;border-top:1px solid var(--border)}
+.exp-sec-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:2px;padding:3px 4px;background:none;color:var(--text);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-align:left}
+.exp-sec-toggle .chev,.tree-row .chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .1s}
+.exp-sec-toggle[aria-expanded="true"] .chev,.tree-row.aberta .chev{transform:rotate(90deg)}
+#wsName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exp-acts{display:flex;gap:1px;opacity:.55;transition:opacity .12s}
+#panel-files:hover .exp-acts,.exp-acts:focus-within{opacity:1}
+#panel-files.proj-fechado #tree{display:none}
+#tree{overflow:auto;flex:1;padding:0 0 16px;outline:none}
+#tree:focus-visible .tree-row.active{outline:1px solid var(--accent);outline-offset:-1px}
+.tree-row{display:flex;align-items:center;gap:4px;width:100%;text-align:left;padding:0 8px 0 4px;border-radius:0;font-size:13px;min-height:22px;height:22px;color:var(--text);background:none;position:relative}
 .tree-row:hover{background:var(--panel2)}
 .tree-row.active{background:var(--soft)}
+.tree-row .guia{width:12px;align-self:stretch;flex:none;border-left:1px solid transparent;margin-left:4px}
+#tree:hover .tree-row .guia{border-left-color:var(--border)}
+.tree-row .sem-chev{width:16px;flex:none}
+.tree-row .ext{min-width:18px;height:16px;flex:none;display:inline-grid;place-items:center;font:700 9px/1 ui-monospace,Consolas,monospace;letter-spacing:-.02em;color:var(--fi,var(--muted));background:none;border-radius:3px}
 .tree-row .fname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.exp-bottom{border-top:1px solid var(--border);flex:none;max-height:45%;overflow:auto}
+.exp-bottom>summary{cursor:pointer;list-style:none;padding:5px 8px 5px 22px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text);position:relative}
+.exp-bottom>summary::-webkit-details-marker{display:none}
+.exp-bottom>summary::before{content:"›";position:absolute;left:9px;top:2px;font-size:15px;transition:transform .1s}
+.exp-bottom[open]>summary::before{transform:rotate(90deg)}
+.exp-bottom #safetyBox{padding:4px 10px 10px}
+#ctxMenu{position:fixed;z-index:90;display:none;min-width:200px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#ctxMenu.open{display:block}
+#ctxMenu button{display:flex;width:100%;justify-content:space-between;gap:16px;text-align:left;padding:5px 10px;border-radius:4px;font-size:13px;background:none;color:var(--text)}
+#ctxMenu button:hover:not(:disabled){background:var(--accent);color:#fff}
+#ctxMenu button:disabled{opacity:.4;cursor:default}
+#ctxMenu button kbd{font:inherit;opacity:.7}
+#ctxMenu hr{border:none;border-top:1px solid var(--border);margin:4px 2px}
+/* painéis de baixo com altura livre */
+#consolePane,#runPane{position:relative}
+.pane-resizer{position:absolute;left:0;right:0;top:-4px;height:8px;cursor:row-resize;z-index:6;touch-action:none}
+.pane-resizer::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:transparent;transition:background .12s}
+.pane-resizer:hover::before,.pane-resizer.arrastando::before,.pane-resizer:focus-visible::before{background:var(--accent)}
+.pane-resizer:focus-visible{outline:none}
+body.redimensionando-v{cursor:row-resize;user-select:none}
+body.redimensionando-v iframe{pointer-events:none}
+@media (max-width:760px){.pane-resizer{display:none}}
 .tree-row .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none;visibility:hidden}
 .tree-row.dirty .dot{visibility:visible}
 .ext{font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;background:var(--panel2);border:1px solid var(--border);color:var(--muted);flex:none;text-transform:uppercase}
@@ -134,12 +175,17 @@ select.hbtn{appearance:none}
 #runPane .pane-head{flex-wrap:wrap;row-gap:4px}
 #runPane .pane-head .tool-btn{text-transform:none;letter-spacing:0}
 #runStatus{text-transform:none;letter-spacing:0;color:var(--text)}
-#runLog{overflow:auto;flex:1;margin:0;padding:8px 12px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--text)}
+#runBody{flex:1;min-height:0;overflow:auto;cursor:text;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.55}
+#runLog{margin:0;padding:8px 12px 0;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--text)}
 #runLog .err{color:var(--danger)}#runLog .info{color:var(--muted)}#runLog .you{color:var(--accent)}
 #runLog .diag{cursor:pointer;text-decoration:underline dotted}
-#runInputRow{display:none;gap:8px;padding:6px 12px;border-top:1px solid var(--border)}
+/* entrada do programa e prompt: linhas do próprio terminal, sem caixa */
+#runInputRow{display:none;gap:6px;padding:0 12px 8px;align-items:center}
 #runInputRow.show{display:flex}
-#runInput{flex:1;min-height:36px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:6px 10px;font-family:ui-monospace,Consolas,monospace}
+#runInput,#termInput{flex:1;min-width:0;min-height:22px;border:none;background:none;color:var(--text);padding:0;font:inherit;outline:none}
+#runInput{color:var(--accent)}
+#btnRunSend{display:none}
+@media (max-width:760px){#btnRunSend{display:inline-flex}}
 .wiz-step{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--panel2)}
 .wiz-step h3{font-size:14px;margin:0 0 6px;display:flex;gap:8px;align-items:center}
 .wiz-step p,.wiz-step li{font-size:13px;line-height:1.55;color:var(--muted)}
@@ -190,10 +236,10 @@ select.hbtn{appearance:none}
 .tst-falha pre{margin:0;background:var(--bg);border:1px solid var(--danger);border-radius:8px;padding:6px 8px;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:200px;overflow:auto;color:var(--text)}
 .tst-pilha{display:block;background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px;padding:3px 0;text-align:left;font-family:ui-monospace,Consolas,monospace;text-decoration:underline dotted}
 /* Fase 7: terminal dotnet e assistentes */
-#termRow{display:none;gap:8px;padding:6px 12px;border-top:1px solid var(--border);align-items:center}
+#termRow{display:none;gap:6px;padding:0 12px 8px;align-items:center}
 #termRow.show{display:flex}
-#termRow .term-prefixo{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted)}
-#termInput{flex:1;min-height:36px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:6px 10px;font-family:ui-monospace,Consolas,monospace}
+#termRow .term-prefixo{color:var(--ok);white-space:nowrap;flex:none}
+#runLog .cmd{color:var(--text);font-weight:600}
 .np-opcoes label{display:block;margin:4px 0}
 #pkLista{max-height:230px;overflow:auto;margin:6px 0}
 .pk-item{display:block;border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin:4px 0;cursor:pointer;font-size:12.5px}
@@ -309,7 +355,7 @@ select.hbtn{appearance:none}
   #mobileNav button{font-size:10.5px}
   body[data-view="editor"] #center{display:flex}
   body[data-view="preview"] #previewPane{display:flex}
-  .tree-row{min-height:46px;font-size:14.5px}
+  .tree-row{min-height:46px;height:auto;font-size:14.5px}
   .tool-btn{min-height:44px}
   #mobileNav{display:flex;background:var(--panel);border-top:1px solid var(--border);flex:none;padding-bottom:env(safe-area-inset-bottom)}
   #mobileNav button{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--muted)}
@@ -348,8 +394,13 @@ select.hbtn{appearance:none}
 body.zen header,body.zen #rail,body.zen #sidebar,body.zen #statusbar,body.zen #mobileNav,body.zen #breadcrumbs{display:none!important}
 body.hide-sidebar #sidebar{display:none!important}
 /* barra lateral com largura livre: arraste a borda (duplo clique volta ao padrão) */
-#sidebarResizer{width:6px;margin-left:-3px;margin-right:-3px;cursor:col-resize;flex:none;position:relative;z-index:5;touch-action:none}
-#sidebarResizer:hover,#sidebarResizer.arrastando,#sidebarResizer:focus-visible{background:var(--accent);opacity:.55;outline:none}
+/* área de pegar com 12 px (fácil de achar), sobre a borda da barra; um "puxador" no meio mostra que dá para arrastar */
+#sidebarResizer{width:12px;margin-left:-6px;margin-right:-6px;cursor:col-resize;flex:none;position:relative;z-index:5;touch-action:none}
+#sidebarResizer::before{content:"";position:absolute;top:0;bottom:0;left:5px;width:2px;background:transparent;transition:background .12s}
+#sidebarResizer::after{content:"";position:absolute;top:50%;left:4px;width:4px;height:36px;margin-top:-18px;border-radius:3px;background:var(--border)}
+#sidebarResizer:hover::before,#sidebarResizer.arrastando::before,#sidebarResizer:focus-visible::before{background:var(--accent)}
+#sidebarResizer:hover::after,#sidebarResizer.arrastando::after,#sidebarResizer:focus-visible::after{background:var(--accent)}
+#sidebarResizer:focus-visible{outline:none}
 body.redimensionando{cursor:col-resize;user-select:none}
 body.redimensionando iframe{pointer-events:none}
 body.hide-sidebar #sidebarResizer,body.zen #sidebarResizer{display:none}
@@ -429,14 +480,14 @@ body{--ui-scale:1}
 body[data-ui="p"]{--ui-scale:.92}body[data-ui="g"]{--ui-scale:1.18}
 #statusbar{font-size:calc(12.5px*var(--ui-scale))}
 .tab{font-size:calc(13px*var(--ui-scale))}
-.tree-row{font-size:calc(13.5px*var(--ui-scale))}
+.tree-row{font-size:calc(13px*var(--ui-scale))}
 .side-head h2{font-size:calc(12px*var(--ui-scale))}
 .tool-btn{font-size:calc(12.5px*var(--ui-scale));min-height:44px}
 .hbtn{font-size:calc(13px*var(--ui-scale))}
 .more-item{font-size:calc(14px*var(--ui-scale))}
 .more-item small{font-size:calc(12px*var(--ui-scale))}
 .plug-card p,.git-card p,.git-note{font-size:calc(12.5px*var(--ui-scale))}
-#wsName{font-size:calc(12.5px*var(--ui-scale))}
+#wsName{font-size:calc(11px*var(--ui-scale))}
 #safetyBox{padding:0 12px 10px;display:flex;flex-direction:column;gap:7px}
 .safety-card{border:1px solid var(--border);background:var(--panel2);border-radius:11px;padding:10px 11px}
 .safety-card h3{font-size:13px;margin-bottom:3px}
@@ -511,16 +562,20 @@ body.simple #simpleBadge{display:inline-block}
 
   <aside id="sidebar">
     <section class="side-panel active" id="panel-files">
-      <div class="side-head"><h2>Arquivos</h2></div>
-      <div id="wsName"></div>
-      <div class="side-tools">
-        <button class="tool-btn" id="btnNewFile">＋ Novo arquivo</button>
-        <button class="tool-btn" id="btnRename">✏️ Renomear</button>
-        <button class="tool-btn" id="btnDelete">🗑 Excluir</button>
-        <button class="tool-btn" id="btnOpenFolder2">📁 Abrir pasta do PC</button>
+      <div class="side-head exp-head"><h2>Explorador</h2><span class="grow"></span>
+        <button class="exp-act" id="btnOpenFolder2" title="Abrir pasta do PC" aria-label="Abrir pasta do PC"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5h4l1.5 1.5h7.5v8h-13z"/></svg></button>
       </div>
-      <div id="safetyBox"></div>
-      <div id="tree" role="tree"></div>
+      <div class="exp-sec-head" id="expProjHead">
+        <button class="exp-sec-toggle" id="expProjToggle" aria-expanded="true"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg><span id="wsName"></span></button>
+        <div class="exp-acts">
+          <button class="exp-act" id="btnNewFile" title="Novo arquivo (aceita pasta/arquivo)" aria-label="Novo arquivo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h6l3 3v10h-9z M9.5 1.5v3h3 M8 7.5v5 M5.5 10h5"/></svg></button>
+          <button class="exp-act" id="btnRename" title="Renomear (F2)" aria-label="Renomear"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l1-3.5 7.5-7.5 2.5 2.5-7.5 7.5z M9.5 4l2.5 2.5"/></svg></button>
+          <button class="exp-act" id="btnDelete" title="Excluir (Delete)" aria-label="Excluir"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11 M6 4V2.5h4V4 M4 4l.7 9.5h6.6L12 4 M6.7 6.5v5 M9.3 6.5v5"/></svg></button>
+          <button class="exp-act" id="btnCollapseAll" title="Recolher todas as pastas" aria-label="Recolher todas as pastas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h9v9h-9z M5.5 7h5 M5.5 13.5h9v-9"/></svg></button>
+        </div>
+      </div>
+      <div id="tree" role="tree" tabindex="0" aria-label="Arquivos do projeto"></div>
+      <details class="exp-bottom" id="expSafety"><summary id="expSafetySum"></summary><div id="safetyBox"></div></details>
     </section>
 
     <section class="side-panel" id="panel-search">
@@ -639,6 +694,7 @@ body.simple #simpleBadge{display:inline-block}
     </div>
     </div>
     <div id="consolePane">
+      <div class="pane-resizer" data-pane="consolePane" role="separator" aria-orientation="horizontal" tabindex="0" title="Arraste para mudar a altura · duplo clique volta ao padrão" aria-label="Altura do console (arraste ou setas ↑ ↓)"></div>
       <div class="pane-head"><span>Mensagens do código (console da prévia)</span><span class="grow"></span>
         <button class="tool-btn" id="btnClearConsole">Limpar</button>
         <button class="tool-btn" id="btnCloseConsole">Fechar</button>
@@ -646,6 +702,7 @@ body.simple #simpleBadge{display:inline-block}
       <div id="consoleLog"><div class="info">Abra a Prévia para rodar o site; os console.log aparecem aqui.</div></div>
     </div>
     <div id="runPane" aria-label="Saída do .NET">
+      <div class="pane-resizer" data-pane="runPane" role="separator" aria-orientation="horizontal" tabindex="0" title="Arraste para mudar a altura · duplo clique volta ao padrão" aria-label="Altura da Saída do .NET (arraste ou setas ↑ ↓)"></div>
       <div class="pane-head"><span>Saída do .NET</span><span id="runStatus"></span><span class="grow"></span>
         <button class="tool-btn" id="btnRunApi" style="display:none">🌐 Abrir API</button>
         <button class="tool-btn" id="btnRunReq" style="display:none" title="Abrir o painel Requisições com o endereço da API">🧪 Testar API</button>
@@ -656,9 +713,11 @@ body.simple #simpleBadge{display:inline-block}
         <button class="tool-btn" id="btnRunClear">Limpar</button>
         <button class="tool-btn" id="btnRunClose">Fechar</button>
       </div>
-      <pre id="runLog"></pre>
-      <div id="runInputRow"><input id="runInput" type="text" autocomplete="off" spellcheck="false" placeholder="Resposta para o programa (Console.ReadLine) e Enter" aria-label="Entrada do programa"><button class="tool-btn" id="btnRunSend">Enviar</button></div>
-      <div id="termRow" class="show"><span class="term-prefixo">dotnet</span><input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="new classlib -n MinhaBiblioteca · sln add … · add … package …" aria-label="Comando dotnet"><button class="tool-btn" id="btnTermRun">Rodar</button></div>
+      <div id="runBody">
+        <pre id="runLog"></pre>
+        <div id="runInputRow"><input id="runInput" type="text" autocomplete="off" spellcheck="false" placeholder="digite a resposta para o programa e Enter" aria-label="Entrada do programa (Console.ReadLine)"><button class="tool-btn" id="btnRunSend">Enviar</button></div>
+        <div id="termRow" class="show"><span class="term-prefixo" id="termPrompt">projeto&gt;</span><input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="digite um comando dotnet e Enter (ex.: dotnet new classlib -n Biblioteca)" aria-label="Terminal: comando dotnet"></div>
+      </div>
     </div>
   </div>
 
@@ -765,6 +824,7 @@ body.simple #simpleBadge{display:inline-block}
 <div id="crtOverlay" aria-hidden="true"></div>
 <button id="zenExit" title="Sair do modo zen (Esc)" aria-label="Sair do modo zen">✕ Sair do zen</button>
 <div id="toast" role="status"></div>
+<div id="ctxMenu" role="menu"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js" integrity="sha384-pHG02SG8pId94Np3AbPmBEJ1yPqaH0IkJGLSNGXYmuGhkazT8Lr/57WYpbkGjJtu" crossorigin="anonymous"></script>
 <script>
@@ -773,7 +833,7 @@ body.simple #simpleBadge{display:inline-block}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.5.1";
+const APP_VERSION="0.5.2";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -1279,36 +1339,63 @@ async function askFolderConflict(p){
 }
 
 /* ---------- árvore e abas ---------- */
+/* ícone por tipo de arquivo, no espírito do tema de ícones do VS Code */
+const ICONES_ARQ={js:["JS","#e8d44d"],mjs:["JS","#e8d44d"],cjs:["JS","#e8d44d"],jsx:["⚛","#61dafb"],tsx:["⚛","#3b9fe0"],ts:["TS","#3b8eea"],
+  html:["<>","#e8673c"],htm:["<>","#e8673c"],css:["#","#4aa8ef"],scss:["#","#d46b9c"],json:["{}","#d6b84a"],cs:["C#","#a879d8"],
+  csproj:["◆","#a879d8"],sln:["◆","#a879d8"],slnx:["◆","#a879d8"],props:["◆","#a879d8"],targets:["◆","#a879d8"],cshtml:["@","#a879d8"],razor:["@","#a879d8"],
+  md:["M↓","#4aa8ef"],py:["py","#4f9fd8"],xml:["<>","#e0883a"],http:["⇅","#4fb06f"],rest:["⇅","#4fb06f"],sql:["DB","#d6b84a"],
+  yml:["!","#cb5c5c"],yaml:["!","#cb5c5c"],sh:["$","#89b35a"],gitignore:["◆","#e0583a"],env:["⚙","#d6b84a"],txt:["≡","#9aa4b2"],
+  java:["J","#e0883a"],go:["Go","#4fc3d8"],rs:["R","#d8875a"],php:["php","#8c92d0"],vue:["V","#4fb06f"],dart:["D","#4fb0d8"],c:["C","#6a9ad8"],cpp:["C+","#6a9ad8"],h:["h","#9a7ad8"]};
+function iconeArquivo(p){
+  const nome=p.split("/").pop().toLowerCase();
+  if(nome===".gitignore")return ICONES_ARQ.gitignore;
+  return ICONES_ARQ[extOf(p)]||["≡","#9aa4b2"];
+}
+let treeRevelado=null;
 function renderTree(){
   const tree=$("#tree");tree.innerHTML="";
-  $("#wsName").textContent=mode==="folder"?("📁 Pasta: "+folderName+" ("+files.length+" arquivos de texto)")
-    :mode==="git"&&gitState.repo?("🌿 "+gitState.repo.full_name+" · branch "+gitState.branch+" ("+files.length+" arquivos)")
-    :"📱 Projeto neste aparelho ("+files.length+" arquivos)";
-  if(!files.length){tree.innerHTML='<p class="empty-note">Nenhum arquivo ainda. Toque em <b>Novo arquivo</b> ou comece de um modelo.</p>';return;}
-  // monta hierarquia
+  const nomeProj=mode==="folder"?folderName:mode==="git"&&gitState.repo?gitState.repo.name:"Meu projeto";
+  const detalhe=mode==="folder"?("Pasta do PC: "+folderName+" · "+files.length+" arquivos de texto · salvar grava direto nela")
+    :mode==="git"&&gitState.repo?(gitState.repo.full_name+" · branch "+gitState.branch+" · "+files.length+" arquivos")
+    :"Guardado neste aparelho · "+files.length+" arquivos";
+  $("#wsName").textContent=nomeProj;
+  $("#expProjToggle").title=detalhe;
+  if(!files.length){tree.innerHTML='<p class="empty-note">Nenhum arquivo ainda. Toque em <b>Novo arquivo</b> (ícone acima) ou comece de um modelo.</p>';updateFileTools();return;}
+  /* o arquivo aberto sempre aparece: abre as pastas dele (como o "revelar" do VS Code) */
+  if(activePath&&activePath!==treeRevelado){
+    treeRevelado=activePath;
+    const partes=activePath.split("/");
+    for(let i=1;i<partes.length;i++)collapsed.delete(partes.slice(0,i).join("/"));
+  }
   const root={dirs:{},files:[]};
   for(const f of files){
     const parts=f.path.split("/");let node=root;
     for(let i=0;i<parts.length-1;i++){node.dirs[parts[i]]=node.dirs[parts[i]]||{dirs:{},files:[]};node=node.dirs[parts[i]];}
     node.files.push(f);
   }
+  const cmp=(a,b)=>a.localeCompare(b,"pt-BR",{sensitivity:"base",numeric:true});
+  const guias=d=>"<span class='guia'></span>".repeat(d);
+  const chev='<svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg>';
   function renderNode(node,prefix,depth){
-    for(const name of Object.keys(node.dirs).sort()){
+    for(const name of Object.keys(node.dirs).sort(cmp)){
       const dirPath=prefix?prefix+"/"+name:name;
-      const b=document.createElement("button");b.className="tree-row folder-row";
-      b.style.paddingLeft=(8+depth*16)+"px";
-      b.innerHTML="<span>"+(collapsed.has(dirPath)?"▸":"▾")+" 📁</span><span class='fname'>"+esc(name)+"</span>";
-      b.addEventListener("click",()=>{collapsed.has(dirPath)?collapsed.delete(dirPath):collapsed.add(dirPath);renderTree();});
+      const aberta=!collapsed.has(dirPath);
+      const b=document.createElement("button");b.className="tree-row folder-row"+(aberta?" aberta":"");
+      b.dataset.dir=dirPath;b.setAttribute("role","treeitem");b.setAttribute("aria-expanded",aberta);b.tabIndex=-1;
+      b.innerHTML=guias(depth)+chev+"<span class='fname'>"+esc(name)+"</span>";
+      b.title=dirPath;
+      b.addEventListener("click",()=>{aberta?collapsed.add(dirPath):collapsed.delete(dirPath);renderTree();});
       tree.appendChild(b);
-      if(!collapsed.has(dirPath))renderNode(node.dirs[name],dirPath,depth+1);
+      if(aberta)renderNode(node.dirs[name],dirPath,depth+1);
     }
-    for(const f of node.files.slice().sort((a,b)=>a.path.localeCompare(b.path))){
+    for(const f of node.files.slice().sort((a,b)=>cmp(a.path.split("/").pop(),b.path.split("/").pop()))){
       const b=document.createElement("button");
       b.className="tree-row"+(f.path===activePath?" active":"")+(dirty.has(f.path)?" dirty":"");
-      b.dataset.path=f.path;b.style.paddingLeft=(8+depth*16)+"px";
+      b.dataset.path=f.path;b.setAttribute("role","treeitem");b.tabIndex=-1;
       const plugIco=typeof pluginIconFor==="function"?pluginIconFor(f.path):null;
-      b.innerHTML=(plugIco?"<img class='tree-ico' alt='' src=\""+plugIco+"\">":"<span class='ext'>"+esc(extOf(f.path)||"txt")+"</span>")+"<span class='fname'>"+esc(f.path.split("/").pop())+"</span><span class='dot'></span>";
-      b.title=f.path;
+      const [txt,cor]=iconeArquivo(f.path);
+      b.innerHTML=guias(depth)+"<span class='sem-chev'></span>"+(plugIco?"<img class='tree-ico' alt='' src=\""+plugIco+"\">":"<span class='ext' style='--fi:"+cor+"'>"+esc(txt)+"</span>")+"<span class='fname'>"+esc(f.path.split("/").pop())+"</span><span class='dot'></span>";
+      b.title=f.path+(dirty.has(f.path)?" · ainda salvando":"");
       b.addEventListener("click",()=>{openFile(f.path);setMobileView("editor");});
       tree.appendChild(b);
     }
@@ -1489,6 +1576,19 @@ function renderSafetyBox(){
     h+='<div class="safety-item"><span class="grow"></span><button data-clear-trash="1">Limpar lixeira</button></div></div>';
   }
   box.innerHTML=h;
+  /* fica no pé do Explorador, recolhida: some quando não há nada guardado */
+  const sec=$("#expSafety"),sum=$("#expSafetySum");
+  if(sec&&sum){
+    sec.style.display=backups.length||trash.length?"":"none";
+    const partes=[];
+    if(backups.length)partes.push("🛟 Cópia de segurança ("+backups.length+")");
+    if(trash.length)partes.push("🗑 Lixeira ("+trash.length+")");
+    sum.textContent=partes.join(" · ");
+    /* chegou cópia ou arquivo novo na lixeira: abre a seção para a pessoa ver onde ficou */
+    const total=backups.length+trash.length;
+    if(renderSafetyBox.antes!==undefined&&total>renderSafetyBox.antes)sec.open=true;
+    renderSafetyBox.antes=total;
+  }
   box.querySelectorAll("[data-restore-backup]").forEach(b=>b.addEventListener("click",()=>restoreBackup(parseInt(b.dataset.restoreBackup,10))));
   box.querySelectorAll("[data-restore-trash]").forEach(b=>b.addEventListener("click",()=>restoreTrash(parseInt(b.dataset.restoreTrash,10))));
   const clear=box.querySelector("[data-clear-trash]");
@@ -1524,8 +1624,8 @@ function validPath(p){
   if(fileByPath(p))return "Já existe um arquivo com esse nome.";
   return null;
 }
-async function newFile(){
-  const name=await showModal({title:"Novo arquivo",body:"Nome com extensão, ex.: <b>pagina.html</b>, <b>script.js</b>, <b>Teste.cs</b> ou <b>pasta/arquivo.txt</b>.",input:"novo-arquivo.txt",okText:"Criar"});
+async function newFile(pasta){
+  const name=await showModal({title:"Novo arquivo",body:"Nome com extensão, ex.: <b>pagina.html</b>, <b>script.js</b>, <b>Teste.cs</b> ou <b>pasta/arquivo.txt</b>.",input:(typeof pasta==="string"&&pasta?pasta+"/":"")+"novo-arquivo.txt",okText:"Criar"});
   if(name===null)return;
   const p=String(name).trim();const err=validPath(p);
   if(err){toast(err);return;}
@@ -1574,7 +1674,7 @@ function deleteFile(){
     if(mode==="git")refreshGitAfterFileOp();
   });
 }
-$("#btnNewFile").addEventListener("click",newFile);
+$("#btnNewFile").addEventListener("click",()=>newFile());
 $("#btnRename").addEventListener("click",renameFile);
 $("#btnDelete").addEventListener("click",deleteFile);
 
@@ -4390,17 +4490,19 @@ async function runDotnet(verbo="run"){
 }
 function abrirSaida(){
   $("#runPane").classList.add("open");
+  if(typeof atualizarPrompt==="function")atualizarPrompt();
   if(window.innerWidth<=760)setMobileView("editor");
   if(editor)setTimeout(()=>editor.layout(),60);
 }
 function runLine(kind,text){
   const log=$("#runLog");if(!log)return;
-  const perto=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+  const caixa=$("#runBody")||log;
+  const perto=caixa.scrollHeight-caixa.scrollTop-caixa.clientHeight<80;
   const span=document.createElement("span");
   if(kind&&kind!=="out")span.className=kind;
   span.textContent=text;log.appendChild(span);
   while(log.childNodes.length>5000)log.removeChild(log.firstChild);
-  if(perto)log.scrollTop=log.scrollHeight;
+  if(perto)caixa.scrollTop=caixa.scrollHeight;
   return span;
 }
 function setRunStatus(t){$("#runStatus").textContent=t?"· "+t:"";}
@@ -5527,16 +5629,24 @@ async function adicionarPacoteNuget(pre){
 
 /* ---------- terminal restrito a dotnet ---------- */
 const termHist=[];let termPos=-1;
+function termPromptTexto(){
+  const n=mode==="folder"?folderName:mode==="git"&&typeof gitState!=="undefined"&&gitState.repo?gitState.repo.name:"projeto";
+  return (n||"projeto")+">";
+}
+function atualizarPrompt(){const p=$("#termPrompt");if(p)p.textContent=termPromptTexto();}
 async function rodarTerminal(linha){
   let partes=dividirComando(String(linha||"").trim());
   abrirSaida();
   if(!partes.length)return null;
+  atualizarPrompt();
+  runLine("cmd",termPromptTexto()+" "+String(linha).trim()+"\n");
+  if(partes[0].toLowerCase()!=="dotnet"&&VERBOS_DOTNET.includes(partes[0].toLowerCase()))runLine("info","(entendi como dotnet "+partes[0]+")\n");
   if(partes[0].toLowerCase()==="dotnet")partes.shift();
   if(!partes.length){runLine("info","Digite o comando depois de dotnet. Ex.: new classlib -n MinhaBiblioteca\n");return null;}
   if(comp.proc){toast("Já tem um programa rodando. Toque em ■ Parar antes.");return null;}
   const verbo=partes.shift();
   if(!VERBOS_DOTNET.includes(verbo)){
-    runLine("err","✗ Este terminal só roda dotnet "+VERBOS_DOTNET.join(", ")+". “"+verbo+"” fica de fora por segurança: o Companion só executa comandos de uma lista conhecida.\n");
+    runLine("err","✗ Aqui o terminal roda só comandos dotnet: "+VERBOS_DOTNET.map(v=>"dotnet "+v).join(", ")+". “"+verbo+"” fica de fora por segurança: o Companion só executa comandos de uma lista conhecida.\n");
     return null;
   }
   let argsProg=[];const i=partes.indexOf("--");
@@ -5549,9 +5659,16 @@ async function rodarTerminal(linha){
   return r;
 }
 function abrirTerminal(){
-  hideHome();abrirSaida();
+  hideHome();abrirSaida();atualizarPrompt();
   setTimeout(()=>{const t=$("#termInput");if(t&&$("#termRow").classList.contains("show"))t.focus();},60);
 }
+/* clicar em qualquer lugar da saída põe o cursor no prompt (sem atrapalhar quem está selecionando texto) */
+$("#runBody").addEventListener("mouseup",e=>{
+  if(e.target.closest("button,a,.diag,input"))return;
+  if(String(window.getSelection&&window.getSelection())!=="")return;
+  const alvo=$("#runInputRow").classList.contains("show")?$("#runInput"):$("#termRow").classList.contains("show")?$("#termInput"):null;
+  if(alvo)alvo.focus({preventScroll:true});
+});
 $("#termInput").addEventListener("keydown",e=>{
   const t=e.target;
   if(e.key==="Enter"){
@@ -5564,7 +5681,6 @@ $("#termInput").addEventListener("keydown",e=>{
     e.preventDefault();termPos++;if(termPos>=termHist.length){termPos=-1;t.value="";}else t.value=termHist[termPos];
   }
 });
-$("#btnTermRun").addEventListener("click",()=>{const t=$("#termInput");const v=t.value.trim();if(!v){t.focus();return;}if(termHist[termHist.length-1]!==v)termHist.push(v);t.value="";rodarTerminal(v);});
 $("#moreNovoProjeto").addEventListener("click",()=>novoProjetoDotnet());
 
 /* atalhos no painel .NET, depois de pareado */
@@ -5822,6 +5938,115 @@ function sidebarWidth(){return Math.round($("#sidebar").getBoundingClientRect().
   /* janela diminuiu: a barra não pode engolir o editor */
   window.addEventListener("resize",()=>{const w=sidebarWidth();if(w>sidebarMax())setSidebarWidth(sidebarMax(),false);});
 })();
+
+/* ---------- Explorador (estilo VS Code) ---------- */
+$("#btnCollapseAll").addEventListener("click",()=>{
+  for(const f of files){const partes=f.path.split("/");for(let i=1;i<partes.length;i++)collapsed.add(partes.slice(0,i).join("/"));}
+  treeRevelado=activePath;renderTree();
+});
+$("#expProjToggle").addEventListener("click",()=>{
+  const fechado=$("#panel-files").classList.toggle("proj-fechado");
+  $("#expProjToggle").setAttribute("aria-expanded",String(!fechado));
+});
+function fecharCtxMenu(){const m=$("#ctxMenu");if(m)m.classList.remove("open");}
+function abrirCtxMenu(x,y,itens){
+  const m=$("#ctxMenu");
+  m.innerHTML=itens.map((it,i)=>it==="-"?"<hr>":'<button role="menuitem" data-i="'+i+'"'+(it.desligado?" disabled":"")+">"+esc(it.rotulo)+(it.tecla?"<kbd>"+esc(it.tecla)+"</kbd>":"")+"</button>").join("");
+  m.querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click",()=>{fecharCtxMenu();itens[+b.dataset.i].acao();}));
+  m.classList.add("open");
+  const r=m.getBoundingClientRect();
+  m.style.left=Math.min(x,window.innerWidth-r.width-6)+"px";
+  m.style.top=Math.min(y,window.innerHeight-r.height-6)+"px";
+  const primeiro=m.querySelector("button:not(:disabled)");if(primeiro)primeiro.focus();
+}
+function copiarTexto(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copiado: "+t),()=>toast("Não consegui copiar."));}
+$("#tree").addEventListener("contextmenu",e=>{
+  const row=e.target.closest(".tree-row");
+  e.preventDefault();
+  const pasta=mode==="folder";
+  if(row&&row.dataset.path){
+    const p=row.dataset.path;
+    openFile(p);
+    const dir=p.includes("/")?p.slice(0,p.lastIndexOf("/")):"";
+    abrirCtxMenu(e.clientX,e.clientY,[
+      {rotulo:"Novo arquivo aqui…",acao:()=>newFile(dir)},"-",
+      {rotulo:"Renomear…",tecla:"F2",desligado:pasta,acao:renameFile},
+      {rotulo:"Excluir",tecla:"Delete",desligado:pasta,acao:deleteFile},"-",
+      {rotulo:"Copiar caminho relativo",acao:()=>copiarTexto(p)},
+      {rotulo:"Copiar nome",acao:()=>copiarTexto(p.split("/").pop())}]);
+  }else if(row&&row.dataset.dir){
+    const d=row.dataset.dir;
+    abrirCtxMenu(e.clientX,e.clientY,[
+      {rotulo:"Novo arquivo nesta pasta…",acao:()=>newFile(d)},"-",
+      {rotulo:collapsed.has(d)?"Expandir":"Recolher",acao:()=>{collapsed.has(d)?collapsed.delete(d):collapsed.add(d);renderTree();}},
+      {rotulo:"Copiar caminho relativo",acao:()=>copiarTexto(d)}]);
+  }else{
+    abrirCtxMenu(e.clientX,e.clientY,[
+      {rotulo:"Novo arquivo…",acao:()=>newFile()},
+      {rotulo:"Recolher todas as pastas",acao:()=>$("#btnCollapseAll").click()}]);
+  }
+});
+document.addEventListener("mousedown",e=>{if(!e.target.closest("#ctxMenu"))fecharCtxMenu();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharCtxMenu();});
+window.addEventListener("blur",fecharCtxMenu);
+/* teclado na árvore: ↑ ↓ andam, → ← abrem/fecham pasta, Enter abre, F2 renomeia, Delete exclui */
+$("#tree").addEventListener("keydown",e=>{
+  const linhas=$$("#tree .tree-row");if(!linhas.length)return;
+  let atual=document.activeElement&&document.activeElement.closest?document.activeElement.closest(".tree-row"):null;
+  if(!atual)atual=$("#tree .tree-row.active")||linhas[0];
+  const i=linhas.indexOf(atual);
+  const focar=el=>{if(el){el.focus();el.scrollIntoView({block:"nearest"});}};
+  if(e.key==="ArrowDown"){e.preventDefault();focar(linhas[Math.min(linhas.length-1,i+1)]);}
+  else if(e.key==="ArrowUp"){e.preventDefault();focar(linhas[Math.max(0,i-1)]);}
+  else if(e.key==="ArrowRight"&&atual.dataset.dir&&collapsed.has(atual.dataset.dir)){e.preventDefault();const d=atual.dataset.dir;collapsed.delete(d);renderTree();focar($('#tree .tree-row[data-dir="'+CSS.escape(d)+'"]'));}
+  else if(e.key==="ArrowLeft"&&atual.dataset.dir&&!collapsed.has(atual.dataset.dir)){e.preventDefault();const d=atual.dataset.dir;collapsed.add(d);renderTree();focar($('#tree .tree-row[data-dir="'+CSS.escape(d)+'"]'));}
+  else if(e.key==="Enter"&&atual.dataset.path){e.preventDefault();openFile(atual.dataset.path);}
+  else if(e.key==="F2"&&mode!=="folder"){e.preventDefault();if(atual.dataset.path)openFile(atual.dataset.path);renameFile();}
+  else if(e.key==="Delete"&&mode!=="folder"&&atual.dataset.path){e.preventDefault();openFile(atual.dataset.path);deleteFile();}
+});
+
+/* ---------- painéis de baixo (console da prévia e Saída do .NET) com altura livre ---------- */
+const PANE_ALT={consolePane:190,runPane:230},PANE_ALT_MIN=90;
+function paneMax(){const c=$("#center");return Math.max(PANE_ALT_MIN,Math.round((c?c.getBoundingClientRect().height:600)-140));}
+function setPaneHeight(id,h,salvar=true){
+  const pane=document.getElementById(id);if(!pane)return 0;
+  const n=Math.round(Math.min(paneMax(),Math.max(PANE_ALT_MIN,Number(h)||PANE_ALT[id])));
+  pane.style.height=n+"px";
+  if(salvar)try{localStorage.setItem("nosso-code-altura-"+id,String(n));}catch(e){}
+  if(editor)editor.layout();
+  return n;
+}
+$$(".pane-resizer").forEach(r=>{
+  const id=r.dataset.pane,pane=document.getElementById(id);
+  let salvo=null;try{salvo=parseInt(localStorage.getItem("nosso-code-altura-"+id),10);}catch(e){}
+  if(salvo)pane.style.height=salvo+"px";
+  let y0=0,h0=0,quadro=0,alvo=0;
+  r.addEventListener("pointerdown",e=>{
+    if(e.button!==0)return;
+    e.preventDefault();y0=e.clientY;h0=pane.getBoundingClientRect().height;
+    r.setPointerCapture(e.pointerId);r.classList.add("arrastando");document.body.classList.add("redimensionando-v");
+  });
+  r.addEventListener("pointermove",e=>{
+    if(!r.hasPointerCapture(e.pointerId))return;
+    alvo=h0-(e.clientY-y0); // puxar para cima aumenta
+    if(!quadro)quadro=requestAnimationFrame(()=>{quadro=0;setPaneHeight(id,alvo,false);});
+  });
+  const soltar=e=>{
+    if(!r.classList.contains("arrastando"))return;
+    if(r.hasPointerCapture(e.pointerId))r.releasePointerCapture(e.pointerId);
+    r.classList.remove("arrastando");document.body.classList.remove("redimensionando-v");
+    setPaneHeight(id,pane.getBoundingClientRect().height);
+  };
+  r.addEventListener("pointerup",soltar);r.addEventListener("pointercancel",soltar);
+  r.addEventListener("dblclick",()=>setPaneHeight(id,PANE_ALT[id]));
+  r.addEventListener("keydown",e=>{
+    const h=pane.getBoundingClientRect().height,passo=e.shiftKey?60:16;
+    if(e.key==="ArrowUp"){e.preventDefault();setPaneHeight(id,h+passo);}
+    else if(e.key==="ArrowDown"){e.preventDefault();setPaneHeight(id,h-passo);}
+    else if(e.key==="Home"){e.preventDefault();setPaneHeight(id,PANE_ALT[id]);}
+  });
+});
+window.addEventListener("resize",()=>{for(const id of Object.keys(PANE_ALT)){const p=document.getElementById(id);if(p&&p.getBoundingClientRect().height>paneMax())setPaneHeight(id,paneMax(),false);}});
 
 /* ---------- início ---------- */
 (async function boot(){

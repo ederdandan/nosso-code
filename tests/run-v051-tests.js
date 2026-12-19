@@ -82,6 +82,42 @@ const server = http.createServer((q, res) => {
   check('no celular não há alça (a barra ocupa a tela toda)', await ev(() => getComputedStyle(document.querySelector('#sidebarResizer')).display === 'none'));
   await page.setViewport({ width: 1366, height: 860 }); await sleep(200);
 
+  console.log('\n== Explorador no estilo do VS Code ==');
+  await ev(() => window.__nossoCode.hideHome()); await sleep(200);
+  await ev(() => { const n = window.__nossoCode; n.files.push({ path: 'src/app/util.js', content: '' }, { path: 'src/z.cs', content: '' }, { path: 'Leia.md', content: '' }); renderTree(); });
+  const expl = await ev(() => ({ titulo: document.querySelector('#panel-files h2').textContent, botoesTexto: [...document.querySelectorAll('#panel-files .tool-btn')].length, linhas: [...document.querySelectorAll('#tree .tree-row')].map(r => r.textContent.trim()), alt: document.querySelector('#tree .tree-row').getBoundingClientRect().height, safety: getComputedStyle(document.querySelector('#expSafety')).display }));
+  check('título "Explorador" e ações como ícones (sem botões de texto)', /explorador/i.test(expl.titulo) && expl.botoesTexto === 0, JSON.stringify(expl.titulo));
+  check('pastas antes dos arquivos, sem emoji de pasta', expl.linhas[0] === 'src' && !expl.linhas.join('').includes('📁'), expl.linhas.join(' | '));
+  check('linhas compactas (22 px, como no VS Code)', expl.alt <= 24, expl.alt);
+  check('sem cópia nem lixeira, a seção do pé nem aparece', expl.safety === 'none');
+  await ev(() => document.querySelector('#btnCollapseAll').click());
+  check('"Recolher todas as pastas" fecha tudo', await ev(() => !document.querySelector('#tree .tree-row[data-path="src/z.cs"]')));
+  await ev(() => window.__nossoCode.openFile('src/app/util.js'));
+  check('abrir um arquivo revela a pasta dele na árvore', await ev(() => !!document.querySelector('#tree .tree-row.active[data-path="src/app/util.js"]')));
+  const linhaZ = await page.$('#tree .tree-row[data-dir="src"]'); const bz = await linhaZ.boundingBox();
+  await page.mouse.click(bz.x + 40, bz.y + 8, { button: 'right' }); await sleep(150);
+  check('botão direito na pasta abre menu com "Novo arquivo nesta pasta"', await ev(() => document.querySelector('#ctxMenu.open') && document.querySelector('#ctxMenu').innerText.includes('Novo arquivo nesta pasta')));
+  await page.keyboard.press('Escape');
+  check('Esc fecha o menu', await ev(() => !document.querySelector('#ctxMenu.open')));
+
+  console.log('\n== painéis de baixo com altura livre ==');
+  await ev(() => document.querySelector('#consolePane').classList.add('open')); await sleep(200);
+  const alt = () => ev(() => Math.round(document.querySelector('#consolePane').getBoundingClientRect().height));
+  const a0 = await alt(); const rz = await (await page.$('#consolePane .pane-resizer')).boundingBox();
+  await page.mouse.move(rz.x + 200, rz.y + 4); await page.mouse.down(); await page.mouse.move(rz.x + 200, rz.y - 150, { steps: 8 }); await page.mouse.up(); await sleep(250);
+  check('puxar a borda do console para cima aumenta a altura', Math.abs((await alt()) - (a0 + 154)) <= 4, `${a0} → ${await alt()}`);
+  await page.mouse.move(rz.x + 200, rz.y - 146); await page.mouse.down(); await page.mouse.move(rz.x + 200, 10, { steps: 6 }); await page.mouse.up(); await sleep(200);
+  check('não engole o editor (para antes do topo)', await ev(() => window.__nossoCode.editor.getLayoutInfo().height >= 60), await ev(() => window.__nossoCode.editor.getLayoutInfo().height));
+  const rz2 = await (await page.$('#consolePane .pane-resizer')).boundingBox();
+  await page.mouse.click(rz2.x + 200, rz2.y + 4, { clickCount: 2 }); await sleep(200);
+  check('duplo clique volta à altura padrão', await alt() === 190, await alt());
+  await ev(() => document.querySelector('#consolePane').classList.remove('open'));
+  await ev(() => { window.__nossoCode.abrirTerminal(); }); await sleep(200);
+  check('Saída do .NET também tem alça de altura', await ev(() => !!document.querySelector('#runPane .pane-resizer')));
+  const term = await ev(() => ({ prefixo: document.querySelector('#termPrompt').textContent, botao: !!document.querySelector('#btnTermRun'), dentro: !!document.querySelector('#runBody #termRow') }));
+  check('terminal fica dentro da saída, com prompt (sem rodapé "dotnet" nem botão Rodar)', term.dentro && !term.botao && term.prefixo.endsWith('>') && term.prefixo !== 'dotnet', JSON.stringify(term));
+  await ev(() => document.querySelector('#runPane').classList.remove('open'));
+
   console.log('\n== editor que não carregou ==');
   check('"Tentar de novo" tem ação própria (apaga só o cache do Monaco)', await ev(() => !!document.querySelector('#btnFallbackRetry') && !document.querySelector('#btnFallbackRetry').getAttribute('onclick')));
   await ev(() => { document.querySelector('#editorFallback').style.display = 'flex'; });

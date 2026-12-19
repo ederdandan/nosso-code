@@ -1,6 +1,6 @@
 {
   "name": "nosso-code",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "private": true,
   "description": "Nosso Code — editor de código no navegador. O código é nosso.",
   "scripts": {

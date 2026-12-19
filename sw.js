@@ -3,7 +3,7 @@
    Assets próprios e Monaco (CDN): cache-first com cache runtime, para abrir
    offline depois da primeira visita. Atualização só ativa quando a pessoa
    toca em "Atualizar agora" (mensagem SKIP_WAITING) — nunca no meio do trabalho. */
-const VERSION = "0.5.1";
+const VERSION = "0.5.2";
 const SHELL_CACHE = "nosso-code-shell-" + VERSION;
 /* v2: o v1 podia ter guardado resposta quebrada do CDN (pedido "opaco" não
    mostra o status) e o editor não abria mais. Trocar o nome joga o v1 fora. */

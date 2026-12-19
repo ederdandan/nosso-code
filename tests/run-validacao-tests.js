@@ -341,7 +341,7 @@ let companion, saida = '', browser;
   const logRecusa = await runLog();
   const term = (await comConfirmacao(() => ev(() => window.__nossoCode.rodarTerminal('dotnet new gitignore')))).r;
   check('20c. terminal dotnet: recusa "tool", roda "new gitignore" e a árvore ganha o .gitignore',
-    recusa === null && /só roda dotnet build, run, test, new, sln, add/.test(logRecusa) && term && term.codigo === 0 && !!(await ev(() => window.__nossoCode.contentOf('.gitignore'))) && /Árvore de arquivos atualizada/.test(await runLog()), logRecusa + (await runLog()).slice(-600));
+    recusa === null && /roda só comandos dotnet: dotnet build, dotnet run, dotnet test, dotnet new, dotnet sln, dotnet add/.test(logRecusa) && term && term.codigo === 0 && !!(await ev(() => window.__nossoCode.contentOf('.gitignore'))) && /Árvore de arquivos atualizada/.test(await runLog()), logRecusa + (await runLog()).slice(-600));
   const tFinal = (await comConfirmacao(() => ev(() => window.__nossoCode.rodarTestes('todos')))).r;
   check('20d. no fim, a solução inteira compila e os testes passam (2 ✅, 1 ⏭)', tFinal && tFinal.contagem.passou === 2 && tFinal.contagem.falhou === 0, JSON.stringify(tFinal && tFinal.contagem));
 
