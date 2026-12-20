@@ -24,7 +24,7 @@ a fonte da verdade entre as conversas.
 - **Nosso Code** é um editor de código no navegador (PWA), feito com o Monaco
   (o motor do VS Code). App principal: `nosso-code-simulador.html`, arquivo
   único. Publicado em `ederdandan.github.io/nosso-code`.
-- **Versão atual: v0.6.2** (Fases 8 a 12 + barra de cima fina e barra lateral no estilo do VS Code). Companion
+- **Versão atual: v0.6.3** (Fases 8 a 12 + barra de cima, menu superior e barra lateral no estilo do VS Code). Companion
   0.2.0. O projeto do usuário fica no IndexedDB e o modo pasta usa a
   File System Access API.
 - **Hoje o app executa:** HTML, CSS e JS, na prévia (iframe isolado) com
@@ -381,6 +381,35 @@ a fonte da verdade entre as conversas.
     acima no notebook. No celular o topo virou uma linha só.
   - Testes: `run-v062-tests.js` (32). Três testes antigos ajustados porque
     procuravam botões que saíram do topo.
+
+- 19/12/2026 (v0.6.3, análise de usabilidade comparada com o VS Code):
+  - **Problemas achados:** o trilho mostrava C#, Testes e API em qualquer
+    projeto (num site, três ícones sem uso); a Prévia aparecia num projeto
+    só de C#, onde não há site para mostrar; Modelos, Classes, Erros e Ajuda
+    ocupavam o trilho, mas o VS Code deixa a barra de atividades só para
+    painéis de trabalho (Estrutura fica no Explorador, Problemas no painel
+    de baixo e na barra de status, Ajuda e novos projetos no menu); não havia
+    menu, então várias ações só existiam na paleta ou no "Mais" do celular; o
+    ▶ Executar demorava até 2 s para aparecer depois de abrir um projeto C#;
+    "Instalar app" competia em destaque (roxo) com Executar e Prévia.
+  - **Menu superior** (Arquivo, Editar, Ver, Ir, Executar, Ajuda), com os
+    mesmos comandos e atalhos da paleta. Passar o mouse troca de menu,
+    clicar de novo fecha, Esc fecha, ← → e ↓ funcionam no teclado. O que não
+    vale para o projeto aparece apagado (ex.: "Executar C#" num site). No
+    modo simples, Git, Plugins e Problemas somem do menu também. No celular
+    o menu não aparece: o "Mais" já faz esse papel.
+  - **Trilho = barra de atividades do VS Code:** Arquivos, Buscar, Git,
+    Plugins e Ajustes sempre; **C#** só em projeto C#; **Testes** só com um
+    .csproj de testes (xUnit, NUnit, MSTest); **API** só com `.http`/`.rest`
+    ou projeto `Microsoft.NET.Sdk.Web`. Tudo continua no menu Ver/Executar,
+    para quem quer começar do zero (ex.: testar uma API pública num site).
+  - **Prévia** some do topo e da barra do celular num projeto só de C#.
+    **Executar** acompanha na hora. **Instalar** virou botão discreto.
+  - Fica para depois (anotado, não feito): juntar Mensagens, Saída do .NET e
+    Problemas num painel de baixo com abas, como no VS Code. Isso combina com
+    o terminal da Fase 13.
+  - Testes: `run-v063-tests.js` (20). Ajustados: auditoria (Modelos e Ajuda
+    agora pelo menu), rótulos do trilho (v0.3.1) e o pé do trilho (v0.6.2).
 
 ---
 

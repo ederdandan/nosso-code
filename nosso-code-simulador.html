@@ -394,6 +394,11 @@ body.redimensionando-v iframe{pointer-events:none}
 /* notebook: com o ▶ Executar no topo, a Ajuda fica só no trilho (?) para o topo caber numa linha */
 /* ===== v0.6.2: barra de título fina, logo e nome no menu lateral ===== */
 header .logo{display:none}
+#menubar{display:flex;align-items:center;gap:1px;flex:none}
+#menubar button{height:28px;padding:0 9px;border-radius:5px;font-size:13px;color:var(--text);background:none}
+#menubar button:hover,#menubar button.aberto{background:var(--panel2)}
+.fora-contexto{display:none!important}
+@media (max-width:760px){#menubar{display:none}}
 .tb-btn{width:32px;height:30px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
 .tb-btn:hover{background:var(--panel2);color:var(--text)}
 .tb-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.2}
@@ -619,13 +624,21 @@ header .hbtn{white-space:nowrap}
     <div class="logo-mark">&lt;/&gt;</div>
     <h1>Nosso Code</h1>
   </div>
-  <button class="tb-btn" id="btnToggleSidebar" title="Mostrar/ocultar a barra lateral (Ctrl+B)" aria-label="Mostrar ou ocultar a barra lateral" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M6 2.5v11"/><path class="cheio" d="M2 3h4v10H2z"/></svg></button>
+  <nav id="menubar" role="menubar" aria-label="Menu">
+    <button role="menuitem" aria-haspopup="true" data-menu="arquivo" title="Menu Arquivo" aria-label="Menu Arquivo">Arquivo</button>
+    <button role="menuitem" aria-haspopup="true" data-menu="editar" title="Menu Editar" aria-label="Menu Editar">Editar</button>
+    <button role="menuitem" aria-haspopup="true" data-menu="ver" title="Menu Ver" aria-label="Menu Ver">Ver</button>
+    <button role="menuitem" aria-haspopup="true" data-menu="ir" title="Menu Ir" aria-label="Menu Ir">Ir</button>
+    <button role="menuitem" aria-haspopup="true" data-menu="executar" title="Menu Executar" aria-label="Menu Executar">Executar</button>
+    <button role="menuitem" aria-haspopup="true" data-menu="ajuda" title="Menu Ajuda" aria-label="Menu Ajuda">Ajuda</button>
+  </nav>
   <div class="spacer"></div>
   <button id="cmdCenter" title="Procurar arquivo, classe (#) ou comando (>) — Ctrl+P" aria-label="Procurar arquivo, classe ou comando"><span aria-hidden="true">🔎</span><span id="cmdCenterTxt">Nosso Code</span><kbd>Ctrl+P</kbd></button>
   <div class="spacer"></div>
   <button class="hbtn primary" id="btnRunTop" style="display:none" title="Executar o C# com o .NET da sua máquina (F5)">▶ Executar</button>
   <button class="hbtn primary" id="btnPreviewTop" title="Prévia ao vivo do site">▶ Prévia</button>
-  <button class="hbtn primary" id="btnInstall" title="Instalar o Nosso Code neste aparelho">⬇ <span class="so-pc">Instalar app</span><span class="so-cel">Instalar</span></button>
+  <button class="hbtn" id="btnInstall" title="Instalar o Nosso Code neste aparelho">⬇ <span class="so-pc">Instalar app</span><span class="so-cel">Instalar</span></button>
+  <button class="tb-btn" id="btnToggleSidebar" title="Mostrar/ocultar a barra lateral (Ctrl+B)" aria-label="Mostrar ou ocultar a barra lateral" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M6 2.5v11"/><path class="cheio" d="M2 3h4v10H2z"/></svg></button>
   <button class="tb-btn" id="railConsole" title="Mostrar/ocultar as Mensagens do código (console da prévia)" aria-label="Mostrar ou ocultar as Mensagens do código"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M1.5 9.5h13"/></svg></button>
 </header>
 
@@ -645,11 +658,7 @@ header .hbtn{white-space:nowrap}
     <button data-panel="tests" data-simple-hide title="Testes (dotnet test): rodar e ver ✅ ❌ ⏭" aria-label="Testes"><span aria-hidden="true">🧪</span><span class="rail-label">Testes</span></button>
     <button data-panel="http" data-simple-hide title="Requisições: testar API REST (GET, POST…) e arquivos .http" aria-label="Requisições: testar API"><span aria-hidden="true">🌐</span><span class="rail-label">API</span></button>
     <button id="btnPluginsTop" data-panel="plugins" data-simple-hide title="Plugins — Ctrl+Shift+X" aria-label="Plugins — Ctrl+Shift+X"><span aria-hidden="true">🔌</span><span class="rail-label">Plugins</span></button>
-    <button data-panel="outline" data-simple-hide title="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O" aria-label="Estrutura do arquivo (classes e métodos) — Ctrl+Shift+O"><span aria-hidden="true">🏛</span><span class="rail-label">Classes</span></button>
-    <button data-panel="problems" data-simple-hide title="Problemas do código" aria-label="Problemas do código"><span aria-hidden="true">⚠</span><span class="rail-label">Erros</span><span class="rail-selo" id="seloErros" hidden></span></button>
-    <button data-panel="templates" title="Modelos de projeto" aria-label="Modelos de projeto"><span aria-hidden="true">🧩</span><span class="rail-label">Modelos</span></button>
     <div class="spacer"></div>
-    <button id="btnHelpTop" title="Como faço para…?" aria-label="Ajuda"><span aria-hidden="true">?</span><span class="rail-label">Ajuda</span></button>
     <button data-panel="settings" data-simple-hide title="Configurações e atalhos — Ctrl+," aria-label="Configurações e atalhos — Ctrl+,"><span aria-hidden="true">⚙</span><span class="rail-label">Ajustes</span></button>
   </nav>
 
@@ -948,7 +957,7 @@ header .hbtn{white-space:nowrap}
    Casca própria + Monaco (motor do VS Code) via CDN, cacheado pelo
    service worker para abrir offline depois da primeira visita. */
 /* versão: única fonte no app (tools/versao.js atualiza esta linha, sw.js, version.json e package.json) */
-const APP_VERSION="0.6.2";
+const APP_VERSION="0.6.3";
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const LS_WS="nosso-code-workspace-v1", LS_THEME="nosso-code-theme", LS_TPL="nosso-code-mytemplates-v1", LS_GIT="nosso-code-git-v1";
@@ -1606,6 +1615,7 @@ function renderTree(){
   marcarSelecao();
   updateFileTools();
   if(typeof decorarArvore==="function"){decorarArvore();agendarStatusGit();}
+  if(typeof aplicarContexto==="function")aplicarContexto();
 }
 function renderTreeDots(){
   $$("#tree .tree-row[data-path]").forEach(r=>r.classList.toggle("dirty",dirty.has(r.dataset.path)));
@@ -2455,7 +2465,6 @@ $("#homeCsharp").addEventListener("click",()=>abrirPainelDotnet());
 $("#moreHome").addEventListener("click",showHome);
 $("#btnHome").addEventListener("click",showHome);
 $("#cmdCenter").addEventListener("click",()=>{hideHome();openPalette("files");});
-$("#btnHelpTop").addEventListener("click",showHelp);
 $("#homeHelp").addEventListener("click",showHelp);
 function showHome(){updateHome();$("#home").classList.remove("hidden");}
 function hideHome(){$("#home").classList.add("hidden");if(editor)setTimeout(()=>editor.layout(),60);}
@@ -7520,6 +7529,100 @@ function verHistorico(p){
 }
 $("#expTimeline").addEventListener("toggle",()=>{if($("#expTimeline").open)renderTimeline();});
 
+
+/* ---------- v0.6.3: menu superior (como o do VS Code) ----------
+   Tudo o que estava espalhado (modelos, estrutura, problemas, ajuda, tema,
+   instalar, atualizar…) fica nos menus. Os itens chamam os mesmos comandos
+   da paleta (Ctrl+Shift+P), com o mesmo atalho mostrado ao lado. */
+function teclaLegivel(k){
+  if(!k)return "";
+  return k.split(" ").map(parte=>parte.split("+").map(t=>({ctrl:"Ctrl",shift:"Shift",alt:"Alt",arrowleft:"←",arrowright:"→",arrowup:"↑",arrowdown:"↓",space:"Espaço","`":"`"}[t]||(t.length===1?t.toUpperCase():t.toUpperCase()))).join("+")).join(" ");
+}
+function itemCmd(id,rotulo,extra){
+  const c=COMMANDS.find(x=>x.id===id);if(!c)return null;
+  const tecla=(typeof keyFor==="function"&&keyFor(id))||c.vs||c.nc||"";
+  return Object.assign({rotulo:rotulo||c.title,tecla:teclaLegivel(tecla),acao:()=>c.run()},extra||{});
+}
+function itemBotao(sel,rotulo,extra){return Object.assign({rotulo,acao:()=>{hideHome();const b=$(sel);if(b)b.click();}},extra||{});}
+function itemPainel(nome,rotulo,tecla,extra){return Object.assign({rotulo,tecla:tecla||"",acao:()=>{hideHome();showPanel(nome);}},extra||{});}
+function acaoEditor(acao){return ()=>{if(!editor)return;editor.focus();editor.trigger("menu",acao,null);};}
+function itensDoMenu(nome){
+  const c=contextoProjeto(),semArq=!activePath||!!imagemAtiva,semCs=!c.cs;
+  const L={
+    arquivo:[itemCmd("newFile"),itemCmd("newFolder"),itemPainel("templates","Novo projeto a partir de um modelo…","Ctrl+Shift+M"),itemBotao("#moreNovoProjeto","Novo projeto .NET (na solução)…",{desligado:semCs}),"-",
+      itemCmd("openFolder","Abrir pasta do PC…"),itemCmd("home","Tela inicial (projetos recentes)"),"-",
+      itemCmd("save"),itemBotao("#moreSaveTpl","Salvar como meu modelo…"),"-",
+      itemCmd("compareSelect",null,{desligado:semArq}),itemCmd("compareWith",null,{desligado:semArq||!paraComparar}),itemCmd("timeline",null,{desligado:semArq}),itemCmd("restoreBackup"),"-",
+      itemCmd("closeTab",null,{desligado:!openTabs.length}),"-",itemCmd("install"),itemCmd("checkUpdate")],
+    editar:[itemCmd("undo"),itemCmd("redo"),"-",
+      {rotulo:"Localizar no arquivo",tecla:"Ctrl+F",acao:acaoEditor("actions.find"),desligado:semArq},
+      {rotulo:"Substituir no arquivo",tecla:"Ctrl+H",acao:acaoEditor("editor.action.startFindReplaceAction"),desligado:semArq},"-",
+      itemCmd("search"),itemCmd("replaceAll"),"-",
+      itemCmd("comment"),itemCmd("format"),itemCmd("renameSymbol"),"-",
+      itemCmd("moveLineUp"),itemCmd("moveLineDown"),itemCmd("dupLineDown"),itemCmd("nextOccurrence"),itemCmd("allOccurrences"),"-",
+      itemCmd("settings","Configurações e atalhos")],
+    ver:[itemCmd("palette"),"-",
+      itemPainel("files","Explorador","Ctrl+Shift+E"),itemPainel("search","Buscar","Ctrl+Shift+F"),itemPainel("git","Git (GitHub)","Ctrl+Shift+G"),
+      itemPainel("dotnet","Rodar C# (.NET)"),itemPainel("tests","Testes (dotnet test)"),itemPainel("http","Requisições: testar API"),itemPainel("plugins","Plugins","Ctrl+Shift+X"),
+      itemPainel("outline","Estrutura do arquivo (classes e métodos)","Ctrl+Shift+U"),itemPainel("problems","Problemas do código"),"-",
+      itemCmd("toggleSidebar","Barra lateral"),itemCmd("toggleConsole","Painel de Mensagens"),itemCmd("preview","Prévia ao vivo do site",{desligado:c.soCs}),itemCmd("mdPreview",null,{desligado:semArq}),itemCmd("split"),itemCmd("zen"),"-",
+      itemCmd("zoomIn"),itemCmd("zoomOut"),itemCmd("zoomReset"),"-",
+      {rotulo:"Tema…",acao:()=>{showPanel("settings");setTimeout(()=>{const t=$("#themeSelect");if(t){t.focus();t.scrollIntoView({block:"nearest"});}},80);}},itemCmd("cycleTheme"),itemCmd("simpleMode")],
+    ir:[itemCmd("quickOpen","Ir para arquivo…"),itemCmd("goToLine"),itemCmd("symbolsFile"),itemCmd("symbolsWorkspace","Ir para classe/símbolo no projeto…"),"-",
+      itemCmd("definition",null,{desligado:semArq}),itemCmd("references",null,{desligado:semArq}),"-",itemCmd("navBack"),itemCmd("navForward"),itemCmd("nextTab")],
+    executar:[itemCmd("runDotnet","Executar C#",{desligado:semCs}),itemCmd("runDotnetNoDebug",null,{desligado:semCs}),itemCmd("stopDotnet",null,{desligado:semCs}),itemCmd("buildDotnet",null,{desligado:semCs}),"-",
+      itemBotao("#moreTests","Rodar testes (dotnet test)…",{desligado:semCs}),itemBotao("#moreHttp","Testar API (requisições GET, POST…)"),"-",
+      itemCmd("runConfig",null,{desligado:semCs}),itemCmd("dotnetWizard","Ligar o Companion (passo a passo)"),itemCmd("companionPing"),"-",
+      itemCmd("preview","Prévia ao vivo do site",{desligado:c.soCs})],
+    ajuda:[itemCmd("help","Como faço para…?"),itemCmd("palette","Mostrar todos os comandos"),itemCmd("settings","Atalhos de teclado"),"-",itemCmd("checkUpdate"),
+      {rotulo:"Sobre o Nosso Code",acao:()=>toast("Nosso Code "+($("#versionBadge").textContent||"")+" · o código é nosso")}]
+  };
+  const simples=document.body.classList.contains("simple");
+  return (L[nome]||[]).filter(Boolean).filter(it=>!(simples&&it!=="-"&&/Git|Plugins|Problemas/.test(it.rotulo)));
+}
+let menuAberto=null,menuEstavaAberto=false;
+function abrirMenu(b){
+  const r=b.getBoundingClientRect();
+  $$("#menubar button").forEach(x=>x.classList.toggle("aberto",x===b));
+  abrirCtxMenu(r.left,r.bottom+2,itensDoMenu(b.dataset.menu));
+  menuAberto=b.dataset.menu;
+}
+new MutationObserver(()=>{if(!$("#ctxMenu").classList.contains("open")){menuAberto=null;$$("#menubar button").forEach(x=>x.classList.remove("aberto"));}}).observe($("#ctxMenu"),{attributes:true,attributeFilter:["class"]});
+$$("#menubar button").forEach(b=>{
+  b.addEventListener("mousedown",()=>{menuEstavaAberto=menuAberto===b.dataset.menu;});
+  b.addEventListener("click",()=>{if(menuEstavaAberto){menuEstavaAberto=false;fecharCtxMenu();return;}abrirMenu(b);});
+  b.addEventListener("mouseenter",()=>{if(menuAberto&&menuAberto!==b.dataset.menu)abrirMenu(b);});
+  b.addEventListener("keydown",e=>{
+    const bs=$$("#menubar button"),i=bs.indexOf(b);
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const n=bs[(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length];n.focus();if(menuAberto)abrirMenu(n);}
+    else if(e.key==="ArrowDown"){e.preventDefault();abrirMenu(b);}
+  });
+});
+
+/* ---------- o que aparece depende do projeto aberto ----------
+   C# (.NET), Testes e API só aparecem no trilho quando fazem sentido; a
+   Prévia some num projeto só de C# (não há site para mostrar). Tudo
+   continua no menu (Ver e Executar), para quem quiser começar do zero. */
+function contextoProjeto(){
+  const cs=projectHasCsharp(),web=files.some(f=>/\.html?$/i.test(f.path));
+  const csproj=files.filter(f=>/\.csproj$/i.test(f.path));
+  const testes=csproj.some(f=>/xunit|nunit|mstest|Microsoft\.NET\.Test\.Sdk/i.test(f.content||""));
+  const api=files.some(f=>/\.(http|rest)$/i.test(f.path))||csproj.some(f=>/Microsoft\.NET\.Sdk\.Web/i.test(f.content||""));
+  return {cs,web,testes,api,soCs:cs&&!web};
+}
+function aplicarContexto(){
+  const c=contextoProjeto();
+  const mostra=(sel,v)=>{const e=$(sel);if(e)e.classList.toggle("fora-contexto",!v);};
+  mostra('#rail [data-panel="dotnet"]',c.cs);
+  mostra('#rail [data-panel="tests"]',c.testes);
+  mostra('#rail [data-panel="http"]',c.api);
+  mostra("#btnPreviewTop",!c.soCs);
+  mostra('#mobileNav [data-view="preview"]',!c.soCs);
+  if(typeof renderCompStatusLeve==="function")renderCompStatusLeve(); // ▶ Executar acompanha na hora (antes esperava até 2 s)
+  return c;
+}
+aplicarContexto();
+
 /* ---------- painéis de baixo (console da prévia e Saída do .NET) com altura livre ---------- */
 const PANE_ALT={consolePane:190,runPane:230},PANE_ALT_MIN=90;
 function paneMax(){const c=$("#center");return Math.max(PANE_ALT_MIN,Math.round((c?c.getBoundingClientRect().height:600)-140));}
@@ -7623,6 +7726,7 @@ window.__nossoCode={
   moverItens,copiarItens,excluirItens,renomearItem,colar,copiarParaArea,oferecerAbrirPasta,soltarDeFora,gravarSoltos,
   get selecao(){return [...selecao];},
   versoesDoArquivo,restaurarVersao,verHistorico,registrarHistorico,renderTimeline,HIST,
+  contextoProjeto,aplicarContexto,itensDoMenu,
   abrirPrevia,alternarFixada,mostrarDiff,compararCom,selecionarParaComparar,mdParaHtml,alternarPreviaMd,regrasEditorconfig,aplicarAoSalvar,mudarZoom,criarBuscador,
   get abaPrevia(){return abaPrevia;},get abasFixadas(){return [...abasFixadas];},get openTabs(){return openTabs.slice();},
   abrirImagem,decorarArvore,ligarFiltroArvore,calcularGitPasta,get gitPasta(){return [...gitPasta.mapa];},get imagemAtiva(){return imagemAtiva;},get areaTransf(){return areaTransf;},

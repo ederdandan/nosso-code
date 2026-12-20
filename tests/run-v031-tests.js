@@ -100,7 +100,7 @@ async function interceptCdn(page) {
 
   console.log('\n== trilho com rótulos ==');
   const labels = await ev(() => [...document.querySelectorAll('#rail .rail-label')].map(e => e.textContent));
-  check('trilho tem rótulos de texto', ['Arquivos','Buscar','Modelos','Git','Plugins','Classes','Erros','Ajustes','Ajuda']
+  check('trilho tem rótulos de texto', ['Arquivos','Buscar','Git','Plugins','Ajustes']
     .every(l => labels.includes(l)), labels.join(','));
 
   console.log('\n== editar e reabrir direto no editor ==');

@@ -21,6 +21,7 @@ const steps = [
   ['v0.6.0: editor no nível do VS Code (Fase 11)', ['tests/run-v060-tests.js']],
   ['v0.6.1: histórico local do arquivo (Fase 12)', ['tests/run-v061-tests.js']],
   ['v0.6.2: barra de cima fina e barra lateral no estilo do VS Code', ['tests/run-v062-tests.js']],
+  ['v0.6.3: menu superior e trilho conforme o projeto', ['tests/run-v063-tests.js']],
   ['auditoria de UX', ['tests/run-audit-v031.js']],
 ];
 const only = process.argv.slice(2);

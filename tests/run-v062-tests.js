@@ -103,7 +103,7 @@ const server = http.createServer((q, res) => {
   check('nome e versão no alto da barra lateral', await ev(() => { const f = document.querySelector('#sidebar #sideBrand'); return f && /Nosso Code/.test(f.textContent) && f.contains(document.querySelector('#versionBadge')) && document.querySelector('#versionBadge').offsetParent !== null; }));
   check('"Salvo ✓" foi para a barra de status', await ev(() => document.querySelector('#statusbar').contains(document.querySelector('#saveStatus'))));
   check('.NET ganhou ícone próprio (C#), diferente de Ajustes', await ev(() => document.querySelector('#rail [data-panel="dotnet"]').textContent.includes('C#')));
-  check('Ajuda e Ajustes no pé do trilho, visíveis', await ev(() => { const r = document.querySelector('#rail'), h = document.querySelector('#btnHelpTop'), a = document.querySelector('#rail [data-panel="settings"]'); const rb = r.getBoundingClientRect().bottom; return r.lastElementChild === a && a.getBoundingClientRect().bottom <= rb + 1 && h.getBoundingClientRect().bottom <= rb; }));
+  check('Ajustes no pé do trilho, visível', await ev(() => { const r = document.querySelector('#rail'), a = document.querySelector('#rail [data-panel="settings"]'); return r.lastElementChild === a && a.getBoundingClientRect().bottom <= r.getBoundingClientRect().bottom + 1; }));
 
   console.log('\n== abrir e fechar a barra lateral ==');
   const larguraEditor = () => ev(() => Math.round(document.querySelector('#editorWrap').getBoundingClientRect().width));
@@ -143,9 +143,9 @@ const server = http.createServer((q, res) => {
   check('opção "só ícones" deixa o trilho estreito', await ev(() => document.body.classList.contains('rail-icones') && document.querySelector('#rail').getBoundingClientRect().width <= 50));
   await ev(() => { const c = document.querySelector('#setRailIcons'); c.checked = false; c.dispatchEvent(new Event('change')); }); await sleep(100);
   await ev(() => { window.__nossoCode.openFile('app.js'); window.__nossoCode.editor.setValue('let = ;\nconst y = ;\n'); });
-  check('contador de problemas aparece no ícone Erros', await esperar(() => ev(() => { const s = document.querySelector('#seloErros'); return !s.hidden && Number(s.textContent) >= 1 && s.classList.contains('erro'); }), 5000));
+  check('contador de problemas na barra de status (o ícone Erros foi para o menu Ver)', await esperar(() => ev(() => /⛔ [1-9]/.test(document.querySelector('#statusProblems').textContent)), 5000));
   await ev(() => window.__nossoCode.editor.setValue('let x = 1;\n'));
-  check('some quando não há problema', await esperar(() => ev(() => document.querySelector('#seloErros').hidden), 5000));
+  check('some quando não há problema', await esperar(() => ev(() => !/⛔/.test(document.querySelector('#statusProblems').textContent)), 5000));
   check('Git sem mudanças: sem contador', await ev(() => document.querySelector('#seloGit').hidden));
 
   console.log('\n== celular ==');

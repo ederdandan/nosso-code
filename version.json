@@ -1,1 +1,1 @@
-{"name":"v0.6.2","notes":"Barra de cima fina (centro de comandos), logo e nome no menu lateral, abrir e fechar a barra lateral, trilho no estilo do VS Code com contadores e faixas do editor mais finas no PC","version":"0.6.2"}
+{"name":"v0.6.3","notes":"Menu superior como o do VS Code (Arquivo, Editar, Ver, Ir, Executar, Ajuda); trilho só com o essencial; C#, Testes, API, Executar e Prévia aparecem conforme o projeto","version":"0.6.3"}

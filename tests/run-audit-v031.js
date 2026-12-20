@@ -233,7 +233,8 @@ async function shot(page, name) { await page.screenshot({ path: path.join(SHOTS,
     await openFile(page, 'app.js');
     await page.keyboard.down('Control'); await page.keyboard.press('End'); await page.keyboard.up('Control');
     await typeInEditor(page, '\n// TRABALHO IMPORTANTE NAO PERDER\n'); await sleep(800);
-    await clickText(page, '#rail button, button', '🧩'); await sleep(600);
+    /* v0.6.3: Modelos saiu do trilho; fica em Arquivo > Novo projeto a partir de um modelo (como no VS Code) */
+    await clickText(page, '#menubar button', 'Arquivo'); await clickText(page, '#ctxMenu button', 'modelo'); await sleep(600);
     await shot(page, '09-modelos');
     const tplNames = await page.evaluate(() => document.querySelector('#tplList')?.innerText.replace(/\n+/g, ' | ').slice(0, 300) || '');
     rec('E1', 'Lista de modelos visível e clara', tplNames.length > 20 ? 'passou' : 'falhou', tplNames);
@@ -537,7 +538,7 @@ async function shot(page, name) { await page.screenshot({ path: path.join(SHOTS,
     const allText = await page.evaluate(() => document.body.innerText);
     const jargon = ['workspace', 'commit', 'push', 'pull', 'branch', 'diff', 'token', 'clone', 'clonar', 'deploy', 'PWA', 'canvas', 'console', 'snippet', 'autocomplete', 'repositório'].filter(w => new RegExp(w, 'i').test(allText));
     rec('N2', 'Jargão visível sem tradução na interface', jargon.length ? 'atrito' : 'passou', jargon.join(', ') || 'nenhum visível');
-    const help = await page.evaluate(() => { document.querySelector('#btnHelpTop')?.click(); return true; });
+    const help = await page.evaluate(() => { document.querySelector('#menubar [data-menu="ajuda"]')?.click(); return true; }); await clickText(page, '#ctxMenu button', 'Como faço');
     await sleep(700); await shot(page, '22-ajuda');
     const helpTxt = await page.evaluate(() => document.querySelector('#modal')?.innerText.slice(0, 400) || document.body.innerText.slice(0, 400));
     rec('N3', 'Ajuda responde "como faço para…?"', helpTxt.length > 80 ? 'passou' : 'atrito', helpTxt.replace(/\n/g, ' | ').slice(0, 240));
